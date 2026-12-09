@@ -94,6 +94,7 @@ Chapter 1: Einleitung (einleitung.tex)
     legal in the USA because the copyright was not renewed, but the sentence as written is not correct.)
     STATUS: fixed.  The library recommendation and the copyright claim were removed; the link to Courant's
     book is kept ("Das Buch von Richard Courant ist im Netz unter ... zu finden.").
+    Later (with item 15) the link was removed, too: the archive.org item has been taken down (404).
 
 4.  einleitung.tex:106-108: The book relies on the notation of the author's lecture notes on linear
     algebra (link to GitHub).  Readers of the paperback may not have those notes.  Consider a short
@@ -182,6 +183,11 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
 
 15. reelle-zahlen.tex:1380: The link to Landau's book points to a file on www.fernuni-hagen.de/imperia/...;
     this kind of URL is probably dead.  (All URLs should be checked before printing, see G4.)
+    STATUS: fixed.  The FernUni link returns 404 (since 2024, no copy in the Wayback Machine), and the
+    scribd link in the note of landau:1930 in cs.bib could not be verified (bot challenge, login needed).
+    Both were removed; the title is now set like Rudin's: ``\emph{Grundlagen der Analysis}''.  At the
+    author's request the dead link to Courant's book in einleitung.tex (archive.org item taken down, 404)
+    was removed as well; the next sentence now starts "Das Buch von Wrede und Spiegel enthält ...".
 
 16. reelle-zahlen.tex:1391: "Damit war erstmals eine formale Definition des Begriffs der reellen Zahlen
     gefunden worden."  In the same year (1872) Cantor (and Heine/Méray) published the construction via
