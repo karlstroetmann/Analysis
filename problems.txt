@@ -276,6 +276,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 23. folgen-und-reihen.tex:672-673: In "lim 1 / (lim 1 + 1/n)" the parentheses are missing:
     the denominator is written as \lim_{n→∞} 1 + 1/n, which reads as (lim 1) + 1/n.  It should be
     \lim_{n→∞}(1 + 1/n) in line 672.
+    STATUS: fixed.  The denominator is now \lim_{n→∞}\left(1 + \frac{1}{n}\right).
 
 24. folgen-und-reihen.tex:769-770: "s − ε/2 < s, so dass s − ε/2 sicher ein Element der Menge M ist,
     denn M ist nach unten abgeschlossen."  This needs more than downward closure (one needs an element
