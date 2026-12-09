@@ -313,6 +313,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     des in diesem Abschnitt beschriebenen Verfahrens eingesetzt."  This is only partly true: many FPUs
     use digit-recurrence (SRT) algorithms for the square root; Newton/Goldschmidt iterations are used
     mostly for the reciprocal square root.  Perhaps weaken the statement or give a reference.
+    STATUS: fixed.  The paragraph was deleted at the author's request.
 
 29. folgen-und-reihen.tex:1179: The output figure uses xleftmargin = -1.5cm, i.e. it sticks out into the
     left margin (100 digits per line).  This will not fit a smaller book page (G1, G13).
