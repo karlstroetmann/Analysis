@@ -14,10 +14,21 @@ General (layout and preamble)
 G1. Paper size: \usepackage{a4wide} sets an A4 page.  A paperback needs a trim size such as
     17 x 24 cm or 6 x 9 in, with inner/outer margins (twoside) and a bleed if required by the printer.
     a4wide is also obsolete; the geometry package would be the replacement.
+    STATUS: partly fixed (2026-12-09). a4wide was replaced by the geometry package. The old layout actually
+    produced US-letter pages (612 x 792 pt), because a4wide sets the text block but not the paper size. The
+    book is now set on A4 with the same text block (424.6pt x 646pt, centred), so no line or page break
+    moved. The trim size of the paperback depends on the printer and is left to the author: only the
+    geometry line in analysis.tex has to change, but then the listings (lines of at most about 59 characters
+    at the current width) and the manual layout commands (G13) must be checked again.
 
 G2. The title page is a lecture title page: DHBW logo, "--- Sommersemester 2017 ---", \date{\today}
     and a minipage telling students how to "git pull" the current version.  A book needs a title
     page, an imprint page (copyright, ISBN, edition) and probably a preface instead.
+    STATUS: partly fixed. The title page now shows only the title and the author. The DHBW logo, the
+    semester, the date and the git instructions were removed (the logo also because a university logo on a
+    book that is sold may need the university's permission). The information about the repository moved to
+    the new section 1.2 "Programme" of the introduction. Left to the author: the imprint page (copyright,
+    ISBN, edition, publisher), a preface if wanted, and the design of the title page and the cover.
 
 G3. Colour: hyperref colours all links (blue, red, magenta) and \blue{...} prints every defined term in
     blue.  In a black-and-white paperback the blue becomes grey; colour printing is much more expensive.
@@ -29,17 +40,32 @@ G3. Colour: hyperref colours all links (blue, red, magenta) and \blue{...} print
 G4. Hyperlinks: the text contains many \href{...}{word} links (mostly to Wikipedia).  In print, the
     targets are invisible.  Decide whether to drop them, turn some into footnotes, or keep them only for
     the PDF edition.  Many of them still use http:// instead of https://.
+    STATUS: decided: the links are kept (colour print, see G3, and the PDF edition). All 92 link targets of
+    the ten chapters were checked on 2026-12-09 (all answer with HTTP 200 over https) and every http:// was
+    changed to https://; the Google Books link to Dedekind's book was shortened to its id.
 
 G5. The page footer "--- n/LastPage ---" is typical for a lecture handout, not for a book.
+    STATUS: fixed: the footer shows only the page number (the package lastpage was removed).
 
 G6. Obsolete packages: epsfig (\epsfig), a4wide, fleqn as a package (LaTeX warns "inputting
     fleqn.clo instead of obsolete fleqn.sty"), theorem.  The figures are EPS files that are converted by
     epstopdf at every run.
+    STATUS: fixed: epsfig -> graphicx (\includegraphics), a4wide -> geometry (see G1), fleqn is now a class
+    option, and the unused packages epic, alltt and lastpage were removed. The theorem package still works
+    and was kept (amsthm would change the look of all theorems). epstopdf converts an EPS figure only when
+    its PDF is missing or out of date; the converted files are no longer tracked (they are now in
+    .gitignore, as in Formal-Languages).
 
 G7. The whole book is set in a sans-serif font (\renewcommand*{\familydefault}{\sfdefault}).  This is
     fine for slides, but for a book of this length a serif font is easier to read.  (A matter of taste.)
+    STATUS: not changed: the choice of the font is left to the author (the book stays in the sans-serif font
+    for now).
 
 G8. The font shape T1/inconsolatag/m/it is missing, so italic text inside \texttt is replaced.
+    STATUS: fixed: the shape was requested by \texttt{I} inside \emph in the list of books in the
+    introduction (now plain "Analysis I"). The warning for T1/cmss/m/sc came from \textsc{Ieee}, now written
+    IEEE. The remaining font warning (TS1/inconsolatag for the straight quote of upquote, replaced by the
+    quote of cmr) is harmless.
 
 G9. The notes are addressed to students of one course ("Ihnen", "in unserer Bibliothek", "per Discord",
     "aus Zeitgründen", "Leider muss die Vorlesung ... enden").  Decide how much of this to keep for a
@@ -58,13 +84,21 @@ G10. The program listings are written in SetlX (and Java in chapter 10).  SetlX 
      characters (the frame of the A4 layout).  At the end, the introduction should say where the
      notebooks are (Python/ in the GitHub repository).
      Chapter 4 converted with item 49 (2026-12-09).
+    STATUS: the introduction now has a section "Programme" that says that the programs are written in Python
+    and that the notebooks for chapter n are in Python/Chapter-n of the GitHub repository, together with the
+    LaTeX sources and the current PDF. All listings of the book are Python now.
 
 G11. Theorem environments are numbered consecutively through the whole book (Definition 1 ... ) without
      the chapter number.  For a book "Satz 5.12" is easier to find than "Satz 87".
+    STATUS: fixed: definitions, theorems, lemmas etc. and the exercises are numbered by chapter ("Satz
+    5.12", "Aufgabe 4.3"). No place in the text refers to them by a hard-coded number.
 
 G12. Sections, proofs and exercises marked with an asterisk ("Die formale Konstruktion der reellen
      Zahlen$^*$", \proofStar, \exerciseStar, ...) are never explained.  The introduction should say
      what the star means (optional / can be skipped on first reading?).
+    STATUS: fixed: the introduction (end of section 1.1) says that sections, proofs and exercises marked
+    with a star go beyond the core of the material or are especially demanding and can be skipped on first
+    reading. It was checked that no text outside a starred section refers to a label inside one.
 
 G13. Manual layout commands: there are many \pagebreak (folgen-und-reihen.tex alone has 10), "\\" line
      breaks inside paragraphs, \linebreak, \hspace*{\fill}, \vspace*{-0.3cm}, manual hyphenation
@@ -83,6 +117,11 @@ G13. Manual layout commands: there are many \pagebreak (folgen-und-reihen.tex al
 G14. Sequences are sometimes indexed from 0 (\folgez, n ∈ ℕ) and sometimes from 1 (\folge, n ∈ ℕ^*).
      Several statements and proofs mix the two (see items 20, 22, 30, 33, 34, 35 below).  It would help
      to check every \folgez/\Folgez/\Reihe against the first index for which the terms are defined.
+    STATUS: checked: all 94 uses of \folgez, \Folgez, \Reihe and \ReiheEins in folgen-und-reihen.tex (the
+    other chapters use only \folge). Every explicit term is defined for n = 0 (sums from i = 1 to n are
+    empty for n = 0). Apart from the items listed, one more mix was found and fixed: the remark after the
+    root test used \folge{a_n} with the series \Reihe{a_i} and an n-th root for all n in N; it now uses
+    \folgez{a_n} and n in N^*.
 
 G15. Bibliography (found on 2026-12-09, after item 16).  babelbib is loaded with [fixlanguage], so every
      entry is printed with German words:
@@ -95,6 +134,10 @@ G15. Bibliography (found on 2026-12-09, after item 16).  babelbib is loaded with
        file still exists) cannot be broken and stretches the entry; replace it by the DOI
        10.1145/103162.103163 or drop it.
      - The misspelling "Jarrat" (dowell:1971) was corrected to "Jarratt" (checked with Crossref).
+    STATUS: fixed: the edition fields of the cited entries are numbers ("3.", "2.", "11."), so they print as
+    "3. Auflage" etc.; "Robert C. Wrede" in einleitung.tex and "Robert C. Wrede and Murray R. Spiegel" in
+    cs.bib; the Goldberg note now gives the DOI 10.1145/103162.103163 as a link. The edition and year of
+    forster:2011 still have to be checked against the author's copy.
 
 
 Chapter 1: Einleitung (einleitung.tex)

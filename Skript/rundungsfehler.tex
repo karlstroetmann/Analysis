@@ -29,7 +29,7 @@ Verfahren ist gemeinsam, dass zwei verschiedene Arten von Fehlern auftreten:
 \item Zusätzlich zum Approximations-Fehler gibt es noch die \blue{Rundungsfehler}, die im Laufe der Rechnung 
       entstehen.  Diese Rundungsfehler haben ihre Ursache darin, dass Fließkomma-Zahlen auf dem Rechner
       mit einer vorgegebenen Genauigkeit dargestellt werden.  Speichern wir Fließkomma-Zahlen mit
-      \blue{einfacher Genauigkeit}, also nach dem \textsc{Ieee}-Standard 754 mit 32 Bit, so stehen zur
+      \blue{einfacher Genauigkeit}, also nach dem IEEE-Standard 754 mit 32 Bit, so stehen zur
       Darstellung der Stellen hinter dem Komma lediglich 23 Bits zur Verfügung.  Werden nun zwei solche
       Zahlen multipliziert, so könnten bis zu 46 Bits notwendig sein, um alle Stellen hinter dem Komma korrekt wiedergeben zu können.
       Da aber zum Abspeichern des Ergebnisses lediglich 23 Bits zur Verfügung stehen, um die Ziffern 
@@ -124,7 +124,7 @@ Hier bezeichnet $\oplus$ die auf dem Rechner implementierte Addition.  Da das Er
 zur nächstgelegenen Fließkomma-Zahl gerundet wird, gilt $1 \oplus x > 1$ allerdings auch schon für
 Zahlen $x$, die nur etwas größer als $\frac{1}{2} \cdot \mathtt{eps}$ sind.
 Abbildung \ref{fig:maschinen-konstante.py} zeigt zwei Funktionen zur Berechnung der
-Maschinen-Konstante bei einfacher und doppelter Genauigkeit.  Für das im \textsc{Ieee}-Standard 754
+Maschinen-Konstante bei einfacher und doppelter Genauigkeit.  Für das im IEEE-Standard 754
 definierte Zahlenformat mit einfacher Genauigkeit (32 Bit) erhalten wir für $\mathtt{eps}$ den Wert
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -173,7 +173,7 @@ $\mathtt{eps}_{64} = 2^{-52} = \texttt{2.220446049250313e-16}$.
 \end{figure}
 
 \noindent
-Bei modernen Rechnern, die den \textsc{Ieee}-Standard 754 implementieren, können wir davon ausgehen, dass
+Bei modernen Rechnern, die den IEEE-Standard 754 implementieren, können wir davon ausgehen, dass
 der relative Rundungsfehler bei der Ausführung 
 einer  Grundrechenoperation durch die Maschinen-Konstante $\mathtt{eps}$ beschränkt ist.  Dass
 Rundungsfehler auch bei ganz einfachen Rechnungen auftreten, zeigt das folgende Beispiel:  Die Zahlen

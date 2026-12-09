@@ -127,7 +127,7 @@ im Punkt $x = 0$ alle den Wert $0$ haben, gilt  $\textsl{taylor}(f,x) = 0$.
 
  \begin{figure}[!h]
    \centering
-   \epsfig{file=Figures/strange.eps,scale=0.6}
+   \includegraphics[scale=0.6]{Figures/strange.eps}
    \caption{Die Funktion $\ds x \mapsto \exp\Bigl(-\frac{1}{x^2}\Bigr)$.}
    \label{fig:strange}
  \end{figure}
@@ -276,8 +276,8 @@ $x^{n+1}$, so haben wir gezeigt, dass es ein $\chi$ zwischen $0$ und $x$ gibt, s
 \end{equation}
 gilt.  Diese Formel bezeichnen wir als die 
 \blue{Taylor-Entwicklung} 
-(\href{http://en.wikipedia.org/wiki/Brook_Taylor}{Brook Taylor}, 1685--1731) der Funktion $f$ mit \blue{Lagrange'schem Restglied}
-(\href{http://en.wikipedia.org/wiki/Lagrange}{Joseph Louis Lagrange}, 1736--1813). 
+(\href{https://en.wikipedia.org/wiki/Brook_Taylor}{Brook Taylor}, 1685--1731) der Funktion $f$ mit \blue{Lagrange'schem Restglied}
+(\href{https://en.wikipedia.org/wiki/Lagrange}{Joseph Louis Lagrange}, 1736--1813). 
 
 \section{Beispiele von Taylor-Entwicklungen}
 Wir zeigen nun, wie wir verschiedene transzendente Funktionen 
@@ -503,13 +503,13 @@ berechnen, wobei $\ln(r)$ mit Hilfe der Formel (\ref{eq:Ln}) gefunden wird.
 \exercise
  Berechnen Sie die Taylor-Reihen für die Funktionen $x \mapsto \sin(x)$ und $x \mapsto \cos(x)$
  und geben Sie eine Abschätzung für den Abbruch-Fehler an.  Folgern Sie außerdem die
-\href{http://de.wikipedia.org/wiki/Eulersche_Formel}{Euler'sche Formel}
+\href{https://de.wikipedia.org/wiki/Eulersche_Formel}{Euler'sche Formel}
 \\[0.2cm]
 \hspace*{1.3cm}
 \merke{$\ds \mathrm{e}^{i \cdot x} = \cos(x) + i \cdot \sin(x)$,}
 \\[0.2cm]
 die auf 
-\href{http://en.wikipedia.org/wiki/Leonhard_Euler}{Leonhard Euler} (1707--1783) zurückgeht.
+\href{https://en.wikipedia.org/wiki/Leonhard_Euler}{Leonhard Euler} (1707--1783) zurückgeht.
 \eox
 
 
@@ -517,7 +517,7 @@ die auf
 Die direkte Berechnung der Taylor-Reihe einer Funktion mit Hilfe der Formel
 (\ref{eq:taylorFormula}) ist unter Umständen sehr mühsam.  Wollen wir beispielsweise die
 Funktion $x \mapsto \arctan(x)$ in einer Taylor-Reihe entwickeln, so berechnen wir mit 
-\href{http://www.wolframalpha.com}{WolframAlpha\textsuperscript{\textregistered}} die
+\href{https://www.wolframalpha.com}{WolframAlpha\textsuperscript{\textregistered}} die
 ersten fünf Ableitungen wie folgt:
 \begin{enumerate}
 \item $\arctan^{(1)}(x) = \bruch{1}{1+{x}^{2}}$.
@@ -1131,13 +1131,13 @@ Einträge, die für die Erstellung der Tabelle notwendig ist. \eox
 
 
 \section{Der Banach'sche Fixpunkt-Satz}
-Der \href{http://de.wikipedia.org/wiki/Banachscher_Fixpunktsatz}{Banach'sche Fixpunkt-Satz}, der 1922 von 
-\href{http://en.wikipedia.org/wiki/Stefan_Banach}{Stefan Banach} (1892--1945) bewiesen wurde, ist ein
+Der \href{https://de.wikipedia.org/wiki/Banachscher_Fixpunktsatz}{Banach'sche Fixpunkt-Satz}, der 1922 von 
+\href{https://en.wikipedia.org/wiki/Stefan_Banach}{Stefan Banach} (1892--1945) bewiesen wurde, ist ein
 wichtiges Hilfsmittel zur Lösung von Gleichungen.  Wir werden den Banach'schen
 Fixpunkt-Satz nur für den Spezialfall der reellen Zahlen formulieren und beweisen.
 In der Mathematik wird dieser Satz in einem abstrakteren Rahmen verwendet, die Menge der
 reellen Zahlen wird dann durch einen \blue{vollständigen}
-\href{http://de.wikipedia.org/wiki/Metrischer_Raum}{\blue{metrischen Raum}} ersetzt.
+\href{https://de.wikipedia.org/wiki/Metrischer_Raum}{\blue{metrischen Raum}} ersetzt.
 
 Bevor wir den Banach'schen Fixpunkt-Satz formulieren und beweisen, wollen wir das damit verbundene
 Fixpunkt-Verfahren motivieren.  Wir haben bereits einmal ein solches Verfahren angewendet:  In dem Kapitel
@@ -1191,7 +1191,7 @@ $ f\left(\lim\limits_{n\rightarrow\infty} x_n\right) = \lim\limits_{n\rightarrow
 \\[0.2cm]
 die Stetigkeit von $f$ ausgenutzt.  Weniger klar ist die Antwort auf die Frage, wann diese
  Folge $\folge{x_n}$ konvergiert.  Die entscheidende Antwort auf diese Frage hat
-\href{http://de.wikipedia.org/wiki/Stefan_Banach}{Stefan Banach} gegeben:  Wenn die Funktionswerte
+\href{https://de.wikipedia.org/wiki/Stefan_Banach}{Stefan Banach} gegeben:  Wenn die Funktionswerte
 von $f$ näher beieinander liegen als die Argumente, 
 dann konvergiert die Folge.  Bevor wir das im Detail formal untersuchen, wollen wir die dahinter
 liegende Anschauung verstehen.  Nehmen wir an, dass die Fixpunkt-Gleichung $f(x) = x$ eine Lösung
@@ -2131,7 +2131,7 @@ Matrizen heißen
 \href{https://de.wikipedia.org/w/index.php?title=Schwachbesetzte_Matrix&redirect=yes}{dünn besetzte Matrizen}.
 Diese Art von Matrizen tritt beispielsweise bei   
 der numerischen Lösung von
-\href{http://de.wikipedia.org/wiki/Partielle_Differentialgleichung}{partiellen Differential-Gleichungen} auf.   
+\href{https://de.wikipedia.org/wiki/Partielle_Differentialgleichung}{partiellen Differential-Gleichungen} auf.   
 Das Gauß'sche Eliminations-Verfahren besitzt  eine
 Komplexität von $O(n^3)$ und ist damit für große dünn besetzte Matrizen ungeeignet.
 Hier ist der Rechenaufwand bei iterativen Verfahren geringer.   
