@@ -771,41 +771,62 @@ Chapter 7: Integral-Rechnung (integration.tex)
      restrict the definition (e.g. to continuous or monotone functions, for which it agrees with the
      Riemann integral) or add a remark.  The claim at lines 123-128 that every function can be split into
      monotone pieces is also not true in general (it is true for piecewise monotone functions).
+    STATUS: fixed. The text now speaks of piecewise monotone functions (finitely many monotone pieces) and
+    says that all integrated functions are piecewise monotone or continuous; a remark after the definition
+    explains that for continuous and bounded piecewise monotone functions the definition agrees with the
+    Riemann integral, and that the indicator function of ℚ on [0,1] would wrongly be integrable with
+    integral 1.
 
 101. integration.tex:387-392: "Ist f eine differenzierbare Funktion, so ist f offenbar eine
      Stamm-Funktion der Funktion f'(x).  Also gilt ∫_u^v f'(x) dx = f(v) − f(u)."  The Hauptsatz
      (line 346) assumes that the integrand is continuous, so f must be continuously differentiable.
+    STATUS: fixed ("stetig differenzierbar ... Stamm-Funktion der stetigen Funktion f'").
 
 102. integration.tex:340: "Gleichzeitig ist dieser Satz das zentrale Ergebnis dieser Vorlesung." (G9)
      STATUS: course references removed (see G9).
 
 103. integration.tex:727: "Lösen wir diese Gleichung nach x auf, so wird der Kreis durch die beiden
      Funktionen x ↦ √(1−x²) und x ↦ −√(1−x²) ... beschrieben." — the equation is solved for y.
+    STATUS: fixed.
 
 104. integration.tex:664-693: The area argument for the integral of the inverse function tacitly assumes
      a ≥ 0 and f(a) ≥ 0 (as in the figure).  Formula (eq:umkehr) is true in general, but the derivation
      only covers this case.
+    STATUS: fixed. The text says that the geometric argument assumes a ≥ 0 and f(a) ≥ 0, and proves
+    (eq:umkehr) in general for continuously differentiable f: both sides vanish at x = a and have the
+    derivative f(x) (Hauptsatz, chain rule, g(f(x)) = x).
 
 105. integration.tex:833-863: The integrand 1/√(1−x²) is unbounded at x = 1, i.e. this is an improper
      integral, which is only introduced in the next section.  Also f is reused for sin(x) at line 846,
      although f(x) = √(1−x²) in this example.
+    STATUS: fixed. The text says that the integrand is unbounded at 1, so the integral is improper
+    (section:uneigentlich, new label); it integrates up to c < 1, uses φ := sin and h := 1/sqrt(1-x^2) in
+    the substitution rule (no clash with f), notes sqrt(1 - sin^2 x) = cos x for 0 ≤ x < π/2, gets arcsin(c)
+    and lets c → 1.
 
 106. integration.tex:1050: "I(α) = ln(x)" — I(α) was defined as the improper integral; what is meant is
      ∫_1^x 1/t dt = ln(x).
+    STATUS: fixed ("Diese Rechnung setzt α ≠ 1 voraus. Im Falle α = 1 gilt stattdessen ∫_1^x 1/t dt =
+    ln(x).").
 
 107. integration.tex:1177: "Integrals ∫_0^1 exp(x²) dx" — the minus sign is missing; everywhere else
      (lines 1182, 1193) it is exp(−x²).  The numbers for n = 3 (0.7399864752) and the exact value were
      checked.  For n = 300 the trapezoidal rule gives 0.7468234516, not ...4519 (line 1186); the
      statement about the error is still correct.
+    STATUS: fixed (exp(-x^2); 0.7468234516, recomputed).
 
 108. integration.tex:1323-1335: n is even, so (n−1)/2 is not an integer.  The index set {0,...,(n−1)/2}
      must be {0,...,n/2 − 1}, the first sum in (eq:intSimpson) must run to n/2 − 1 and the sum over
      f(x_{2i}) from 1 to n/2 − 1.  (The values 0.7471804290 for Kepler's rule and 0.746824183 for
      Simpson with n = 20 were checked.)
+    STATUS: fixed (index set {0, ..., n/2 - 1}, sums to n/2 - 1; the Simpson value for n = 20 was rechecked:
+    0.7468241839).
 
 109. integration.tex:1302-1308: "so erhalten wir mit Hilfe von SymPy das Ergebnis" — the computation is
      not shown (the commented-out code is actually Maple syntax).  Either show the few lines of SymPy
      or say that the integral is elementary.
+    STATUS: fixed. The commented-out Maple code was replaced by a short SymPy listing (with x_i = 0, which
+    is allowed because the integral is invariant under shifting) and its result h*(4*f_0 + f_m + f_p)/3.
 
 
 Chapter 8: π und e sind irrational (irrational.tex)

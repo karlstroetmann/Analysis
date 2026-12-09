@@ -121,11 +121,12 @@ Diesen Grenzwert nennen wir auch das \blue{Integral} von $f$ in dem Intervall $[
 Die so gegebene Definition ist zunächst nur für monoton steigende Funktionen schlüssig,
 aber es ist offensichtlich, dass das Integral für monoton fallende Funktionen auf
 dieselbe Weise berechnet werden kann.  Ist nun eine Funktion $f$ in dem Intervall $[a,b]$ weder
-monoton fallend noch monoton steigend, so können wir versuchen, das Intervall so in
-Teilintervalle aufzuspalten, dass $f$ in jedem Teilintervall monoton fallend oder monoton
-steigend ist.  Da wir auf jedem dieser Teilintervalle das Integral nach der Formel 
-(\ref{eq:integral}) berechnen können, können wir dann auch insgesamt das Integral nach
-dieser Formel berechnen.
+monoton fallend noch monoton steigend, lässt sich das Intervall aber so in endlich viele
+Teilintervalle aufspalten, dass $f$ in jedem Teilintervall monoton fallend oder monoton
+steigend ist, so nennen wir $f$ \blue{stückweise monoton}.  Da wir auf jedem dieser Teilintervalle das
+Integral nach der Formel (\ref{eq:integral}) berechnen können, können wir dann auch insgesamt das
+Integral nach dieser Formel berechnen.  Alle Funktionen, die wir in diesem Kapitel integrieren, sind
+stückweise monoton oder stetig.
 
 \exercise
 Berechnen Sie das Integral 
@@ -157,6 +158,17 @@ in dem Intervall $[a,b]$ als
    \lim\limits_{n\rightarrow \infty} \sum\limits_{i=1}^n f\Bigl(a + i \cdot \frac{b-a}{n}\Bigr) \cdot \frac{b-a}{n}
   $.}  \eod
 \end{Definition}
+
+\remark
+Diese Definition ist einfacher als die in der Literatur übliche Definition des
+\href{https://de.wikipedia.org/wiki/Riemannsches_Integral}{Riemann-Integrals}, bei der beliebige
+Zerlegungen des Intervalls $[a,b]$ und beliebige Stellen in den Teilintervallen zugelassen werden.
+Für stetige Funktionen und für beschränkte stückweise monotone Funktionen stimmen beide Definitionen
+überein, und nur solche Funktionen werden wir integrieren.  Für beliebige Funktionen ist unsere
+Definition dagegen zu schwach:  Die Funktion $f:[0,1] \rightarrow \mathbb{R}$ mit $f(x) = 1$ für
+$x \in \mathbb{Q}$ und $f(x) = 0$ für $x \not\in \mathbb{Q}$ wäre nach unserer Definition integrierbar
+mit dem Integral $1$, denn alle Stellen $\frac{i}{n}$, an denen wir $f$ auswerten, sind rational.  Diese
+Funktion ist aber nicht Riemann-integrierbar. \eox
 
 \noindent
 Der so eingeführte Integral-Begriff hat folgende Eigenschaften:
@@ -384,7 +396,8 @@ Der letzte Satz gibt Anlass zu einer Schreibweise.  Für eine Funktion $F$  defi
 $F(x) \Big|_u^v := F(v) - F(u)$.
 \\[0.2cm]
 Aus dem letzten Satz können wir eine wichtige Schlussfolgerung ziehen:  Ist $f:[a,b] \rightarrow\mathbb{R}$
-eine differenzierbare Funktion, so ist $f$ offenbar eine Stamm-Funktion der Funktion $f'(x)$.
+eine stetig differenzierbare Funktion, ist also $f$ differenzierbar und die Ableitung $f'$ stetig, so ist
+$f$ offenbar eine Stamm-Funktion der stetigen Funktion $f'(x)$.
 Also gilt:
 \begin{equation}
   \label{eq:hauptsatzKorollar}
@@ -706,6 +719,18 @@ Integral um, so erhalten wir
   \label{eq:umkehr}
   \int_a^x f(t)\, \dr t = x\cdot f(x) - a\cdot f(a) - \int_{f(a)}^{f(x)} g(t)\, \dr t 
 \end{equation}
+Bei der obigen geometrischen Überlegung haben wir wie in Abbildung \ref{fig:umkehr.eps}
+stillschweigend $a \geq 0$ und $f(a) \geq 0$ vorausgesetzt.  Ist $f$ stetig differenzierbar, so gilt die
+Gleichung (\ref{eq:umkehr}) aber allgemein:  Für $x = a$ haben beide Seiten den Wert $0$.  Leiten wir
+beide Seiten nach $x$ ab, so erhalten wir mit dem Satz über die Ableitung von Integralen und der
+Ketten-Regel auf der linken Seite $f(x)$ und auf der rechten Seite
+\\[0.2cm]
+\hspace*{1.3cm}
+$f(x) + x \cdot f'(x) - g\bigl(f(x)\bigr) \cdot f'(x) = f(x)$,
+\\[0.2cm]
+denn es gilt $g\bigl(f(x)\bigr) = x$.  Also unterscheiden sich beide Seiten nur um eine Konstante und
+diese hat den Wert $0$.
+
 Sind wir nur an Stamm-Funktionen interessiert, so können wir den konstanten Term $a\cdot f(a)$
 weglassen.  Dann schreibt sich die letzte Gleichung als
 \begin{equation}
@@ -723,7 +748,7 @@ $\bint \ln(x)\,\dr x = x\cdot \ln(x) - \exp\bigl(\ln(x)\bigr) = x\cdot \ln(x) - 
 \subsection{Berechnung der Fläche eines Kreises}
 Wir zeigen, wie sich der Flächen-Inhalt eines Kreises berechnen lässt.  Ein Kreis vom Radius 1 kann
 nach dem Satz des Pythagoras  in der Koordinaten-Ebene durch die Relation $x^2 + y^2 = 1$ dargestellt werden.
-Lösen wir diese Gleichung nach $x$ auf, so wird der Kreis durch die beiden Funktionen $x
+Lösen wir diese Gleichung nach $y$ auf, so wird der Kreis durch die beiden Funktionen $x
 \mapsto \sqrt{1 - x^2}$
 und $x \mapsto -\sqrt{1 - x^2}$ für $x\in[-1,1]$ beschrieben.  Wir beschränken
 uns nun auf den Viertelkreis im ersten Quadranten der Koordinaten-Ebene.  Die Fläche
@@ -834,34 +859,45 @@ l & = & \dint{0}{1} \sqrt{1 + \frac{x^2}{1 - x^2}\,}\, \dr x \\[0.5cm]
 \end{array}
 $
 \\[0.2cm]
-An dieser Stelle wenden wir die Substitutions-Regel
+Der Integrand ist an der Stelle $x = 1$ nicht definiert und wächst für $x \rightarrow 1$ über alle
+Grenzen.  Genau genommen handelt es sich also um ein uneigentliches Integral, wie wir es im
+Abschnitt \ref{section:uneigentlich} definieren:  Wir berechnen das Integral zunächst für eine obere
+Grenze $c$ mit $0 < c < 1$ und lassen danach $c$ gegen $1$ gehen.  Dazu wenden wir die
+Substitutions-Regel
 \\[0.2cm]
 \hspace*{1.3cm}
-$\dint{a}{b} f'(x) \cdot  g\bigl(f(x)\bigr)\, \dr x = \dint{f(a)}{f(b)} g(x)\, \dr x$
+$\dint{\alpha}{\beta} \varphi'(x) \cdot  h\bigl(\varphi(x)\bigr)\, \dr x = \dint{\varphi(\alpha)}{\varphi(\beta)} h(x)\, \dr x$
 \\[0.2cm]
 an, wobei wir 
 \\[0.2cm]
 \hspace*{1.3cm}
-$f(x) := \sin(x)$,\quad $g(x) := \ds \frac{1}{\sqrt{1 - x^2\,}}$, 
-\quad $a := 0$ \quad und \quad $b := \ds \frac{\pi}{2}$
+$\varphi(x) := \sin(x)$,\quad $h(x) := \ds \frac{1}{\sqrt{1 - x^2\,}}$, 
+\quad $\alpha := 0$ \quad und \quad $\beta := \arcsin(c)$
 \\[0.2cm]
 setzen. Wegen
 \\[0.2cm]
 \hspace*{1.3cm}
-$f'(x) = \cos(x)$, \quad $\sin(0) = 0$ \quad und \quad $\sin(\pi/2) = 1$
+$\varphi'(x) = \cos(x)$, \quad $\sin(0) = 0$ \quad und \quad $\sin\bigl(\arcsin(c)\bigr) = c$
 \\[0.2cm]
 folgt dann
 \\[0.2cm]
 \hspace*{1.3cm}
 $
 \begin{array}[t]{lcl}
-l & = & \dint{0}{\pi/2} \cos(x) \cdot \frac{1}{\sqrt{1 - \sin^2(x)}}\, \dr x  \\[0.6cm]
-  & = & \dint{0}{\pi/2} \cos(x) \cdot \frac{1}{\cos(x)}\, \dr x  \\[0.6cm]
-  & = & \dint{0}{\pi/2} 1\, \dr x  \\[0.6cm]
-  & = &  x \Bigl|_0^{\pi/2}  \\[0.4cm]
-  & = & \ds \frac{\pi}{2}  
+\dint{0}{c} \frac{1}{\sqrt{1 - x^2\,}}\, \dr x
+  & = & \dint{0}{\arcsin(c)} \cos(x) \cdot \frac{1}{\sqrt{1 - \sin^2(x)}}\, \dr x  \\[0.6cm]
+  & = & \dint{0}{\arcsin(c)} \cos(x) \cdot \frac{1}{\cos(x)}\, \dr x  \\[0.6cm]
+  & = & \dint{0}{\arcsin(c)} 1\, \dr x  \\[0.6cm]
+  & = & \arcsin(c).
 \end{array}
 $
+\\[0.2cm]
+Dabei haben wir $\sqrt{1 - \sin^2(x)\,} = \cos(x)$ benutzt, was wegen
+$0 \leq x \leq \arcsin(c) < \frac{\pi}{2}$ richtig ist.  Lassen wir nun $c$ gegen $1$ gehen, so erhalten
+wir, da der Arkussinus stetig ist,
+\\[0.2cm]
+\hspace*{1.3cm}
+$l = \lim\limits_{c \rightarrow 1} \arcsin(c) = \arcsin(1) = \ds\frac{\pi}{2}$
 \\[0.2cm]
 und das ist genau der Umfang eines Viertel-Kreises. \eod
 
@@ -915,6 +951,7 @@ sinnvoll, die Lösung in die folgenden Schritte aufzuteilen:
 
 
 \section{Uneigentliche Integrale}
+\label{section:uneigentlich}
 Ist bei dem Ausdruck $\int_a^b f(x)\,\dr x$ die Funktion $f$ an einer der Intervall-Grenzen
 nicht definiert, so bezeichnen wir den Ausdruck als \blue{uneigentliches Integral.}  Wir
 betrachten nur den Fall, dass die Funktion $f$ nur in dem halboffenen Intervall $(a, b]$
@@ -1043,10 +1080,10 @@ $
 \end{array}
 $
 \\[0.3cm]
-Im Falle $\alpha = 1$ haben wir
+Diese Rechnung setzt $\alpha \not= 1$ voraus.  Im Falle $\alpha = 1$ gilt stattdessen
 \\[0.2cm]
 \hspace*{1.3cm}
-$I(\alpha) = \ln(x)$.
+$\ds\int_1^x \frac{1}{t}\, \dr t = \ln(x)$.
 \\[0.2cm]
 Nun hängt alles davon ab, ob $\alpha < 1$, $\alpha = 1$ oder 
  $\alpha > 1$ ist.
@@ -1173,7 +1210,7 @@ $$
 \end{array}
 $$
 Abbildung \ref{fig:trapezoidal.eps} auf Seite \pageref{fig:trapezoidal.eps} zeigt die
-numerische Berechnung des Integrals $\int_0^1 \exp(x^2)\,\dr x $ mit Hilfe der Trapez-Regel.
+numerische Berechnung des Integrals $\int_0^1 \exp(-x^2)\,\dr x $ mit Hilfe der Trapez-Regel.
 In diesem Fall ist $n=3$.
 Führen wir die Berechnung tatsächlich aus, so erhalten wir die Näherung 
 \\[0.2cm]
@@ -1182,7 +1219,7 @@ $\dint{0}{1} \exp(-x^2)\,\dr x \approx 0.7399864752\cdots$.
 \\[0.2cm]
 Der exakte Wert ist $0.7468241328$, unter Berücksichtigung der Tatsache, dass wir $n=3$
 gewählt haben, ist die Näherung also gar nicht so schlecht.   Erhöhen wir $n$ auf den Wert 
-$300$, so erhalten wir mit der Trapez-Regel die Näherung $0.7468234519$, der Fehler ist
+$300$, so erhalten wir mit der Trapez-Regel die Näherung $0.7468234516$, der Fehler ist
 dann also kleiner als $10^{-6}$.  Im nächsten Satz geben wir eine theoretische Analyse des
 Fehlers.
 
@@ -1298,13 +1335,25 @@ p(x) & = & \ds f(x_{i-1})\cdot \frac{(x-x_i)\cdot (x-x_{i+1})}{(x_{i-1}-x_i)\cdo
 \end{array}$
 \\[0.2cm]
 Setzen wir hier $x_{i-1}= x_i-h$ und $x_{i+1}= x_i+h$ und
-integrieren dann $p(x)$ in dem Intervall $[x_{i}-h,x_{i}+h]$, so erhalten wir mit Hilfe von \textsl{SymPy} das Ergebnis 
-% x[i-1] := x[i] - h;
-% x[i+1] := x[i] + h;
-% p(x) := f[i-1] * (x - x[i])   * (x - x[i+1]) / ( (x[i-1] - x[i]  ) * (x[i-1] - x[i+1]) ) +
-%         f[i]   * (x - x[i-1]) * (x - x[i+1]) / ( (x[i]   - x[i-1]) * (x[i]   - x[i+1]) ) +
-%         f[i+1] * (x - x[i-1]) * (x - x[i])   / ( (x[i+1] - x[i-1]) * (x[i+1] - x[i]  ) );
-% IntKeppler := int( p(x), x = x[i-1] .. x[[i+1] );
+integrieren dann $p(x)$ in dem Intervall $[x_{i}-h,x_{i}+h]$, so können wir das Ergebnis mit
+dem Computer-Algebra-System \href{https://www.sympy.org}{\textsl{SymPy}} berechnen.  Da sich das Integral
+bei einer Verschiebung nicht ändert, dürfen wir dabei $x_i = 0$ annehmen.  Die Symbole \texttt{fm},
+\texttt{f0} und \texttt{fp} stehen für $f(x_{i-1})$, $f(x_i)$ und $f(x_{i+1})$:
+\begin{Verbatim}[ frame         = lines, 
+                  framesep      = 0.3cm, 
+                  numbers       = none,
+                  xleftmargin   = 1.3cm,
+                  xrightmargin  = 1.3cm,
+                ]
+    from sympy import symbols, integrate, factor
+
+    x, h, fm, f0, fp = symbols('x h f_m f_0 f_p')
+    p = (fm * x * (x - h) / (2 * h**2)
+         - f0 * (x + h) * (x - h) / h**2
+         + fp * (x + h) * x / (2 * h**2))
+    factor(integrate(p, (x, -h, h)))
+\end{Verbatim}
+Das Ergebnis dieser Rechnung ist \texttt{h*(4*f\_0 + f\_m + f\_p)/3}, wir haben also
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds \int_{x_{i-1}}^{x_{i+1}} p(x)\,\dr x = \frac{1}{6}\cdot \bigl(f(x_{i-1}) + 4 \cdot  f(x_i) + f(x_{i+1})\bigr)\cdot (x_{i+1}-x_{i-1})$
@@ -1322,16 +1371,16 @@ $0.7471804290$ und der Fehler ist bereits kleiner als $4 \cdot 10^{-4}$.
 Unterteilen wir das Intervall $[a,b]$ in $n$ Intervalle und ist darüber hinaus $n$ eine
 gerade Zahl, so können wir die Regel (\ref{eq:keplerFass}) jeweils auf die beiden  benachbarten
 Intervalle $[x_{2\cdot i},x_{2\cdot i+1}]$ und $[x_{2\cdot i+1},x_{2\cdot i+2}]$ anwenden,
-wobei der Index $i$ über alle Elemente der Menge $\{0,\cdots,(n-1)/2\}$ läuft.
+wobei der Index $i$ über alle Elemente der Menge $\{0,\cdots,n/2 - 1\}$ läuft.
 Setzen wir $h:=\frac{b-a}{n}$ und $x_i := a + i\cdot h$, so erhalten wir
 die Formel 
 \begin{equation}
   \label{eq:intSimpson}  
 \begin{array}[t]{lcl}
  \ds \int_a^b f(x)\,\dr x 
-& \approx & \ds\frac{h}{3}\cdot \sum\limits_{i=0}^{(n-1)/2} \Bigl( f(x_{2\cdot i}) + 4\cdot f(x_{2\cdot i+1}) + f(x_{2\cdot i+2}) \Bigr) \\[0.3cm]
-& = & \ds\frac{h}{3}\cdot \biggl(f(x_0) \;+\; 4\cdot \sum\limits_{i=0}^{(n-1)/2} f(x_{2\cdot i+1}) \;+\;
-                                                          2\cdot \sum\limits_{i=1}^{(n-1)/2} f(x_{2\cdot i}) \;+\; f(x_n)\biggr) \\[0.3cm]
+& \approx & \ds\frac{h}{3}\cdot \sum\limits_{i=0}^{n/2-1} \Bigl( f(x_{2\cdot i}) + 4\cdot f(x_{2\cdot i+1}) + f(x_{2\cdot i+2}) \Bigr) \\[0.3cm]
+& = & \ds\frac{h}{3}\cdot \biggl(f(x_0) \;+\; 4\cdot \sum\limits_{i=0}^{n/2-1} f(x_{2\cdot i+1}) \;+\;
+                                                          2\cdot \sum\limits_{i=1}^{n/2-1} f(x_{2\cdot i}) \;+\; f(x_n)\biggr) \\[0.3cm]
 \end{array}
 \end{equation}
 Die obige Formel trägt den Namen Simpson'sche Regel (Thomas Simpson, 1710--1761).
