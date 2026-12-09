@@ -415,6 +415,8 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
 44. stetige-funktionen.tex (whole file): This is the only chapter that still writes umlauts as \"a,
     {\ss} etc.  It is ASCII and compiles fine; converting it to real umlauts like the other chapters
     would make it easier to edit.  (I kept the \"a style for my corrections.)
+    STATUS: done.  All 211 escapes (\"a, \"o, \"u, \"A, {\ss}) were replaced by UTF-8 characters; none
+    occurred inside a listing.
 
 45. stetige-funktionen.tex:49-50: Definition of the limit of a function: "Außerdem gebe es mindestens eine
     Folge (x_n), die gegen x̂ konvergiert."  This condition is always true (take x_n = x̂).  It should be
