@@ -75,9 +75,13 @@ Chapter 1: Einleitung (einleitung.tex)
     (8), "Im achten Kapitel ... Fourier-Reihen" (9).  The overview also has no item for chapter 2/3
     separately (item 1 = chapter 2, item 2 = chapter 3, which is fine).  Using \ref to chapter labels
     would avoid this in the future.
+    STATUS: fixed.  Every chapter now has a label (chapter:<file name>) and the overview refers to the
+    chapters with \ref.  Chapters 4 and 5 now have separate items; the item for chapter 4 also mentions the
+    numerical zero-finding methods (bisection etc.), which the old overview attributed to "Anwendungen".
 
 2.  einleitung.tex:35: "b_{n+1} := ... für alle n ∈ ℕ".  Since ℕ = {0, 1, 2, ...} (see line 104), n = 0
     would define b_1 a second time in terms of an undefined b_0.  Should be n ∈ ℕ^* (or n ≥ 1).
+    STATUS: fixed.  Now "für alle n ∈ ℕ mit n ≥ 1" (ℕ^* is only introduced in chapter 3).
 
 3.  einleitung.tex:10-18: "Den Studenten empfehle ich ... in unserer Bibliothek vorhanden" refers to the
     DHBW library.  Also, the claim that the copyright of Courant's book has expired is doubtful: Courant

@@ -20,19 +20,20 @@ Aufgaben und bietet sich daher besonders zum \"Uben an.
 \section{\"Uberblick \"uber die Vorlesung}
 Im Rahmen der Vorlesung werden die folgenden Gebiete behandelt:
 \begin{enumerate}
-\item Da sich die Analysis mit den reellen Zahlen besch\"aftigt, beginnen wir damit, dass wir die
+\item Da sich die Analysis mit den reellen Zahlen besch\"aftigt, beginnen wir in Kapitel
+      \ref{chapter:reelle-zahlen} damit, dass wir die
       Menge $\mathbb{R}$ der reellen Zahlen zun\"achst axiomatisch als \blue{vollst\"andig geordneten K\"orper}
       charakterisieren und dann die Menge $\mathbb{R}$ mit Hilfe von   
       \href{http://de.wikipedia.org/wiki/Dedekindscher_Schnitt}{Dedekindschen Schnitten}
       definieren.  Aus Zeitgr\"unden werden wir die Diskussion der Dedekindschen Schnitte allerdings
       nur anrei\ss{}en k\"onnen.
-\item Anschlie\ss{}end f\"uhren wir den f\"ur den Rest der Vorlesung grundlegenden Begriff des 
+\item In Kapitel \ref{chapter:folgen-und-reihen} f\"uhren wir den f\"ur den Rest der Vorlesung grundlegenden Begriff des 
       \href{http://de.wikipedia.org/wiki/Grenzwert_(Folge)}{Grenzwerts} einer
       \href{http://de.wikipedia.org/wiki/Folge_(Mathematik)}{Folge} ein. 
       Wir werden beispielsweise sehen, dass die Folge $(b_1, b_2, b_3, \cdots)$, die induktiv durch
       \\[0.2cm]
       \hspace*{1.3cm}
-      $b_1 := 1$ \quad und \quad $\ds b_{n+1} := \frac{1}{2} \cdot \left(b_n + \frac{2}{b_n}\right)$ f\"ur alle $n \in \mathbb{N}$
+      $b_1 := 1$ \quad und \quad $\ds b_{n+1} := \frac{1}{2} \cdot \left(b_n + \frac{2}{b_n}\right)$ f\"ur alle $n \in \mathbb{N}$ mit $n \geq 1$
       \\[0.2cm]
       definiert ist, gegen die Zahl $\sqrt{2}$ \blue{konvergiert}.  Im Anschluss daran betrachten
       wir \href{https://de.wikipedia.org/wiki/Reihe_(Mathematik)}{Reihen}.  Wir werden
@@ -42,10 +43,13 @@ Im Rahmen der Vorlesung werden die folgenden Gebiete behandelt:
       $\ds\sum\limits_{n=0}^{\infty} q^n = \frac{1}{1 - q}$
       \\[0.2cm]
       gilt.
-\item Das vierte Kapitel diskutiert die Begriffe 
-      \href{http://de.wikipedia.org/wiki/Stetigkeit}{Stetigkeit} und 
-      \href{http://de.wikipedia.org/wiki/Differenzierbarkeit}{Differenzierbarkeit}.
-\item Das f\"unfte Kapitel zeigt verschiedene Anwendungen der bis dahin dargestellten Theorie.
+\item Kapitel \ref{chapter:stetige-funktionen} diskutiert den Begriff der
+      \href{http://de.wikipedia.org/wiki/Stetigkeit}{Stetigkeit}.  Als Anwendung stellen wir Verfahren
+      vor, mit denen sich die Nullstellen stetiger Funktionen numerisch berechnen lassen, beispielsweise das
+      Bisektions-Verfahren.
+\item Kapitel \ref{chapter:ableitung} f\"uhrt den Begriff der
+      \href{http://de.wikipedia.org/wiki/Differenzierbarkeit}{Differenzierbarkeit} ein.
+\item Kapitel \ref{chapter:anwendungen} zeigt verschiedene Anwendungen der bis dahin dargestellten Theorie.
       Insbesondere werden 
       \href{http://de.wikipedia.org/wiki/Taylorreihe}{Taylor-Reihen} diskutiert. Diese k\"onnen beispielsweise zur
       Berechnung der trigonometrischen Funktionen verwendet werden.  So werden wir beispielsweise
@@ -62,12 +66,12 @@ Im Rahmen der Vorlesung werden die folgenden Gebiete behandelt:
       \\[0.2cm]
       numerisch mit Hilfe einer
       \href{https://de.wikipedia.org/wiki/Fixpunktiteration}{Fixpunkt-Iteration} l\"osen k\"onnen. 
-\item Das sechste Kapitel besch\"aftigt sich mit der
+\item Kapitel \ref{chapter:integration} besch\"aftigt sich mit der
       \href{http://de.wikipedia.org/wiki/Integralrechnung}{Integralrechnung}.  Die Integralrechnung beschäftigt
       sich mit der Berechnung von Flächen unter einer Kurve.  
-\item Im siebten Kapitel zeigen wir, dass die Kreiszahl  \href{http://de.wikipedia.org/wiki/Kreiszahl}{$\pi$} 
+\item In Kapitel \ref{chapter:irrational} zeigen wir, dass die Kreiszahl  \href{http://de.wikipedia.org/wiki/Kreiszahl}{$\pi$} 
       und die Eulersche Zahl \href{http://de.wikipedia.org/wiki/Eulersche_Zahl}{$e$} keine rationalen Zahlen sind.
-\item Im achten Kapitel diskutieren wir \href{http://de.wikipedia.org/wiki/Fourierreihe}{Fourier-Reihen}.
+\item In Kapitel \ref{chapter:fourier} diskutieren wir \href{http://de.wikipedia.org/wiki/Fourierreihe}{Fourier-Reihen}.
       Unter anderem werden wir zeigen, dass
       \\[0.2cm]
       \hspace*{1.3cm}
@@ -75,7 +79,7 @@ Im Rahmen der Vorlesung werden die folgenden Gebiete behandelt:
       \\[0.2cm] 
       gilt.  Fourier-Reihen sind eine der Grundlagen der Theorie der
       \href{http://de.wikipedia.org/wiki/Digitale_Signalverarbeitung}{digitalen Signalverarbeitung}.
-\item Das letzte Kapitel gibt einen kurzen Ausblick auf
+\item Das letzte Kapitel, Kapitel \ref{chapter:rundungsfehler}, gibt einen kurzen Ausblick auf
       \href{http://de.wikipedia.org/wiki/Rundungsfehler}{Rundungsfehler}. 
 \end{enumerate}
 
