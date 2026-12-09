@@ -87,6 +87,8 @@ Chapter 1: Einleitung (einleitung.tex)
     DHBW library.  Also, the claim that the copyright of Courant's book has expired is doubtful: Courant
     died in 1972, so in Germany his works are protected until 2042.  (The archive.org copy may be
     legal in the USA because the copyright was not renewed, but the sentence as written is not correct.)
+    STATUS: fixed.  The library recommendation and the copyright claim were removed; the link to Courant's
+    book is kept ("Das Buch von Richard Courant ist im Netz unter ... zu finden.").
 
 4.  einleitung.tex:106-108: The book relies on the notation of the author's lecture notes on linear
     algebra (link to GitHub).  Readers of the paperback may not have those notes.  Consider a short
