@@ -146,6 +146,9 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
     division* will be defined on 𝒟.  The multiplicative inverse (division) is never defined, and the
     exercise on the supremum (line 824) is the only part of the completeness proof.  Either reduce the
     announcement or add a remark that the inverse is left to the literature.
+    STATUS: fixed.  The announcement now mentions only ≤, addition and multiplication; the closing paragraph
+    defines A^{-1} := ({q ≤ 0} ∪ {q > 0 | 1/q ∉ A})^* for positive A and A^{-1} := −((−A)^{-1}) for
+    negative A (without proofs, like the field axioms).
 
 11. reelle-zahlen.tex:1081-1087, 1142, 1170: A* is defined by removing max(A) "falls max(A) existiert
     und max(A) ∈ A ist".  A maximum is by definition an element of the set, so the second condition is
