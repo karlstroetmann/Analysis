@@ -317,6 +317,11 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 
 29. folgen-und-reihen.tex:1179: The output figure uses xleftmargin = -1.5cm, i.e. it sticks out into the
     left margin (100 digits per line).  This will not fit a smaller book page (G1, G13).
+    STATUS: fixed.  mySqrt now prints 50 digits (nDecimalPlaces(b, 50)) for b_2, ..., b_9 (range(2, 10),
+    labels f'{n}: ', so the {n:2} of item 27 is gone); the output lines have 55 characters and the figure
+    uses the normal frame of the code listings (xleftmargin = xrightmargin = 1.3cm, normal font size).  The
+    text says "die ersten 50 Stellen" and "ab b_8 ändern sich die ersten 50 Stellen nicht mehr" (b_3: 2, ...,
+    b_7: 47 digits).  Notebook cells 14 and 15 changed alike; its analysis cells still count up to b_10.
 
 30. folgen-und-reihen.tex:1314: "erst ab einem Index k > 1 definiert" — should be k ≥ 1 (e.g. a_n = 1/n
     is defined from index 1).
