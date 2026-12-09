@@ -93,6 +93,9 @@ Chapter 1: Einleitung (einleitung.tex)
 4.  einleitung.tex:106-108: The book relies on the notation of the author's lecture notes on linear
     algebra (link to GitHub).  Readers of the paperback may not have those notes.  Consider a short
     section on set notation or a reference to the published linear algebra book.
+    STATUS: fixed.  The section "Notation" now lists the conventions used in the book (ℕ, junctors and
+    quantifiers, set notation, pairs/tuples, functions) and ends with a link to the GitHub repository of
+    the linear algebra notes.  The old link to .../Script/lineare-algebra.pdf returned 404.
 
 5.  einleitung.tex:111-122: Section "Eine Bitte" (e-mail, Discord, pull requests, "innerhalb meiner
     Vorlesung") is addressed to the students of the course.  Needs rewriting for a book (e.g. an errata
