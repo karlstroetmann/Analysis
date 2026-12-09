@@ -1147,21 +1147,22 @@ $ \lim\limits_{n\rightarrow\infty} b_n = \sqrt{a} $
 \\[0.2cm]
 Abbildung \ref{fig:sqrt.py} auf Seite \pageref{fig:sqrt.py}
 zeigt die Definition einer Funktion \texttt{mySqrt}()
-in \textsl{Python}, die die ersten 9 Glieder der Folge
-berechnet und dann jeweils mit Hilfe der Funktion $\texttt{nDecimalPlaces}()$ die ersten
-100 Stellen der Werte ausgibt.  Damit die Folgeglieder exakt berechnet werden, rechnet das Programm
+in \textsl{Python}, die ausgehend von $b_1$ die Folgenglieder $b_2$, $\cdots$, $b_{10}$
+berechnet und jeweils mit Hilfe der Funktion $\texttt{nDecimalPlaces}()$ die ersten
+100 Stellen hinter dem Komma ausgibt; die Zeile mit der Nummer $n$ enthält das Folgenglied $b_n$.
+Damit die Folgeglieder exakt berechnet werden, rechnet das Programm
 nicht mit Fließkomma-Zahlen, sondern mit Brüchen: Ein Objekt der Klasse \texttt{Fraction} aus
 dem Modul \texttt{fractions} stellt eine rationale Zahl als Paar aus Zähler und Nenner dar.  Der
 Aufruf $\texttt{nDecimalPlaces}(q, n)$ rundet die Zahl $q \cdot 10^n$ mit Hilfe der ganzzahligen
 Division \texttt{//} ab und gibt so die Zahl $q$ mit den ersten $n$ Stellen hinter dem Komma als
 String zurück.
 
-Die von diesem Programm berechnete Ausgabe ist in
+Die Ausgabe des Aufrufs \texttt{mySqrt(2)} ist in
 Abbildung \ref{fig:sqrt-output} gezeigt.  Sie können sehen, dass die Folge sehr schnell
-konvergiert.   $b_2$ stimmt auf 2 Stellen hinter dem Komma mit dem Ergebnis überein,
-bei $b_3$ sind es bereits 5 Stellen, bei $b_4$ sind es 11 Stellen, bei $b_5$ sind es 23
-Stellen, bei $b_6$ sind es 47 Stellen, bei $b_7$ haben wir 96 Stellen und ab dem Folgeglied $b_8$ 
-ändern sich die ersten 100 Stellen hinter dem Komma nicht mehr.  
+konvergiert.   $b_3$ stimmt auf 2 Stellen hinter dem Komma mit dem Ergebnis überein,
+bei $b_4$ sind es bereits 5 Stellen, bei $b_5$ sind es 11 Stellen, bei $b_6$ sind es 23
+Stellen, bei $b_7$ sind es 47 Stellen, bei $b_8$ haben wir 96 Stellen und ab dem Folgeglied $b_9$
+ändern sich die ersten 100 Stellen hinter dem Komma nicht mehr.
 
 In modernen Mikroprozessoren wird übrigens eine verfeinerte Version des in diesem
 Abschnitt beschriebenen Verfahrens eingesetzt.  Die Verfeinerung besteht im Wesentlichen
@@ -1184,15 +1185,15 @@ berechnet.
                   xleftmargin   = -1.5cm,
                   xrightmargin  = 0.5cm,
                 ]
-1: 1.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-2: 1.4166666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
-3: 1.4142156862745098039215686274509803921568627450980392156862745098039215686274509803921568627450980392
-4: 1.4142135623746899106262955788901349101165596221157440445849050192000543718353892683589900431576443402
-5: 1.4142135623730950488016896235025302436149819257761974284982894986231958242289236217849418367358303565
-6: 1.4142135623730950488016887242096980785696718753772340015610131331132652556303399785317871612507104752
-7: 1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276416016
-8: 1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727
-9: 1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727
+ 2: 1.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+ 3: 1.4166666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666
+ 4: 1.4142156862745098039215686274509803921568627450980392156862745098039215686274509803921568627450980392
+ 5: 1.4142135623746899106262955788901349101165596221157440445849050192000543718353892683589900431576443402
+ 6: 1.4142135623730950488016896235025302436149819257761974284982894986231958242289236217849418367358303565
+ 7: 1.4142135623730950488016887242096980785696718753772340015610131331132652556303399785317871612507104752
+ 8: 1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276416016
+ 9: 1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727
+10: 1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727
 \end{Verbatim}
 }
 \vspace*{-0.3cm}
@@ -1226,9 +1227,9 @@ berechnet.
             b = Fraction(1)
         else:
             b = a
-        for n in range(1, 10):
+        for n in range(2, 11):
             b = Fraction(1, 2) * (b + a / b)
-            print(f'{n}: {nDecimalPlaces(b, 100)}')
+            print(f'{n:2}: {nDecimalPlaces(b, 100)}')
         return b
 \end{Verbatim}
 \vspace*{-0.3cm}

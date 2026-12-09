@@ -303,6 +303,11 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     Stellen, ab b_8 ..." — these numbers belong to b_3, b_4, ..., b_8, b_9.  (The digit counts themselves
     were checked with Python and are correct for the printed lines.)  Also "die ersten 9 Glieder der
     Folge" are actually b_2, ..., b_10.
+    STATUS: fixed.  The loop of mySqrt now runs over range(2, 11) and prints f'{n:2}: ...', so the line
+    labelled n shows b_n (labels 2..10); listing, output and notebook (cells 14, 15, 17) changed alike.  The
+    text names the call mySqrt(2), says "die Folgenglieder b_2, ..., b_10" and gives the digit counts for
+    b_3, ..., b_8 and "ab b_9" (checked again with Python).  The output lines are one character longer;
+    they already ran about 1.8 cm past the right end of the frame before (item 29).
 
 28. folgen-und-reihen.tex:1161-1169: "In modernen Mikroprozessoren wird übrigens eine verfeinerte Version
     des in diesem Abschnitt beschriebenen Verfahrens eingesetzt."  This is only partly true: many FPUs
