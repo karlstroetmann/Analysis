@@ -167,6 +167,8 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
     Maximum."  M was defined as a subset of ℤ (line 1233), not of ℕ.  Should be "nach oben beschränkte
     und nicht-leere Menge ganzer Zahlen".  Also line 1238: that M is non-empty needs the Archimedean
     property (choose a ∈ A and n ≤ a/r), not only that A is closed downwards.
+    STATUS: fixed.  "nach oben beschränkte und nicht-leere Menge ganzer Zahlen"; non-emptiness is now shown
+    with an element a ∈ A and an integer n ≤ a/r.
 
 14. reelle-zahlen.tex:1287: "Nach Definition von A·B gilt 0 = 0·0 ∈ A·B."  The first set in the
     definition only contains products x·y with x > 0 and y > 0, so 0 is in A·B because of the second
