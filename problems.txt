@@ -290,6 +290,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     Folgenglieder a_n kleiner als x sind.  Mathematiker sagen an dieser Stelle, dass fast alle
     Folgenglieder kleiner als x sind."  The last sentence is wrong: it must be "dass fast alle
     Folgenglieder größer oder gleich x sind".
+    STATUS: fixed.  The sentence now says "fast alle Folgenglieder größer oder gleich x".
 
 26. folgen-und-reihen.tex:1083-1086: "Es gilt a_1 > 0 ... a_n > 0 für alle n ∈ ℕ".  The sequence is
     called b_n here, so it must be b_1 > 0 and b_n > 0 for all n ∈ ℕ^*.
