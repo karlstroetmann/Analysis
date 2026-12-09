@@ -1769,7 +1769,7 @@ die Definition der Partial-Summen ein, so erhalten wir
 \hspace*{1.3cm}
 $ \begin{array}{lcl}
    \left| s_{m} - s_n \right| & = & \left| s_{n+l} - s_n \right| \\[0.2cm]
-                              & = & \ds \left| \sum\limits_{i=1}^{n+l} a_i - \sum\limits_{i=1}^n a_i \right| \\[0.5cm]
+                              & = & \ds \left| \sum\limits_{i=0}^{n+l} a_i - \sum\limits_{i=0}^n a_i \right| \\[0.5cm]
                               & = & \ds \left| \sum\limits_{i=n+1}^{n+l} a_i \right| 
    \end{array}
 $
@@ -1909,18 +1909,18 @@ existieren und das steht im Widerspruch zur Voraussetzung.
 Wir zeigen, dass die Reihe 
 \\[0.2cm]
 \hspace*{1.3cm}
- $\ds\Reihe{\frac{1}{\sqrt{i\,}}}$ \\[0.2cm]
+ $\ds\ReiheEins{\frac{1}{\sqrt{i\,}}}$ \\[0.2cm]
 nicht konvergiert.  Dazu
 benutzen wir das Minoranten-Kriterium und zeigen, dass die
 Reihe
 \\[0.2cm]
 \hspace*{1.3cm}
- $\ds\Reihe{\frac{1}{i}}$ 
+ $\ds\ReiheEins{\frac{1}{i}}$ 
 \\[0.2cm]
 eine divergente Minorante der Reihe
 \\[0.2cm]
 \hspace*{1.3cm}
-  $\ds\Reihe{\frac{1}{\sqrt{i}}}$ 
+  $\ds\ReiheEins{\frac{1}{\sqrt{i}}}$ 
 \\[0.2cm]
 ist, denn es gilt: 
 \\[0.2cm]
@@ -1934,7 +1934,7 @@ $
 \end{array}
 $
 \\[0.2cm]
-Da die letzte Ungleichung offenbar für alle $i \in \mathbb{N}$ wahr ist, ist der Beweis abgeschlossen.
+Da die letzte Ungleichung offenbar für alle $i \in \mathbb{N}^*$ wahr ist, ist der Beweis abgeschlossen.
 \qed
 
 \begin{Satz}[Quotienten-Kriterium]
@@ -2267,7 +2267,7 @@ Dann haben wir für alle $n \geq K$ die folgende Abschätzung:
 Diese Abschätzung zeigt, dass die geometrische Reihe eine konvergente Majorante der Reihe
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds\sum\limits_{n=1}^\infty a_n\cdot v^n$ 
+$\ds\sum\limits_{n=0}^\infty a_n\cdot v^n$ 
 \\[0.2cm]
 ist.  Damit folgt die Konvergenz dieser Reihe aus dem
 Majoranten-Kriterium. \qed 

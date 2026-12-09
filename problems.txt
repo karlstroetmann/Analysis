@@ -356,10 +356,12 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 33. folgen-und-reihen.tex:1768: The partial sums are defined as s_n = Σ_{i=0}^n a_i (line 1751), but the
     computation uses Σ_{i=1}^{n+l} a_i − Σ_{i=1}^n a_i.  The lower index should be 0 (the result is the
     same).
+    STATUS: fixed.
 
 34. folgen-und-reihen.tex:1908-1933: \Reihe{1/√i} and \Reihe{1/i} start at i = 0 (the macro \Reihe uses
     Σ_{i=0}^n), so the first term is 1/0.  Use \ReiheEins.  Line 1933 "für alle i ∈ ℕ wahr" (i ≥ 1) is
     false for i = 0.
+    STATUS: fixed.  The three series use \ReiheEins, the last sentence says i ∈ ℕ^*.
 
 35. folgen-und-reihen.tex:1948-1976 (Quotienten-Kriterium): the series starts at i = 0, the claimed
     majorant is \Reihe{a_1 · q^i}, but the induction shows a_n ≤ a_1 · q^{n−1} for n ≥ 1, i.e. the
@@ -370,6 +372,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     treated separately (it does not matter for convergence, but should be said).
 
 37. folgen-und-reihen.tex:2268: Σ_{n=1}^∞ a_n v^n should start at n = 0.
+    STATUS: fixed.
 
 38. folgen-und-reihen.tex:2484-2486: The hypothesis gives | |a_n/a_{n+1}| − R | < ε, but the chain of
     inequalities uses |a_n/a_{n+1} − R| (without the inner absolute value).  For complex coefficients
