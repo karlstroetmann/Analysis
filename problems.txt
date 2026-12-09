@@ -606,45 +606,69 @@ Chapter 6: Anwendungen (anwendungen.tex)
     the whole interval, but g_0'(0) = 0 at the end point 0 (and likewise for g_1, ..., g_n).  The
     theorem would have to be stated with g' ≠ 0 only on the open interval.  Also x < 0 (interval
     [x,0]) is not mentioned, and χ_1 should lie in the open interval.
+    STATUS: fixed. The extended mean value theorem now only requires g'(x) ≠ 0 on the open interval (a,b)
+    (the exercise proving it via Rolle still works). The proof of the Lagrange remainder treats x = 0
+    separately, does the case x > 0 and says that x < 0 is analogous with [x,0], [χ_1,0], ...; it notes that
+    g_0'(t) = (n+1)t^n ≠ 0 on (0,x), and all χ_k lie in open intervals.
 
 73. anwendungen.tex:198: "auf die beiden Funktionen error_n^{(k)}(χ_k) und g_k(x)" — the function is
     error_n^{(k)}(x); χ_k is a point.
+    STATUS: fixed.
 
 74. anwendungen.tex:383: "= −Σ_{k=1}^n x^k/k" — the upper limit must be ∞.  Line 385: "Subtrahieren wir
     diese Gleichung von der Gleichung (eq:taylorLnLagrange)" — the series (eq:taylorLnSimple) is meant,
     not the Lagrange form.
+    STATUS: fixed (upper limit ∞; reference to eq:taylorLnSimple).
 
 75. anwendungen.tex:441-444: n ≥ 9 means that the sum runs from 0 to 9, i.e. 10 terms are needed, not
     "die ersten 9 Glieder".  (The value 0.69314718054981171974 and the error ≈ 10^{-11} were checked and
     are correct.)
+    STATUS: fixed ("die Glieder mit den Indizes 0 bis 9, also die ersten 10 Glieder").
 
 76. anwendungen.tex:571: "|arctan(x) − Σ (−1)^k/(2k+1)| ≤ ..." — it must be arctan(1) (the sum does not
     depend on x).
+    STATUS: fixed.
 
 77. anwendungen.tex:627-633: Taking arctan on both sides is only allowed if arctan(x) + arctan(y) lies in
     (−π/2, π/2), i.e. for x·y < 1.  This condition is missing in the addition theorem
     (eq:arcTangensAddition) and in (eq:arctandouble) (|x| < 1).  It is satisfied in all applications.
+    STATUS: fixed. The text explains that arctan(tan(z)) = z needs -π/2 < z < π/2, assumes x·y < 1 and shows
+    briefly why arctan(x) + arctan(y) then lies in that interval (via arctan(1/y) = π/2 - arctan(y) for y >
+    0); both formulas carry their condition (x·y < 1 resp. |x| < 1), and the proof of Machin's formula says
+    that the conditions hold.
 
 78. anwendungen.tex:511, 690, 699 write "Arcus-Tangens", lines 541, 590, 627, 657 "Arkustangens".  One
     spelling should be used.  (I changed "Cosinus" to "Kosinus" for consistency with the rest of the
     book.)
+    STATUS: fixed. "Arkustangens" everywhere (also ableitung.tex "Arkustangens-Funktion"), matching
+    Sinus/Kosinus/Tangens.
 
 79. anwendungen.tex:719: "ein Polynom p(x) vom Grad n" — should be "vom Grad höchstens n" (the exercise at
     line 983 says "vom Grad ≤ n").
+    STATUS: fixed ("vom Grad höchstens n").
 
 80. anwendungen.tex:802: "Σ y_k L_k(x_j) = Σ y_j δ_{j,k}" — inside the sum it must be y_k δ_{k,j}.
+    STATUS: fixed.
 
 81. anwendungen.tex:904-908: Error in the computation of c_2: c_1 = (y_1 − y_0)/(x_1 − x_0), but the
     text substitutes (y_1 − y_0)/(x_2 − x_0).  All four lines must have x_1 − x_0 in the denominator of
     the c_1 term, giving c_2 = ((y_2−y_0)/(x_2−x_0) − (y_1−y_0)/(x_1−x_0))/(x_2−x_1).
+    STATUS: fixed (x_1 - x_0 in all four lines).
 
 82. anwendungen.tex:913-923: The induction start "k = 1: Für alle i = 0,...,n setzen wir [x_k]_dd :=
     y_k" should read [x_i]_dd := y_i.  The text alternates between "Rang k" (line 913) and "Ordnung k"
     (line 925).  The claim c_k = [x_0,...,x_k]_dd (line 931) is not proved.
+    STATUS: fixed. The induction start reads [x_i]_dd := y_i, the ranks run from 1 to n+1 (rank k = k
+    arguments), "Ordnung" was replaced by "Rang", and a proof of c_k = [x_0,...,x_k]_dd was added: by
+    induction the leading coefficient of the interpolation polynomial p_{i,m} of x_i..x_{i+m} is
+    [x_i..x_{i+m}]_dd (Neville's recursion plus uniqueness from the exercise, now labelled
+    aufgabe:interpolation-eindeutig), and the truncated Newton polynomial p_k equals p_{0,k}.
 
 83. anwendungen.tex:973: "für i = 1,...,n−k−1 gibt es also z_i" — there are n+1−k zeros, hence n−k gaps,
     so i must run from 1 to n−k.  The induction step also does not say that this gives n−k = n+1−(k+1)
     zeros.
+    STATUS: fixed (i = 1, ..., n-k; the z_i are distinct because the intervals are disjoint, giving
+    n+1-(k+1) zeros).
 
 84. anwendungen.tex:1091: "indem wir x_1 := 0 und x_{n+1} := cos(x_n) definiert hatten" — in chapter 3 the
     sequence starts with x_1 := 1 (folgen-und-reihen.tex:64 and the program).

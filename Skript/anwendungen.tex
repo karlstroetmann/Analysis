@@ -156,9 +156,13 @@ $\textsl{error}_n^{(k)}(0) = 0$ \quad für alle $k=0,\cdots,n$.
 Dies folgt aus der Definition des Abbruch-Fehlers, denn wir hatten die Taylor-Reihe ja
 gerade so definiert, dass die Ableitungen der Funktion $f$ an der Stelle $0$ mit den Ableitungen der Taylor-Reihe
 übereinstimmen.   
+Für $x = 0$ gilt $\textsl{error}_n(0) = 0$.  Wir betrachten im Folgenden den Fall $x > 0$.  Der Fall
+$x < 0$ geht analog, wenn wir die Intervalle $[0,x]$, $[0,\chi_1]$, $\cdots$ durch $[x,0]$,
+$[\chi_1,0]$, $\cdots$ ersetzen.
 Jetzt wenden wir auf die Funktionen $\textsl{error}_n(x)$ und $g_0(x) := x^{n+1}$ in dem Intervall
 $[0,x]$ den erweiterten 
-Mittelwert-Satz an.  Dann gibt es ein $\chi_1 \in [0,x]$, so dass 
+Mittelwert-Satz an.  Das ist möglich, denn die Ableitung $g_0'(t) = (n+1) \cdot t^n$ ist für alle
+$t \in (0,x)$ von $0$ verschieden.  Dann gibt es ein $\chi_1 \in (0,x)$, so dass 
 \begin{equation}
   \label{eq:taylorErr0}  
 \bruch{\dfo \err{\chi_1}}{ \dfo g_0(\chi_1)} = \bruch{\textsl{error}_n(x) - \textsl{error}_n(0)}{g_0(x) - g_0(0)}
@@ -172,7 +176,7 @@ Wegen $\err{0} = 0$ und $g_0(0) = 0$  vereinfacht sich Gleichung (\ref{eq:taylor
 \end{equation}
 Nun wenden wir in dem Intervall $[0,\chi_1]$ den erweiterten  Mittelwert-Satz 
 auf die beiden Funktionen $\erri{x}{1}$ und 
-$g_1(x) := (n+1)\cdot x^n$ an.  Dann gibt es ein $\chi_2 \in[0,\chi_1]$, so dass
+$g_1(x) := (n+1)\cdot x^n$ an.  Dann gibt es ein $\chi_2 \in (0,\chi_1)$, so dass
 \begin{equation}
   \label{eq:taylorErr1}  
 \bruch{\dfo \erri{\chi_2}{1}}{ \dfo g_1(\chi_2)} = \bruch{\erri{\chi_1}{1} - \erri{0}{1}}{g_1(\chi_1) - g_1(0)}
@@ -186,7 +190,7 @@ unter Berücksichtigung von Gleichung (\ref{eq:taylorErr0a}) zu
 \bruch{\erri{\chi_1}{1}}{(n+1)\cdot \chi_1^{n}} = \bruch{\textsl{error}_n(x)}{x^{n+1}}$.
 \\[0.3cm]
 Dieses Spiel können wir fortsetzen.  Wenn wir $k$-mal den erweiterten Mittelwert-Satz
-anwenden und $k \leq n$ ist, erhalten wir ein $\chi_k \in [0,\chi_{k-1}]$, so dass gilt:
+anwenden und $k \leq n$ ist, erhalten wir ein $\chi_k \in (0,\chi_{k-1})$, so dass gilt:
 \begin{equation}
   \label{eq:taylorErrk}
 \bruch{\erri{\chi_k}{k}}{\frac{(n+1)!}{(n+1-k)!}\cdot \chi_k^{n+1-k}} = 
@@ -195,9 +199,9 @@ anwenden und $k \leq n$ ist, erhalten wir ein $\chi_k \in [0,\chi_{k-1}]$, so da
 Um diese Behauptung per Induktion nach $k$ zu beweisen, bemerken wir, dass der Induktions-Anfang
 $k=1$ bereits bewiesen wurde.  Im Induktions-Schritt
 wenden wir in dem Intervall $[0,\chi_k]$
-auf die beiden Funktionen $\erri{\chi_k}{k}$ und 
+auf die beiden Funktionen $\erri{x}{k}$ und 
 $g_{k}(x) :=  \bruch{(n+1)!}{(n+1 - k)!}\cdot x^{n+1-k}$ den erweiterten
-Mittelwert-Satz an.  Wir finden dann ein $\chi_{k+1} \in [0,\chi_k]$, so dass
+Mittelwert-Satz an.  Wir finden dann ein $\chi_{k+1} \in (0,\chi_k)$, so dass
 \begin{equation}
   \label{eq:taylorDiffInd}
 \bruch{\dfo \erri{\chi_{k+1}}{k}}{\dfo g_{k}(\chi_{k+1})} =
@@ -236,7 +240,7 @@ Setzen wir in der Gleichung
 \bruch{\erri{\chi_n}{n}}{(n+1)!\cdot \chi_n} = \bruch{\textsl{error}_n(x)}{x^{n+1}}
 \end{equation}
 gezeigt. Wir wenden den erweiterten Mittelwert-Satz auf die Funktionen $\erri{x}{n}$
-und $x \mapsto (n+1)!\cdot x$ an.  Dann erhalten wir ein $\chi \in [0,\chi_n] \subseteq [0,x]$, so dass
+und $x \mapsto (n+1)!\cdot x$ an.  Dann erhalten wir ein $\chi \in (0,\chi_n) \subseteq (0,x)$, so dass
 \begin{equation}
   \label{eq:taylorErrn}
   \bruch{\dfo \erri{\chi}{n}}{\dfo (n+1)!\cdot x (\chi)} = 
@@ -265,7 +269,7 @@ Gleichung (\ref{eq:taylorErrna}), so finden wir
     \bruch{f^{(n+1)}(\chi)}{(n+1)!} = \bruch{\textsl{error}_n(x)}{x^{n+1}}. 
 \end{equation}
 Setzen wir hier die Definition von $\textsl{error}_n(x)$ ein und multiplizieren die Gleichung mit
-$x^{n+1}$, so haben wir gezeigt, dass es ein $\chi \in [0,x]$ gibt, so dass
+$x^{n+1}$, so haben wir gezeigt, dass es ein $\chi$ zwischen $0$ und $x$ gibt, so dass
 \begin{equation}
   \label{eq:taylorLagrange}
   \merke{$\ds f(x) = \sum\limits_{k=0}^n \bruch{f^{(k)}(0)}{k!} \cdot  x^k + f^{(n+1)}(\chi)\cdot \frac{x^{n+1}}{(n+1)!}$}
@@ -380,9 +384,9 @@ Gleichung (\ref{eq:taylorLnSimple}) $x$ durch $-x$ und erhalten
   \label{eq:taylorLnSimpleMinus}
   \ln(1-x) = \sum\limits_{k=1}^\infty (-1)^{k+1}\cdot \bruch{(-x)^k}{k} 
     = \sum\limits_{k=1}^\infty (-1)^{k+1}\cdot \bruch{(-1)^k\cdot x^k}{k} 
-    = -\sum\limits_{k=1}^n \bruch{x^k}{k} 
+    = -\sum\limits_{k=1}^\infty \bruch{x^k}{k} 
 \end{equation}
-Subtrahieren wir diese Gleichung von der  Gleichung (\ref{eq:taylorLnLagrange}), so erhalten
+Subtrahieren wir diese Gleichung von der  Gleichung (\ref{eq:taylorLnSimple}), so erhalten
 wir 
 \begin{equation}
   \label{eq:taylorLnEfficient}
@@ -438,7 +442,8 @@ $
 $
 \\[0.2cm]
  Um $\ln(2)$ auf eine Genauigkeit von $10^{-9}$ zu berechnen, reicht es also aus, wenn wir
- in der Formel (\ref{eq:taylorLnEfficient}) die ersten 9 Glieder der Summe berücksichtigen.  Wir erhalten
+ in der Formel (\ref{eq:taylorLnEfficient}) die Glieder mit den Indizes $0$ bis $9$, also die ersten
+ 10 Glieder der Summe berücksichtigen.  Wir erhalten
  \\[0.2cm]
  \hspace*{1.3cm} $\ln(2) \approx 2 \cdot  \displaystyle\sum\limits_{n=0}^9
  \bruch{1}{2\cdot n+1}\left(\frac{1}{3}\right)^{2\cdot n+1} \approx 0.69314718054981171974$
@@ -508,7 +513,7 @@ die auf
 \eox
 
 
-\subsection{Berechnung des Arcus-Tangens}
+\subsection{Berechnung des Arkustangens}
 Die direkte Berechnung der Taylor-Reihe einer Funktion mit Hilfe der Formel
 (\ref{eq:taylorFormula}) ist unter Umständen sehr mühsam.  Wollen wir beispielsweise die
 Funktion $x \mapsto \arctan(x)$ in einer Taylor-Reihe entwickeln, so berechnen wir mit 
@@ -567,7 +572,7 @@ dass der Abbruch-Fehler durch das erste weggelassene Glied abgeschätzt werden k
 Formel heißt das, dass der Abbruch-Fehler wie folgt abgeschätzt werden kann:
 \\[0.3cm]
 \hspace*{1.3cm}
-$\left|\arctan(x) - \sum\limits_{k=0}^n (-1)^k \cdot  \bruch{1}{2\cdot k+1}\right| \leq \bruch{1}{2\cdot (n+1)+1}$
+$\left|\arctan(1) - \sum\limits_{k=0}^n (-1)^k \cdot  \bruch{1}{2\cdot k+1}\right| \leq \bruch{1}{2\cdot (n+1)+1}$
 \\[0.3cm]
 Überlegen wir, wie viele Glieder der Summe benötigt werden, um $\ds\frac{\pi}{4}$ auf eine Genauigkeit von $10^{-9}$ 
 zu berechnen.  Dann muss $n$ die folgende Ungleichung erfüllen:
@@ -623,18 +628,28 @@ erhalten
 \hspace*{1.3cm}
 $\tan(\arctan(x) + \arctan(y)) = \bruch{\tan(\arctan(x)) + \tan(\arctan(y))}{1 - \tan(\arctan(x)) \cdot  \tan(\arctan(y))}$
 \\[0.3cm]
-Nehmen wir nun von beiden Seiten dieser Gleichung den Arkustangens und berücksichtigen,
-dass $\tan(\arctan(x)) = x$ 
+Wir wollen nun von beiden Seiten dieser Gleichung den Arkustangens nehmen.  Dabei müssen wir beachten,
+dass die Gleichung $\arctan(\tan(z)) = z$ nur für $-\frac{\pi}{2} < z < \frac{\pi}{2}$ gilt.  Wir setzen
+daher $x \cdot y < 1$ voraus.  Dann liegt $\arctan(x) + \arctan(y)$ in diesem Intervall: Haben $x$ und
+$y$ verschiedene Vorzeichen oder ist eine der beiden Zahlen gleich $0$, so ist das klar.  Sind $x$ und $y$
+positiv, so folgt aus $x < \frac{1}{y}$ die Ungleichung
+\\[0.2cm]
+\hspace*{1.3cm}
+$\arctan(x) < \arctan\bigl(\frac{1}{y}\bigr) = \frac{\pi}{2} - \arctan(y)$,
+\\[0.2cm]
+denn für $0 < \beta < \frac{\pi}{2}$ gilt $\tan\bigl(\frac{\pi}{2} - \beta\bigr) =
+\frac{\cos(\beta)}{\sin(\beta)} = \frac{1}{\tan(\beta)}$.  Sind $x$ und $y$ negativ, so argumentieren
+wir genauso mit $-x$ und $-y$.  Berücksichtigen wir noch, dass $\tan(\arctan(x)) = x$ 
 und $\tan(\arctan(y)) = y$  gilt, so erhalten wir das Additions-Theorem für den
 Arkustangens:
 \begin{equation}
   \label{eq:arcTangensAddition}
-  \arctan(x) + \arctan(y) = \arctan\left(\bruch{x + y}{1 - x \cdot  y}\right)
+  \arctan(x) + \arctan(y) = \arctan\left(\bruch{x + y}{1 - x \cdot  y}\right) \quad \mbox{falls $x \cdot y < 1$.}
 \end{equation}
 Hier setzen wir nun $y := x$.  Das liefert
 \begin{equation}
   \label{eq:arctandouble}
-2\cdot \arctan(x) = \arctan\left(\bruch{2\cdot x}{1 - x^2}\right)  
+2\cdot \arctan(x) = \arctan\left(\bruch{2\cdot x}{1 - x^2}\right) \quad \mbox{falls $|x| < 1$.}
 \end{equation}
 Damit können wir die Machin'sche Formel (John Machin, 1686--1751) zeigen:
 \\[0.2cm]
@@ -654,7 +669,10 @@ sehen dann, dass die Machin'sche Gleichung zu der Gleichung
 $\arctan(1)+ \arctan\Bigl(\bruch{1}{239}\Bigr) = 4 \cdot \arctan\Bigl(\bruch{1}{5}\Bigr)$
 \\[0.2cm]
 äquivalent ist.  Wir wenden nun auf der linken Seite dieser Gleichung das Additions-Theorem des
-Arkustangens an und benutzen für die rechte Seite die Formel (\ref{eq:arctandouble}).
+Arkustangens an und benutzen für die rechte Seite die Formel (\ref{eq:arctandouble}).  Die
+Voraussetzungen dieser beiden Formeln sind hier und bei der zweiten Anwendung der Formel
+(\ref{eq:arctandouble}) weiter unten erfüllt, denn es gilt $1 \cdot \frac{1}{239} < 1$,
+$\frac{1}{5} < 1$ und $\frac{5}{12} < 1$.
 Damit  finden wir
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -686,7 +704,7 @@ $\dfrac{\frac{10}{12}}{1 - \frac{5}{12}\cdot\frac{5}{12}} = \cfrac{120}{119}$.
 \\[0.2cm]
 Damit haben wir die Machin'sche Formel bewiesen.  \qed
 
-Bei der Machin'schen Formel müssen wir den Arcus-Tangens an den Stellen $\frac{1}{5}$ und $\frac{1}{239}$
+Bei der Machin'schen Formel müssen wir den Arkustangens an den Stellen $\frac{1}{5}$ und $\frac{1}{239}$
 berechnen.  Für diese Werte konvergiert die in Gleichung (\ref{eq:taylorArctan}) angegebene Reihe 
 sehr schnell.
 
@@ -695,7 +713,7 @@ sehr schnell.
 \begin{enumerate}[(a)]
 \item Berechnen Sie $\pi$ mit Hilfe der Machin'schen Formel auf eine Genauigkeit von $10^{-9}$.
 \item Leiten Sie die folgende Formel aus dem Additions-Theorem des
-      Arcus-Tangens her und berechnen Sie damit $\pi$ auf eine Genauigkeit von $10^{-9}$:
+      Arkustangens her und berechnen Sie damit $\pi$ auf eine Genauigkeit von $10^{-9}$:
       \\[0.3cm]
       \hspace*{1.3cm}
       $\bruch{\pi}{4} =  2 \cdot  \arctan\Bigl(\frac{1}{2}\Bigr) -\arctan\Bigl(\frac{1}{7}\Bigr) $.
@@ -715,7 +733,7 @@ $\pair(x_n,y_n)$
 \\[0.2cm]
 gegeben, so besteht die Aufgabe der
 \href{https://de.wikipedia.org/wiki/Interpolation_(Mathematik)}{Polynom-Interpolation} darin,
-ein Polynom $p(x)$ vom Grad $n$ zu finden, so dass
+ein Polynom $p(x)$ vom Grad höchstens $n$ zu finden, so dass
 \\[0.2cm]
 \hspace*{1.3cm}
 $\forall i \in \{0,1,\cdots,n\}: p(x_i) = y_i$
@@ -798,7 +816,7 @@ $\ds L_k\bigl([x_0,\cdots,x_n];x\bigr) := \prod\limits_{i=0 \atop i\not=k}^n \br
 Dann gilt $p(x_j) = y_j$ für alle $j=0,1,\cdots,n$, denn wir haben
 \\[0.2cm]
 \hspace*{1.3cm}
-$\displaystyle p(x_j) = \sum\limits_{k=0}^n y_k \cdot  L_k(x_j) = \sum\limits_{k=0}^n y_j \cdot  \delta_{j,k} = y_j \cdot \delta_{j,j} = y_j$. 
+$\displaystyle p(x_j) = \sum\limits_{k=0}^n y_k \cdot  L_k(x_j) = \sum\limits_{k=0}^n y_k \cdot  \delta_{k,j} = y_j \cdot \delta_{j,j} = y_j$. 
 \\[0.2cm] 
 Also löst das oben definierte Polynom $p(x)$ das Interpolations-Problem 
 \\[0.2cm]
@@ -900,29 +918,29 @@ berechnet werden.
       \hspace*{1.3cm}
       $
       \begin{array}[t]{rcl}
-      y_2 & = & y_0 + \bruch{y_1 - y_0}{x_2 - x_0} \cdot  (x_2-x_0) + c_2\cdot (x_2-x_0)\cdot (x_2-x_1) \\[0.3cm]
-      y_2 - y_0 & = & \bruch{y_1 - y_0}{x_2 - x_0} \cdot  (x_2-x_0) + c_2\cdot (x_2-x_0)\cdot (x_2-x_1) \\[0.3cm]
-      \bruch{y_2 - y_0}{x_2-x_0} & = & \bruch{y_1 - y_0}{x_2 - x_0}  + c_2\cdot (x_2-x_1) \\[0.5cm]
-      \bruch{y_2 - y_0}{x_2-x_0} - \bruch{y_1 - y_0}{x_2 - x_0} & = & c_2\cdot (x_2-x_1) \\[0.6cm]
-      \bruch{\bruch{y_2 - y_0}{x_2-x_0} - \bruch{y_1 - y_0}{x_2 - x_0}}{x_2-x_1} & = & c_2 
+      y_2 & = & y_0 + \bruch{y_1 - y_0}{x_1 - x_0} \cdot  (x_2-x_0) + c_2\cdot (x_2-x_0)\cdot (x_2-x_1) \\[0.3cm]
+      y_2 - y_0 & = & \bruch{y_1 - y_0}{x_1 - x_0} \cdot  (x_2-x_0) + c_2\cdot (x_2-x_0)\cdot (x_2-x_1) \\[0.3cm]
+      \bruch{y_2 - y_0}{x_2-x_0} & = & \bruch{y_1 - y_0}{x_1 - x_0}  + c_2\cdot (x_2-x_1) \\[0.5cm]
+      \bruch{y_2 - y_0}{x_2-x_0} - \bruch{y_1 - y_0}{x_1 - x_0} & = & c_2\cdot (x_2-x_1) \\[0.6cm]
+      \bruch{\bruch{y_2 - y_0}{x_2-x_0} - \bruch{y_1 - y_0}{x_1 - x_0}}{x_2-x_1} & = & c_2 
       \end{array}
       $
 \end{enumerate}
 Die obige Rechnung gibt Anlass zur Definition der sogenannten 
-\blue{dividierten Differenzen} vom Rang $k$, die wir jetzt für alle $k= 1,\cdots,n$ durch
-Induktion über  $k$ definieren.  
+\blue{dividierten Differenzen} vom Rang $k$, die wir jetzt für alle $k= 1,\cdots,n+1$ durch
+Induktion über  $k$ definieren.  Eine dividierte Differenz vom Rang $k$ hat dabei $k$ Argumente.
 \begin{enumerate}
 \item[I.A.:] $k=1$.  Für alle $i=0,\cdots,n$ setzen wir 
              \\[0.2cm]
              \hspace*{1.3cm}
-             $[x_k]_{\mathrm{dd}} := y_k$.
+             $[x_i]_{\mathrm{dd}} := y_i$.
 \item[I.S.:] $k\mapsto k+1$. Für $i=0,\cdots,n-k$ setzen wir 
              \\[0.2cm]
              \hspace*{1.3cm}
              $[x_i,x_{i+1},\cdots,x_{i+k}]_{\mathrm{dd}} := \bruch{[x_{i+1},\cdots,x_{i+k}]_{\mathrm{dd}} - [x_{i},\cdots,x_{i+k-1}]_{\mathrm{dd}}}{x_{i+k}-x_i}$.
 \end{enumerate}
-Die dividierten Differenzen der Ordnung $k+1$ berechnen sich also aus den dividierten
-Differenzen der Ordnung $k$ durch Bildung einer Differenz und einer anschließenden
+Die dividierten Differenzen vom Rang $k+1$ berechnen sich also aus den dividierten
+Differenzen vom Rang $k$ durch Bildung einer Differenz und einer anschließenden
 Division.  Dieser Umstand erklärt ihren Namen.  Für die Koeffizienten $c_k$ in dem
 Newton'schen Ansatz (\ref{eq:newtonInterpolation}) gilt nun 
 \begin{equation}
@@ -942,6 +960,44 @@ gilt, wird also durch das Polynom
 \merke{$\ds p(x) \; = \; \sum\limits_{k=0}^n [x_0,x_1,\cdots,x_k]_{\mathrm{dd}} \cdot  \prod\limits_{i=0}^{k-1}(x-x_i)$}
 \end{equation}
 gelöst.
+
+\noindent
+\textbf{Beweis} der Gleichung (\ref{eq:newtonInterpolationCk}):
+Für $0 \leq i \leq i + m \leq n$ bezeichnen wir mit $p_{i,m}(x)$ das Polynom vom Grad höchstens $m$,
+das die $m+1$ Paare $\pair(x_i,y_i)$, $\cdots$, $\pair(x_{i+m},y_{i+m})$ interpoliert.  Nach Aufgabe
+\ref{aufgabe:interpolation-eindeutig} weiter unten gibt es genau ein solches Polynom.  Wir zeigen durch
+Induktion über $m$, dass der Koeffizient von $x^m$ in $p_{i,m}(x)$ gleich
+$[x_i,\cdots,x_{i+m}]_{\mathrm{dd}}$ ist.
+\begin{enumerate}
+\item[I.A.:] $m = 0$.  Es gilt $p_{i,0}(x) = y_i = [x_i]_{\mathrm{dd}}$.
+\item[I.S.:] $m \mapsto m+1$.  Wir definieren
+             \\[0.2cm]
+             \hspace*{1.3cm}
+             $\ds q(x) := \frac{(x - x_i) \cdot p_{i+1,m}(x) - (x - x_{i+m+1}) \cdot p_{i,m}(x)}{x_{i+m+1} - x_i}$.
+             \\[0.2cm]
+             Dann ist $q(x)$ ein Polynom vom Grad höchstens $m+1$.  Setzen wir $x_i$ ein, so verschwindet
+             der erste Term im Zähler und wir erhalten $q(x_i) = p_{i,m}(x_i) = y_i$.  Setzen wir
+             $x_{i+m+1}$ ein, so verschwindet der zweite Term und wir erhalten
+             $q(x_{i+m+1}) = p_{i+1,m}(x_{i+m+1}) = y_{i+m+1}$.  Für $i < j < i + m + 1$ gilt
+             $p_{i+1,m}(x_j) = p_{i,m}(x_j) = y_j$ und damit
+             \\[0.2cm]
+             \hspace*{1.3cm}
+             $\ds q(x_j) = \frac{(x_j - x_i) - (x_j - x_{i+m+1})}{x_{i+m+1} - x_i} \cdot y_j = y_j$.
+             \\[0.2cm]
+             Also interpoliert $q(x)$ die Paare $\pair(x_i,y_i)$, $\cdots$, $\pair(x_{i+m+1},y_{i+m+1})$
+             und daher gilt $q(x) = p_{i,m+1}(x)$.  Nach Induktions-Voraussetzung ist der Koeffizient
+             von $x^{m+1}$ in $q(x)$ gleich
+             \\[0.2cm]
+             \hspace*{1.3cm}
+             $\ds \frac{[x_{i+1},\cdots,x_{i+m+1}]_{\mathrm{dd}} - [x_i,\cdots,x_{i+m}]_{\mathrm{dd}}}{x_{i+m+1} - x_i}
+                  = [x_i,\cdots,x_{i+m+1}]_{\mathrm{dd}}$.
+\end{enumerate}
+Ist nun $k \leq n$, so hat das Polynom $p_k(x) = \sum_{j=0}^k c_j \cdot \prod_{i=0}^{j-1}(x-x_i)$ den
+Grad höchstens $k$ und interpoliert die Paare $\pair(x_0,y_0)$, $\cdots$, $\pair(x_k,y_k)$, denn die
+Terme von $p_n(x)$ mit $j > k$ verschwinden an den Stellen $x_0$, $\cdots$, $x_k$.  Also gilt
+$p_k(x) = p_{0,k}(x)$ und ein Vergleich der Koeffizienten von $x^k$ liefert
+$c_k = [x_0,\cdots,x_k]_{\mathrm{dd}}$. \qed
+
 \subsection{Der Interpolations-Fehler}
 Wir untersuchen als Nächstes, wie groß der Fehler bei der Polynom-Interpolation werden
 kann.  Dazu beweisen wir zunächst den folgenden Hilfs-Satz.  Dieser Satz ist eine Verallgemeinerung
@@ -969,9 +1025,12 @@ Diesen Nachweis führen wir durch Induktion über $k$.
              Wegen $k+1\leq n$ ist die Funktion $f^{(k)}(x)$ nach Voraussetzung
              differenzierbar und nach dem Satz von Rolle hat die Ableitung dieser Funktion
              jeweils zwischen zwei Nullstellen $y_i$ und $y_{i+1}$ eine Nullstelle, 
-             für $i=1,\cdots,n-k-1$ gibt es also $z_i \in (y_i,y_{i+1}) \subseteq[x_0,x_n]$ mit 
+             für $i=1,\cdots,n-k$ gibt es also $z_i \in (y_i,y_{i+1}) \subseteq[x_0,x_n]$ mit 
              \\[0.2cm]
              \hspace*{1.3cm} $\dfo f^{(k)}(z_i) = f^{(k+1)}(z_i) = 0$.
+             \\[0.2cm]
+             Da die Intervalle $(y_i,y_{i+1})$ disjunkt sind, sind die Zahlen $z_1$, $\cdots$, $z_{n-k}$
+             verschieden.  Also hat $f^{(k+1)}(x)$ mindestens $n-k = n+1-(k+1)$ verschiedene Nullstellen.
 \end{enumerate}
 Setzen wir in der gerade bewiesenen Behauptung für $k$ den Wert $n$ ein, so sehen wir, dass die Funktion $f^{(n)}(x)$ in dem Intervall
 $[x_0,x_n]$ mindestens $n+1-n=1$ Nullstelle hat, also gibt es das gesuchte
@@ -979,6 +1038,7 @@ $\xi\in[x_0,x_n]$.
 \hspace*{\fill} $\Box$
 
 \exercise
+\label{aufgabe:interpolation-eindeutig}
 Es sei $p(x)$  ein Polynom vom Grad $n\geq 1$.  Zeigen Sie, dass
 $p(x)$ höchstens $n$ verschiedene Nullstellen hat.  Folgern Sie daraus, dass es zu $n+1$ gegebenen Paaren 
 \\[0.2cm]
