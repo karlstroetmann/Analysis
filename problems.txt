@@ -57,6 +57,7 @@ G10. The program listings are written in SetlX (and Java in chapter 10).  SetlX 
      The book listings and the notebooks are kept identical; lines in a listing must stay within about 59
      characters (the frame of the A4 layout).  At the end, the introduction should say where the
      notebooks are (Python/ in the GitHub repository).
+     Chapter 4 converted with item 49 (2026-12-09).
 
 G11. Theorem environments are numbered consecutively through the whole book (Definition 1 ... ) without
      the chapter number.  For a book "Satz 5.12" is easier to find than "Satz 87".
@@ -442,9 +443,21 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
 49. stetige-funktionen.tex:583-596 vs. 395-399: The program findZero tests "f(c) < 0", while the
     mathematical definition tests "f(c_n) > 0" (so the case f(c) = 0 is treated differently).  Harmless,
     but a reader comparing both may wonder.
+    STATUS: fixed together with the conversion of the four listings of chapter 4 to Python (G10).
+    findZero now tests "if f(c) > 0: b = c else: a = c", exactly like the definition; regulaFalsi uses
+    the same order.  The listings are the notebooks' code with the def lines broken after "b: float," and
+    the preconditions written as "assert f(a) < 0 < f(b)"; the Illinois listing computes the weighted
+    values wa, wb first (the original line was too long) and initializes oldA1, oldB1 with a, b, so that
+    oldA2, oldB2 hold a_{n-1}, b_{n-1} from the second step on, as the definition requires (before,
+    the first halving could only happen one step later; for x^4 - 1 on [0, 10] the root is now found
+    after 20 instead of 21 steps).  Labels fig:bisection.py, fig:regulaFalsi.py, fig:secant.py,
+    fig:illinois.py.  The notebooks no longer refer to SetlX or the "Skript" (except the secant notebook,
+    item 53).
 
 50. stetige-funktionen.tex:863-864: "Abbildung ... zeigt die Implementierung der Methode findZero()" — the
     function in the listing is called regulaFalsi.
+    STATUS: fixed ("zeigt die Implementierung der Funktion regulaFalsi()"); the line numbers in the
+    explanation (8 and 16 to 19) refer to the Python listing.
 
 51. stetige-funktionen.tex:1056: "a_{n+1} ≤ a'_{n+1} = c'_n ≤ 10^{-3}·n < 10^{-3}·(n+1)" — the computation
     before showed c'_n ≤ 10^{-3}·(n+1), not c'_n ≤ 10^{-3}·n.  Also a'_{n+1} is not defined; and it is
@@ -466,6 +479,10 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
     Analog testen wir in Zeile 14, ob b_n = b_{n-2} ist" — the tests are in lines 18 and 13; lines 19
     and 14 contain the halving.  Also, the mathematical definition above compares a_{n+1} with a_{n-1},
     while the text compares a_n with a_{n-2} (index shift because the variables are described differently).
+    STATUS: fixed.  The paragraph was rewritten for the Python listing: at the start of the loop pass that
+    computes a_{n+1}, b_{n+1}, oldA1/oldB1 hold a_n, b_n and oldA2/oldB2 hold a_{n-1}, b_{n-1}; the
+    tests b_{n+1} = b_{n-1} and a_{n+1} = a_{n-1} are in lines 16 and 20 (see item 49 for the changed
+    initialization).
 
 55. stetige-funktionen.tex:1189-1310: The Illinois section ends with the listing.  There is neither an
     example run (as for the other methods) nor a statement about its convergence.  A short table for

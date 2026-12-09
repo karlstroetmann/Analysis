@@ -575,33 +575,36 @@ eine Tageszeit $t$ gibt, an welcher der Mönch beim Abstieg am selben Ort ist wi
                   labelposition = bottomline,
                   numbers       = left,
                   numbersep     = -0.2cm,
-                  xleftmargin   = 0.5cm,
-                  xrightmargin  = 0.5cm,
+                  xleftmargin   = 1.3cm,
+                  xrightmargin  = 1.3cm,
                 ]
-    findZero := procedure(f, a, b, n) {
-        assert(a < b, "a has to be less than b!");   
-        assert(f(a) < 0, "Precondition f($a$) < 0 failed!");
-        assert(0 < f(b), "Precondition f($b$) > 0 failed!");
-        for (k in [1 .. n]) {
-            c := 1/2 * (a + b); 
-            if (f(c) < 0) {
-                a := c; 
-            } else {
-                b := c; 
-            }
-        }
-        return 1/2 * (a + b);
-    };
+    from typing import Callable
+
+    RealFunction = Callable[[float], float]
+
+    def findZero(f: RealFunction, a: float, b: float,
+                 n: int) -> float:
+        assert a < b, 'We need a < b!'
+        assert f(a) < 0 < f(b), 'We need f(a) < 0 < f(b)!'
+        for k in range(1, n + 1):
+            c = (a + b) / 2
+            if f(c) > 0:
+                b = c
+            else:
+                a = c
+        return (a + b) / 2
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Implementierung des Bisektions-Verfahrens in \textsc{SetlX}.}
-  \label{fig:bisection.setlx}
-\end{figure} %\$
+  \caption{Implementierung des Bisektions-Verfahrens in \textsl{Python}.}
+  \label{fig:bisection.py}
+\end{figure}
 
 \noindent
 Das im Beweis des letzten Satzes beschriebene Intervall-Halbierungs-Verfahren lässt sich
-ohne große Mühe  implementieren.  Abbildung \ref{fig:bisection.setlx}
-zeigt eine solche Implementierung in der Sprache \textsc{SetlX}.  Die Funktion \texttt{findZero}
+ohne große Mühe  implementieren.  Abbildung \ref{fig:bisection.py}
+zeigt eine solche Implementierung in der Sprache \textsl{Python}.  Funktionen, die reelle Zahlen auf
+reelle Zahlen abbilden, haben in \textsl{Python} den Typ \texttt{Callable[[float], float]}.  In Zeile 3
+geben wir diesem Typ den Namen \texttt{RealFunction}.  Die Funktion \texttt{findZero}
 erhält vier Argumente:
 \begin{enumerate}
 \item \texttt{f} ist die Funktion, deren Nullstelle bestimmt werden soll,
@@ -609,10 +612,10 @@ erhält vier Argumente:
 \item \texttt{b} ist die rechte Intervall-Grenze und
 \item \texttt{n} ist die Anzahl der Iterationen, die durchgeführt werden soll.
 \end{enumerate}
-Zu Beginn testen wir, ob erstens die linke Intervall-Grenze \texttt{a} kleiner als die rechte
-Intervall-Grenze \texttt{b} ist und zweitens ob sowohl $\mathtt{f(a)} < 0$ als auch $0 < \mathtt{f(b)}$ gilt, denn sonst sind
+Zu Beginn testen wir mit \texttt{assert}, ob erstens die linke Intervall-Grenze \texttt{a} kleiner als die rechte
+Intervall-Grenze \texttt{b} ist und zweitens ob $\mathtt{f(a)} < 0 < \mathtt{f(b)}$ gilt, denn sonst sind
 die Voraussetzungen des Zwischenwert-Satzes nicht erfüllt und das Bisektions-Verfahren lässt
-sich nicht anwenden. 
+sich nicht anwenden.  In diesem Fall bricht das Programm mit einer Fehlermeldung ab. 
 
 Die Implementierung setzt den oben skizzierten Algorithmus unmittelbar um.  Da wir immer nur die
 beiden letzten Werte der Folgen $(a_n)_n$ und $(b_n)_n$ benötigen, ist es nicht notwendig, die
@@ -858,11 +861,11 @@ immer größer als $a$, konvergieren beide Folgen.  Allerdings ist nicht garanti
 $a_n$ und $b_n$ gegen den gleichen Grenzwert konvergieren!  Es lässt sich lediglich zeigen,
 dass entweder $a_n$ oder $b_n$ gegen eine Nullstelle der Funktion $f$ konvergiert.
 Um das Verfahren experimentell untersuchen zu können, implementieren wir es.
-Abbildung \ref{fig:regulaFalsi.stlx} zeigt die Implementierung der Methode
-\textsl{findZero}().   Diese Implementierung ist weitgehend analog zu der Implementierung des
+Abbildung \ref{fig:regulaFalsi.py} zeigt die Implementierung der Funktion
+\texttt{regulaFalsi}().   Diese Implementierung ist weitgehend analog zu der Implementierung des
 Bisektions-Verfahrens.  Es gibt eigentlich nur zwei wesentliche Unterschiede:
 \begin{enumerate}
-\item In Zeile 6 berechnen wir \texttt{c} nun nach der Formel
+\item In Zeile 8 berechnen wir \texttt{c} nun nach der Formel
       \\[0.2cm]
       \hspace*{1.3cm}
       $\ds c := \bruch{f(b) \cdot a - f(a) \cdot b}{f(b) - f(a)}$. 
@@ -873,7 +876,7 @@ Bisektions-Verfahrens.  Es gibt eigentlich nur zwei wesentliche Unterschiede:
       $\ds c := \frac{1}{2} \cdot (a + b)$
       \\[0.2cm]
       verwendet.
-\item Bei der Rückgabe des berechneten Wertes in Zeile 14 bzw.~16 ist es erforderlich, die Beträge der
+\item Bei der Rückgabe des berechneten Wertes in den Zeilen 16 bis 19 ist es erforderlich, die Beträge der
       Funktionswerte an den Intervall-Grenzen  \texttt{a} und \texttt{b} zu vergleichen, denn wir
       wissen nicht, ob die Folge $(a_n)_n$ oder die Folge $(b_n)_n$ gegen die Nullstelle von $f$
       konvergiert.  Wir geben daher als Ergebnis die 
@@ -890,32 +893,33 @@ Bisektions-Verfahrens.  Es gibt eigentlich nur zwei wesentliche Unterschiede:
                   labelposition = bottomline,
                   numbers       = left,
                   numbersep     = -0.2cm,
-                  xleftmargin   = 0.5cm,
-                  xrightmargin  = 0.5cm,
+                  xleftmargin   = 1.3cm,
+                  xrightmargin  = 1.3cm,
                 ]
-    regulaFalsi := procedure(f, a, b, n) {
-        assert(a < b, "Error: !(a < b)");
-        assert(f(a) < 0 && f(b) > 0, "Error: !(f(a) < 0 && f(b) > 0)");
-        fa := f(a); fb := f(b); 
-        for (i in [1 .. n]) {
-            c  := (fb * a - fa * b) / (fb - fa); fc := f(c); 
-            if (fc <= 0) {
-                a := c; fa := fc; 
-            } else {
-                b := c; fb := fc; 
-            }
-        }
-        if (-fa < fb) {
-            return a;
-        } else {
-            return b;
-        }
-    };
+    def regulaFalsi(f: RealFunction, a: float, b: float,
+                    n: int) -> float:
+        assert a < b, 'We need a < b!'
+        assert f(a) < 0 < f(b), 'We need f(a) < 0 < f(b)!'
+        fa = f(a)
+        fb = f(b)
+        for k in range(1, n + 1):
+            c  = (fb * a - fa * b) / (fb - fa)
+            fc = f(c)
+            if fc > 0:
+                b  = c
+                fb = fc
+            else:
+                a  = c
+                fa = fc
+        if -fa < fb:
+            return a
+        else:
+            return b
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Implementierung der Regula Falsi in \textsc{SetlX}.}
-  \label{fig:regulaFalsi.stlx}
-\end{figure} %\$
+  \caption{Implementierung der Regula Falsi in \textsl{Python}.}
+  \label{fig:regulaFalsi.py}
+\end{figure}
 
 Tabelle \ref{tab:regula-falsi} zeigt die ersten 12 Iterations-Schritte, wenn die Regula Falsi
 zur Berechnung der Nullstelle von $x  - \cos(x)$ eingesetzt wird.  Wir sehen,
@@ -1075,8 +1079,8 @@ setzen nämlich
 $x_{n+1} := \bruch{f(x_{n}) \cdot x_{n-1} - f(x_{n-1}) \cdot x_n}{f(x_{n}) - f(x_{n-1})}$.
 \\[0.2cm]
 Dann brauchen wir nur noch zwei Startwerte $x_1$ und $x_2$ und die Rechnung kann losgehen.
-Abbildung \ref{fig:secant.stlx} zeigt eine Implementierung des Sekanten-Verfahrens in
-\textsc{SetlX}.  Testen wir dieses Programm mit der Funktion $x \mapsto x - \cos(x)$, so
+Abbildung \ref{fig:secant.py} zeigt eine Implementierung des Sekanten-Verfahrens in
+\textsl{Python}.  Testen wir dieses Programm mit der Funktion $x \mapsto x - \cos(x)$, so
 erhalten wir die in Tabelle \ref{tab:secant-method} gezeigten Werte.
 Wir sehen, dass jetzt bereits 7 Iterationen ausreichen, um die Lösung der Gleichung mit
 der geforderten Genauigkeit zu berechnen.  Es sieht also so aus, als ob das
@@ -1101,23 +1105,22 @@ gezeigten Werte.
                   labelposition = bottomline,
                   numbers       = left,
                   numbersep     = -0.2cm,
-                  xleftmargin   = 0.5cm,
-                  xrightmargin  = 0.5cm,
+                  xleftmargin   = 1.3cm,
+                  xrightmargin  = 1.3cm,
                 ]
-    secant := procedure(f, a, b, digits) {
-        fa := f(a); 
-        fb := f(b); 
-        while (abs(b - a) > (1/10)**(digits + 1)) {
-            c := (fb * a - fa * b) / (fb - fa);
-            a := b; b := c; fa := fb; fb := f(c); 
-        }
-        return b;
-    };
+    def secant(f: RealFunction, a: float, b: float,
+               digits: int) -> float:
+        fa = f(a)
+        fb = f(b)
+        while abs(b - a) > 10.0 ** -(digits + 1):
+            c = (fb * a - fa * b) / (fb - fa)
+            a, b, fa, fb = b, c, fb, f(c)
+        return b
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Implementierung des Sekanten-Verfahrens in \textsc{SetlX}.}
-  \label{fig:secant.stlx}
-\end{figure} %\$
+  \caption{Implementierung des Sekanten-Verfahrens in \textsl{Python}.}
+  \label{fig:secant.py}
+\end{figure}
 
 
 \begin{table}[!h]
@@ -1252,14 +1255,19 @@ Definition der Folgen $\folge{a_n}$ und $\folge{b_n}$:
       \hspace*{1.3cm}
       $\beta_{n+1} := 1$ \quad und \quad $\alpha_{n+1} := 1$.
 \end{enumerate}
-Die Umsetzung dieses Verfahrens sehen Sie in Abbildung \ref{fig:illinois.stlx}.  In den Variablen
-\texttt{oldA1} und \texttt{oldB1} speichern wir die Werte von $a_{n-1}$ und $b_{n-1}$, in den
-Variablen \texttt{oldA2} und \texttt{oldB2} sind die Werte $a_{n-2}$ und $b_{n-2}$ gespeichert.  Wir
-initialisieren diese Werte mit $\mathtt{om}$, denn $\mathtt{om}$ bezeichnet in \textsc{SetlX}
-den undefinierten Wert.
-Falls wir in Zeile 19 feststellen, dass der Wert von $a_n = a_{n-2}$ ist, dann setzen wir den Wert
-$\alpha_{n+1}$ auf $\alpha_n/2$.  Analog testen wir in Zeile 14, ob $b_n = b_{n-2}$ ist und setzen
-gegebenenfalls $\beta_{n+1}$ auf $\beta_n/2$.
+Die Umsetzung dieses Verfahrens sehen Sie in Abbildung \ref{fig:illinois.py}.  Die Variablen
+\texttt{alpha} und \texttt{beta} enthalten die Gewichtungs-Faktoren $\alpha_n$ und $\beta_n$, in Zeile 11
+berechnen wir die gewichteten Funktionswerte $\alpha_n \cdot f(a_n)$ und $\beta_n \cdot f(b_n)$ und in
+Zeile 12 den Wert $c_n$.  Zu Beginn des Schleifen-Durchlaufs, in dem aus $a_n$ und $b_n$ die Werte
+$a_{n+1}$ und $b_{n+1}$ berechnet werden, enthalten die Variablen \texttt{oldA1} und \texttt{oldB1}
+die Werte $a_n$ und $b_n$, während in den Variablen \texttt{oldA2} und \texttt{oldB2} die Werte
+$a_{n-1}$ und $b_{n-1}$ gespeichert sind.  Da es beim ersten Schleifen-Durchlauf noch keine Werte $a_0$
+und $b_0$ gibt, initialisieren wir \texttt{oldA2} und \texttt{oldB2} mit dem Wert \texttt{None}, der in
+\textsl{Python} das Fehlen eines Wertes anzeigt.  Ist $f(c_n) < 0$, so ersetzen wir in Zeile 15 die
+linke Intervall-Grenze durch $c_n$.  Stellen wir dann in Zeile 16 fest, dass $b_{n+1} = b_{n-1}$ ist,
+so setzen wir $\beta_{n+1}$ auf $\beta_n/2$.  Analog testen wir in Zeile 20, ob $a_{n+1} = a_{n-1}$
+ist, und setzen gegebenenfalls $\alpha_{n+1}$ auf $\alpha_n/2$.  Ist $f(c_n) = 0$, so haben wir eine
+Nullstelle gefunden und geben sie in Zeile 23 zurück.
 
 
 
@@ -1270,41 +1278,39 @@ gegebenenfalls $\beta_{n+1}$ auf $\beta_n/2$.
                   labelposition = bottomline,
                   numbers       = left,
                   numbersep     = -0.2cm,
-                  xleftmargin   = 0.0cm,
-                  xrightmargin  = 0.0cm,
+                  xleftmargin   = 1.3cm,
+                  xrightmargin  = 1.3cm,
                 ]
-    illinois := procedure(f, a, b, n) {
-        assert(a < b, "a has to be less than b");
-        assert(f(a) < 0 && 0 < f(b), "We need f(a) < 0 and 0 < f(b)!");
-        [ fa, fb ] := [ f(a), f(b) ];
-        oldA1 := om; oldB1 := om;
-        oldA2 := om; oldB2 := om;
-        alpha := 1; beta := 1;
-        for (k in [1 .. n]) {
-            c  := (beta * fb * a - alpha * fa * b) / (beta * fb - alpha * fa);
-            fc := f(c);
-            if (fc < 0) {
-                a := c; fa := fc; alpha := 1;
-                if (oldB2 == b) {
-                    beta /= 2;
-                }
-            } else if (fc > 0) {
-                b := c; fb := fc; beta := 1;
-                if (oldA2 == a) {
-                    alpha /= 2;
-                }
-            } else {
-                return c;
-            }
-            oldA2 := oldA1; oldB2 := oldB1;
-            oldA1 := a;     oldB1 := b;
-        }
-        return (a + b) / 2;
-    };
+    def illinois(f: RealFunction, a: float, b: float,
+                 n: int) -> float:
+        assert a < b, 'We need a < b!'
+        assert f(a) < 0 < f(b), 'We need f(a) < 0 < f(b)!'
+        fa, fb = f(a), f(b)
+        oldA1, oldB1 = a, b
+        oldA2: float | None = None
+        oldB2: float | None = None
+        alpha, beta = 1.0, 1.0
+        for k in range(1, n + 1):
+            wa, wb = alpha * fa, beta * fb
+            c  = (wb * a - wa * b) / (wb - wa)
+            fc = f(c)
+            if fc < 0:
+                a, fa, alpha = c, fc, 1.0
+                if oldB2 == b:
+                    beta /= 2
+            elif fc > 0:
+                b, fb, beta = c, fc, 1.0
+                if oldA2 == a:
+                    alpha /= 2
+            else:
+                return c
+            oldA2, oldB2 = oldA1, oldB1
+            oldA1, oldB1 = a, b
+        return (a + b) / 2
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Implementierung des Illinois-Verfahrens zur Berechnung von Nullstellen.}
-  \label{fig:illinois.stlx}
+  \caption{Implementierung des Illinois-Verfahrens in \textsl{Python}.}
+  \label{fig:illinois.py}
 \end{figure} 
 
 %%% Local Variables: 
