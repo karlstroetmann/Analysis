@@ -294,6 +294,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 
 26. folgen-und-reihen.tex:1083-1086: "Es gilt a_1 > 0 ... a_n > 0 für alle n ∈ ℕ".  The sequence is
     called b_n here, so it must be b_1 > 0 and b_n > 0 for all n ∈ ℕ^*.
+    STATUS: fixed.
 
 27. folgen-und-reihen.tex:1148-1159 and Figure fig:sqrt-output: The text does not say that mySqrt is
     called with a = 2.  More importantly, the indices are off by one: the program starts with b = b_1 = 2
