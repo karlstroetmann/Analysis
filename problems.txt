@@ -228,6 +228,11 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 18. folgen-und-reihen.tex:14: "Formal definieren wir Folgen daher als Funktionen, die auf den positiven
     natürlichen Zahlen definiert sind."  The definition that follows (line 18) defines sequences as
     functions on ℕ (and only additionally on ℕ\{0}).
+    STATUS: fixed.  "Formal definieren wir Folgen daher als Funktionen, die auf den natürlichen Zahlen oder
+    auf den positiven natürlichen Zahlen definiert sind."  Also: the remark that introduces ℕ^* is now
+    written with "wir" ("Da es umständlich ist, ... definieren wir stattdessen ... und können damit ...");
+    the six occurrences of \symbol{92} (folgen-und-reihen 3x, fourier, reelle-zahlen) were replaced by
+    \backslash, as used everywhere else for the set difference.
 
 19. folgen-und-reihen.tex:71-139, 1148-1225: The program listings are SetlX (see G10).  The link
     http://randoom.org/Software/SetlX (line 72) is probably dead.  The table of the 39 values of
