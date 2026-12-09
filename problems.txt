@@ -468,6 +468,11 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
     before showed c'_n ≤ 10^{-3}·(n+1), not c'_n ≤ 10^{-3}·n.  Also a'_{n+1} is not defined; and it is
     f(c_n) (not f(c'_n)) whose sign decides that a_{n+1} = c_n and b_{n+1} = 10.  The claim at line 1019
     "so wird c'_n größer sein als der wahre Wert von c_n" is not justified.
+    STATUS: fixed.  The induction step was rewritten: with b_n = 10 the slope of the secant is
+    s_n = (10^4 - a_n^4)/(10 - a_n) = 10^3 + 10^2 a_n + 10 a_n^2 + a_n^3 ≤ s (with x = n·10^{-3} ≥ a_n), so
+    c_n = 10 - (10^4 - 1)/s_n ≤ 10 - (10^4 - 1)/s; the identity (10 - x - 10^{-3})·s = 10^4 - 1 - 10^{-1}x -
+    10^{-2}x^2 - 10^{-3}x^3 - x^4 gives c_n ≤ (n+1)·10^{-3} ≤ 1, hence f(c_n) ≤ 0, a_{n+1} = c_n and
+    b_{n+1} = 10.  No auxiliary values a'_n, c'_n are needed any more.
 
 52. stetige-funktionen.tex:1071-1072: "Den Punkt x_{n+1} bestimmen wir, indem wir durch die Punkte x_n
     und x_{n−1} eine Gerade legen und dann x_n als den Schnittpunkt dieser Geraden mit der x-Achse
