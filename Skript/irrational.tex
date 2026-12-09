@@ -19,7 +19,7 @@ Für alle $n \in \mathbb{N}$ definieren wir die $n$-te Partial-Summe $s_n$ als
 \hspace*{1.3cm}
 $\ds s_n := \sum\limits_{k=0}^n \bruch{1}{k!}$.
 \\[0.2cm]
-Als nächstes definieren wir für alle natürlichen Zahlen $n \in \mathbb{N}$ den $n$-ten Rest
+Als Nächstes definieren wir für alle natürlichen Zahlen $n \in \mathbb{N}$ den $n$-ten Rest
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds r_n := \mathrm{e} - s_n = \sum\limits_{k=0}^\infty \bruch{1}{k!} - \sum\limits_{k=0}^n \bruch{1}{k!} 
@@ -91,7 +91,7 @@ Multiplizieren wir die resultierende Ungleichung mit $n!$, so sehen wir, dass
 $n! \cdot r_n < \bruch{1}{n}$ 
 \\[0.2cm]
 gilt.
-Fassen wir diese Gleichung zusammen mit der Gleichung (\ref{eq:e_irrational1}), so haben wir insgesamt
+Fassen wir diese Ungleichung zusammen mit der Ungleichung (\ref{eq:e_irrational1}), so haben wir insgesamt
 \begin{equation}
   \label{eq:e_irrational3}
   0 < n! \cdot r_n < \bruch{1}{n} \quad \mbox{falls $n \geq 1$ ist.}
@@ -109,7 +109,7 @@ $q \geq 1$ und
 \hspace*{1.3cm}
 $\mathrm{e} = \bruch{p}{q}$.
 \\[0.2cm]
-Wir betrachten den Ausdruck $q! \cdot r_q = q! \cdot (\mathrm{e} - s_q)$ und setzten dort für $\mathrm{e}$ den Wert $\ds\frac{p}{q}$ ein:
+Wir betrachten den Ausdruck $q! \cdot r_q = q! \cdot (\mathrm{e} - s_q)$ und setzen dort für $\mathrm{e}$ den Wert $\ds\frac{p}{q}$ ein:
 \\[0.2cm]
 \hspace*{1.3cm}
 $q! \cdot r_q = q! \cdot \Bigl(\bruch{p}{q} - \sum\limits_{k=0}^q \bruch{1}{k!}\Bigr)  
@@ -185,7 +185,7 @@ im Induktions-Schritt zwei partielle Integrationen durchführen.
      $  - f(x) \cdot \cos(x) \Bigr|_0^\pi = - f(\pi) \cdot \cos(\pi) + f(0) \cdot \cos(0)
       = f(\pi) + f(0)$.
      \\[0.2cm]
-     Um das verbleibende Integral zu berechnen führen wir eine erneute partielle Integration durch, bei
+     Um das verbleibende Integral zu berechnen, führen wir eine erneute partielle Integration durch, bei
      der wir diesmal $u(x) = f'(x)$ und $v'(x) = \cos(x)$ setzen.  Dann gilt $u'(x) = f^{(2)}(x)$ und
      $v(x) = \sin(x)$.  Wegen 
      \\[0.2cm]

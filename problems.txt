@@ -1,0 +1,607 @@
+Problems found while proofreading the lecture notes for the paperback
+=====================================================================
+
+Spelling and grammar errors have been corrected directly in the .tex files.  The files were converted
+from Latin-1 to UTF-8 (analysis.tex now uses \usepackage[utf8]{inputenc}; cs.bib was converted, too).
+The list below contains everything else: mathematical errors, inconsistencies, outdated statements and
+things that matter for a printed book.  Line numbers refer to the current (corrected) files.
+
+
+General (layout and preamble)
+-----------------------------
+
+G1. Paper size: \usepackage{a4wide} sets an A4 page.  A paperback needs a trim size such as
+    17 x 24 cm or 6 x 9 in, with inner/outer margins (twoside) and a bleed if required by the printer.
+    a4wide is also obsolete; the geometry package would be the replacement.
+
+G2. The title page is a lecture title page: DHBW logo, "--- Sommersemester 2017 ---", \date{\today}
+    and a minipage telling students how to "git pull" the current version.  A book needs a title
+    page, an imprint page (copyright, ISBN, edition) and probably a preface instead.
+
+G3. Colour: hyperref colours all links (blue, red, magenta) and \blue{...} prints every defined term in
+    blue.  In a black-and-white paperback the blue becomes grey; colour printing is much more expensive.
+    Suggestion: emphasise defined terms with \emph or bold, and use hidelinks / colorlinks=false for the
+    print version.
+
+G4. Hyperlinks: the text contains many \href{...}{word} links (mostly to Wikipedia).  In print, the
+    targets are invisible.  Decide whether to drop them, turn some into footnotes, or keep them only for
+    the PDF edition.  Many of them still use http:// instead of https://.
+
+G5. The page footer "--- n/LastPage ---" is typical for a lecture handout, not for a book.
+
+G6. Obsolete packages: epsfig (\epsfig), a4wide, fleqn as a package (LaTeX warns "inputting
+    fleqn.clo instead of obsolete fleqn.sty"), theorem.  The figures are EPS files that are converted by
+    epstopdf at every run.
+
+G7. The whole book is set in a sans-serif font (\renewcommand*{\familydefault}{\sfdefault}).  This is
+    fine for slides, but for a book of this length a serif font is easier to read.  (A matter of taste.)
+
+G8. The font shape T1/inconsolatag/m/it is missing, so italic text inside \texttt is replaced.
+
+G9. The notes are addressed to students of one course ("Ihnen", "in unserer Bibliothek", "per Discord",
+    "aus Zeitgründen", "Leider muss die Vorlesung ... enden").  Decide how much of this to keep for a
+    book.
+
+G10. The program listings are written in SetlX (and Java in chapter 10).  SetlX is not widely known.
+     Python versions of all listings are now in Python/Chapter-i.  Decide whether the paperback should
+     show the Python versions instead of the SetlX/Java code.
+
+G11. Theorem environments are numbered consecutively through the whole book (Definition 1 ... ) without
+     the chapter number.  For a book "Satz 5.12" is easier to find than "Satz 87".
+
+G12. Sections, proofs and exercises marked with an asterisk ("Die formale Konstruktion der reellen
+     Zahlen$^*$", \proofStar, \exerciseStar, ...) are never explained.  The introduction should say
+     what the star means (optional / can be skipped on first reading?).
+
+G13. Manual layout commands: there are many \pagebreak (folgen-und-reihen.tex alone has 10), "\\" line
+     breaks inside paragraphs, \linebreak, \hspace*{\fill}, \vspace*{-0.3cm}, manual hyphenation
+     ("Kon\-vergenz") and figure options like xleftmargin = -1.5cm.  They were tuned for the A4 layout and
+     must be removed or checked again once the book format is fixed.
+
+G14. Sequences are sometimes indexed from 0 (\folgez, n ∈ ℕ) and sometimes from 1 (\folge, n ∈ ℕ^*).
+     Several statements and proofs mix the two (see items 20, 22, 30, 33, 34, 35 below).  It would help
+     to check every \folgez/\Folgez/\Reihe against the first index for which the terms are defined.
+
+
+Chapter 1: Einleitung (einleitung.tex)
+--------------------------------------
+
+1.  einleitung.tex:45-79: The chapter numbers in the overview are wrong.  The chapters are
+    1 Einleitung, 2 reelle Zahlen, 3 Folgen und Reihen, 4 Stetige Funktionen, 5 Differenzierbare
+    Funktionen, 6 Anwendungen, 7 Integral-Rechnung, 8 pi und e irrational, 9 Fourier-Analyse,
+    10 Rundungsfehler.  The text says: "Das vierte Kapitel diskutiert ... Stetigkeit und
+    Differenzierbarkeit" (these are chapters 4 and 5), "Das fünfte Kapitel zeigt verschiedene
+    Anwendungen" (6), "Das sechste Kapitel ... Integralrechnung" (7), "Im siebten Kapitel ... pi und e"
+    (8), "Im achten Kapitel ... Fourier-Reihen" (9).  The overview also has no item for chapter 2/3
+    separately (item 1 = chapter 2, item 2 = chapter 3, which is fine).  Using \ref to chapter labels
+    would avoid this in the future.
+
+2.  einleitung.tex:35: "b_{n+1} := ... für alle n ∈ ℕ".  Since ℕ = {0, 1, 2, ...} (see line 104), n = 0
+    would define b_1 a second time in terms of an undefined b_0.  Should be n ∈ ℕ^* (or n ≥ 1).
+
+3.  einleitung.tex:10-18: "Den Studenten empfehle ich ... in unserer Bibliothek vorhanden" refers to the
+    DHBW library.  Also, the claim that the copyright of Courant's book has expired is doubtful: Courant
+    died in 1972, so in Germany his works are protected until 2042.  (The archive.org copy may be
+    legal in the USA because the copyright was not renewed, but the sentence as written is not correct.)
+
+4.  einleitung.tex:106-108: The book relies on the notation of the author's lecture notes on linear
+    algebra (link to GitHub).  Readers of the paperback may not have those notes.  Consider a short
+    section on set notation or a reference to the published linear algebra book.
+
+5.  einleitung.tex:111-122: Section "Eine Bitte" (e-mail, Discord, pull requests, "innerhalb meiner
+    Vorlesung") is addressed to the students of the course.  Needs rewriting for a book (e.g. an errata
+    address/web page in the preface).
+
+6.  einleitung.tex:69: "Eulersche Zahl" here, but the chapter title in irrational.tex says "Euler'sche
+    Zahl".  Both spellings are allowed; one should be used consistently.  Similarly "Kepler'sche
+    Fassregel" etc.
+
+
+Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
+-------------------------------------------------
+
+7.  Terminology: the text alternates between "vollständig geordneter Körper" (lines 18, 40, 564) and
+    "vollständig angeordneter Körper" (lines 23, 556, Definition title line 554, also 771-772).  The
+    definition is called "Vollständig angeordneter Körper" but the theorem right after it (line 564)
+    says "vollständig geordneter Körper".  One term should be used throughout (also in chapter 1,
+    einleitung.tex:24).
+
+8.  reelle-zahlen.tex:23-36: "isomorph" is explained as the existence of a map φ that is compatible
+    with +, · and <.  For an isomorphism φ must also be bijective (the order condition gives
+    injectivity, but surjectivity is missing).
+
+9.  References to the course: line 7 "Wir hatten im ersten Semester aber gesehen", line 60 "die im
+    ersten Semester gegebene Definition", line 80 "wie wir in der Vorlesung zur linearen Algebra
+    gesehen haben", line 389 "wie im ersten Semester vorgeführt", line 505 "aus dem ersten Semester
+    wissen wir", line 461 "Gelegentlich kommt in der Vorlesung an dieser Stelle die Frage", line 54 and
+    1373 "aus Zeitgründen", line 629 "Für den Rest der Vorlesung", line 1384 "in dem zeitlichen Rahmen
+    meiner Vorlesung".  (See G9.)  In a book, the facts from the first semester (√2 irrational,
+    construction of ℚ) need a reference.
+
+10. reelle-zahlen.tex:769: The text announces that addition, subtraction, multiplication *and
+    division* will be defined on 𝒟.  The multiplicative inverse (division) is never defined, and the
+    exercise on the supremum (line 824) is the only part of the completeness proof.  Either reduce the
+    announcement or add a remark that the inverse is left to the literature.
+
+11. reelle-zahlen.tex:1081-1087, 1142, 1170: A* is defined by removing max(A) "falls max(A) existiert
+    und max(A) ∈ A ist".  A maximum is by definition an element of the set, so the second condition is
+    redundant and suggests that the author means the supremum.  Line 1142 "Falls max(B) ∉ B ist" is
+    then meaningless; it should read "Falls B kein Maximum hat".  Line 1087 also uses "A - {max(A)}"
+    for the set difference, whereas everywhere else "\backslash" is used.
+
+12. reelle-zahlen.tex:1101: "Die Menge −A ist eine Dedekind-Menge" — the hypothesis "Für jede
+    Dedekind-Menge A" is missing in the statement of the theorem.
+
+13. reelle-zahlen.tex:1239: "Als beschränkte und nicht-leere Menge von natürlichen Zahlen hat M ein
+    Maximum."  M was defined as a subset of ℤ (line 1233), not of ℕ.  Should be "nach oben beschränkte
+    und nicht-leere Menge ganzer Zahlen".  Also line 1238: that M is non-empty needs the Archimedean
+    property (choose a ∈ A and n ≤ a/r), not only that A is closed downwards.
+
+14. reelle-zahlen.tex:1287: "Nach Definition von A·B gilt 0 = 0·0 ∈ A·B."  The first set in the
+    definition only contains products x·y with x > 0 and y > 0, so 0 is in A·B because of the second
+    set {z ∈ ℚ | z ≤ 0}, not because 0 = 0·0.
+
+15. reelle-zahlen.tex:1380: The link to Landau's book points to a file on www.fernuni-hagen.de/imperia/...;
+    this kind of URL is probably dead.  (All URLs should be checked before printing, see G4.)
+
+16. reelle-zahlen.tex:1391: "Damit war erstmals eine formale Definition des Begriffs der reellen Zahlen
+    gefunden worden."  In the same year (1872) Cantor (and Heine/Méray) published the construction via
+    Cauchy sequences; perhaps mention it.
+
+17. reelle-zahlen.tex:18, 764: \colorbox{orange}{...} (the colour "orange" is defined as yellow,
+    rgb(1, 0.9, 0)).  Colour boxes will be grey in print (G3).
+
+
+Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
+----------------------------------------------------
+
+18. folgen-und-reihen.tex:14: "Formal definieren wir Folgen daher als Funktionen, die auf den positiven
+    natürlichen Zahlen definiert sind."  The definition that follows (line 18) defines sequences as
+    functions on ℕ (and only additionally on ℕ\{0}).
+
+19. folgen-und-reihen.tex:71-139, 1148-1225: The program listings are SetlX (see G10).  The link
+    http://randoom.org/Software/SetlX (line 72) is probably dead.  The table of the 39 values of
+    x_{n+1} = cos(x_n) was checked with Python and is correct.
+
+20. folgen-und-reihen.tex:373 and 387: The sequence is (a_n)_{n∈ℕ}, but S is defined as
+    max{|a_1|, ..., |a_K|, 1+|g|}, i.e. |a_0| is missing.  Line 387 then uses {|a_0|, ..., |a_K|, ...}.
+    Same problem at line 877 in the proof that every Cauchy sequence is bounded:
+    S := max{|a_1|, ..., |a_h|, 1+|a_h|} misses |a_0|.
+
+21. Inconsistent "n > K" vs. "n ≥ K": line 191 says "für alle n > K" after deriving the inequality for
+    n ≥ K; lines 628, 635, 640 use n > K_1, n > K_2, n > K, while the conclusion at line 658 is for
+    n ≥ K.  Harmless, but sloppy for a book.
+
+22. folgen-und-reihen.tex:711: "Ein Beispiel für eine monoton fallende Folge ist die Folge
+    \Folgez{1/n}" — \Folgez means n ∈ ℕ, but 1/0 is undefined.  Should be \Folge (n ∈ ℕ^*).
+
+23. folgen-und-reihen.tex:672-673: In "lim 1 / (lim 1 + 1/n)" the parentheses are missing:
+    the denominator is written as \lim_{n→∞} 1 + 1/n, which reads as (lim 1) + 1/n.  It should be
+    \lim_{n→∞}(1 + 1/n) in line 672.
+
+24. folgen-und-reihen.tex:769-770: "s − ε/2 < s, so dass s − ε/2 sicher ein Element der Menge M ist,
+    denn M ist nach unten abgeschlossen."  This needs more than downward closure (one needs an element
+    of M that is ≥ s − ε/2, which exists because s − ε/2 is not an upper bound of M).  Simpler: s itself
+    is a lower bound of the sequence.  (The exercise at line 899 proves exactly this fact, but only
+    later and for the Cauchy proof.)
+
+25. folgen-und-reihen.tex:940-942: "Genauer gilt für jedes x ∈ M, dass nur endlich viele der
+    Folgenglieder a_n kleiner als x sind.  Mathematiker sagen an dieser Stelle, dass fast alle
+    Folgenglieder kleiner als x sind."  The last sentence is wrong: it must be "dass fast alle
+    Folgenglieder größer oder gleich x sind".
+
+26. folgen-und-reihen.tex:1083-1086: "Es gilt a_1 > 0 ... a_n > 0 für alle n ∈ ℕ".  The sequence is
+    called b_n here, so it must be b_1 > 0 and b_n > 0 for all n ∈ ℕ^*.
+
+27. folgen-und-reihen.tex:1148-1159 and Figure fig:sqrt-output: The text does not say that mySqrt is
+    called with a = 2.  More importantly, the indices are off by one: the program starts with b = b_1 = 2
+    and prints after the first update, so the line labelled "1:" is b_2 = 1.5, the line "2:" is b_3, etc.
+    The text says "b_2 stimmt auf 2 Stellen ... überein, bei b_3 ... 5 Stellen, ... bei b_7 ... 96
+    Stellen, ab b_8 ..." — these numbers belong to b_3, b_4, ..., b_8, b_9.  (The digit counts themselves
+    were checked with Python and are correct for the printed lines.)  Also "die ersten 9 Glieder der
+    Folge" are actually b_2, ..., b_10.
+
+28. folgen-und-reihen.tex:1161-1169: "In modernen Mikroprozessoren wird übrigens eine verfeinerte Version
+    des in diesem Abschnitt beschriebenen Verfahrens eingesetzt."  This is only partly true: many FPUs
+    use digit-recurrence (SRT) algorithms for the square root; Newton/Goldschmidt iterations are used
+    mostly for the reciprocal square root.  Perhaps weaken the statement or give a reference.
+
+29. folgen-und-reihen.tex:1179: The output figure uses xleftmargin = -1.5cm, i.e. it sticks out into the
+    left margin (100 digits per line).  This will not fit a smaller book page (G1, G13).
+
+30. folgen-und-reihen.tex:1314: "erst ab einem Index k > 1 definiert" — should be k ≥ 1 (e.g. a_n = 1/n
+    is defined from index 1).
+
+31. folgen-und-reihen.tex:1494-1543: "Geometrische Reihe" is a Definition environment that contains a
+    claim (the sum formula) and is followed by a proof.  It should be split into a definition and a
+    Satz.  Furthermore q ∈ ℂ is allowed, but the lemma "|q| < 1 → q^n → 0" (line 1372) was only proved
+    for real q.  (For complex q it follows from |q^n| = |q|^n, but this should be said.)
+
+32. folgen-und-reihen.tex:1650-1677 (proof of the Leibniz criterion): line 1660 says
+    "s_1 = −a_1 ≥ −a_1", but s_1 = a_0 − a_1 (the sum starts at i = 0).  The bound s_n ≥ −a_1 is still
+    true because a_0 ≥ 0, but the justification is wrong.  Line 1677 "s_{2n} = s_{2n−1} + a_{2n}" is
+    meaningless for n = 0 (s_{−1}); n = 0 needs a separate remark (s_0 = a_0 ≥ 0 ≥ −a_1).
+
+33. folgen-und-reihen.tex:1768: The partial sums are defined as s_n = Σ_{i=0}^n a_i (line 1751), but the
+    computation uses Σ_{i=1}^{n+l} a_i − Σ_{i=1}^n a_i.  The lower index should be 0 (the result is the
+    same).
+
+34. folgen-und-reihen.tex:1908-1933: \Reihe{1/√i} and \Reihe{1/i} start at i = 0 (the macro \Reihe uses
+    Σ_{i=0}^n), so the first term is 1/0.  Use \ReiheEins.  Line 1933 "für alle i ∈ ℕ wahr" (i ≥ 1) is
+    false for i = 0.
+
+35. folgen-und-reihen.tex:1948-1976 (Quotienten-Kriterium): the series starts at i = 0, the claimed
+    majorant is \Reihe{a_1 · q^i}, but the induction shows a_n ≤ a_1 · q^{n−1} for n ≥ 1, i.e. the
+    majorant would be Σ a_1 q^{i−1} and a_0 is not covered.  Cleaner: show a_n ≤ a_0 · q^n for all n.
+
+36. folgen-und-reihen.tex:2024-2039 (Wurzel-Kriterium): condition 3 says ∀n ∈ ℕ: ⁿ√(a_n) ≤ q, which is
+    undefined for n = 0.  Should be n ∈ ℕ^*.  The proof uses the majorant Σ q^i, which needs a_0 to be
+    treated separately (it does not matter for convergence, but should be said).
+
+37. folgen-und-reihen.tex:2268: Σ_{n=1}^∞ a_n v^n should start at n = 0.
+
+38. folgen-und-reihen.tex:2484-2486: The hypothesis gives | |a_n/a_{n+1}| − R | < ε, but the chain of
+    inequalities uses |a_n/a_{n+1} − R| (without the inner absolute value).  For complex coefficients
+    these are different.  Write |a_n/a_{n+1}| everywhere inside.
+
+39. folgen-und-reihen.tex:2510-2517: The inequalities are numbered (1), (2), (3), (5), (6) — (4) is
+    missing.
+
+40. folgen-und-reihen.tex:2437-2443: The exercise is followed by "\proof" (prints "Beweis") instead of
+    "\solution" ("Lösung"), and the exercise has no \eox.  Elsewhere exercises with solutions use
+    \solution.
+
+41. folgen-und-reihen.tex:2332-2341 / 2538: The theorem on the radius of convergence requires that the
+    sequence |a_n|/|a_{n+1}| converges; the remark at line 2538 adds the case "= ∞" without proof.  This is
+    exactly the case of the exponential series, so perhaps include it in the theorem.  The Hadamard
+    formula (line 2559) is stated without proof and without saying so.
+
+42. folgen-und-reihen.tex:1840: "monoton wachsend" — the definition (line 700) uses "monoton steigend".
+
+43. folgen-und-reihen.tex:2647: "Wir hatten bereits im ersten Semester eine explizite Formel ...
+    hergeleitet.  Damals hatten wir die Berechnung der Fibonacci-Zahlen auf die Bestimmung von
+    Eigenwerten zurückgeführt." — reference to the linear algebra course (G9).
+
+
+Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
+------------------------------------------------------
+
+44. stetige-funktionen.tex (whole file): This is the only chapter that still writes umlauts as \"a,
+    {\ss} etc.  It is ASCII and compiles fine; converting it to real umlauts like the other chapters
+    would make it easier to edit.  (I kept the \"a style for my corrections.)
+
+45. stetige-funktionen.tex:49-50: Definition of the limit of a function: "Außerdem gebe es mindestens eine
+    Folge (x_n), die gegen x̂ konvergiert."  This condition is always true (take x_n = x̂).  It should be
+    "mindestens eine in D liegende Folge".  (The usual definition also requires x_n ≠ x̂, but then the
+    definition of continuity at line 77 would have to be adapted.)
+
+46. stetige-funktionen.tex:282: In the ε-δ definition of continuity "x̂ ∈ D" is not stated.  Line 325 and
+    the following exercise use x̄ instead of x̂ (notation).
+
+47. stetige-funktionen.tex:479: "lim b_n − a_n" needs parentheses: lim (b_n − a_n).
+
+48. stetige-funktionen.tex:651-657: 9·ln(10)/ln(2) + 1 = 30.897352853..., so the value should be
+    rounded to 30.89735285 (the text has ...286).  Further, the text says that 31 iterations are needed,
+    and then "Nach 30 Iterationen weichen die Intervall-Grenzen ... um weniger als 10^{-9} voneinander
+    ab".  The reason is that Table tab:bisection numbers the rows from 0, whereas the sequences a_n, b_n
+    start with a_1, b_1 (row 30 = a_31, b_31).  This should be made consistent.  The table itself was
+    checked with Python (only the 9th significant digit of some f-values differs, due to rounding).
+
+49. stetige-funktionen.tex:583-596 vs. 395-399: The program findZero tests "f(c) < 0", while the
+    mathematical definition tests "f(c_n) > 0" (so the case f(c) = 0 is treated differently).  Harmless,
+    but a reader comparing both may wonder.
+
+50. stetige-funktionen.tex:863-864: "Abbildung ... zeigt die Implementierung der Methode findZero()" — the
+    function in the listing is called regulaFalsi.
+
+51. stetige-funktionen.tex:1056: "a_{n+1} ≤ a'_{n+1} = c'_n ≤ 10^{-3}·n < 10^{-3}·(n+1)" — the computation
+    before showed c'_n ≤ 10^{-3}·(n+1), not c'_n ≤ 10^{-3}·n.  Also a'_{n+1} is not defined; and it is
+    f(c_n) (not f(c'_n)) whose sign decides that a_{n+1} = c_n and b_{n+1} = 10.  The claim at line 1019
+    "so wird c'_n größer sein als der wahre Wert von c_n" is not justified.
+
+52. stetige-funktionen.tex:1071-1072: "Den Punkt x_{n+1} bestimmen wir, indem wir durch die Punkte x_n
+    und x_{n−1} eine Gerade legen und dann x_n als den Schnittpunkt dieser Geraden mit der x-Achse
+    bestimmen."  It should be x_{n+1}, and the line goes through the points ⟨x_{n−1}, f(x_{n−1})⟩ and
+    ⟨x_n, f(x_n)⟩.
+
+53. stetige-funktionen.tex:1081-1083: The text does not say with which start values and which value of
+    "digits" the secant method was called.  Recomputing shows that Table tab:secant-method was produced
+    with a = 0 and b = 10 (the first row is x = 10).  Table tab:secant-method2 (a = 0, b = 5) ends with
+    x_9 = ∞: with IEEE doubles the computation actually fails in step 9 because f(x_7) = f(x_8) = -1.0, so
+    the denominator f(b) − f(a) is 0 (Python raises ZeroDivisionError).  The text could say that.
+
+54. stetige-funktionen.tex:1262-1264: "Falls wir in Zeile 19 feststellen, dass ... a_n = a_{n-2} ist ...
+    Analog testen wir in Zeile 14, ob b_n = b_{n-2} ist" — the tests are in lines 18 and 13; lines 19
+    and 14 contain the halving.  Also, the mathematical definition above compares a_{n+1} with a_{n-1},
+    while the text compares a_n with a_{n-2} (index shift because the variables are described differently).
+
+55. stetige-funktionen.tex:1189-1310: The Illinois section ends with the listing.  There is neither an
+    example run (as for the other methods) nor a statement about its convergence.  A short table for
+    x − cos(x) and x^4 − 1 would show the improvement over the Regula Falsi.
+
+
+Chapter 5: Differenzierbare Funktionen (ableitung.tex)
+------------------------------------------------------
+
+56. ableitung.tex:231-246 (proof of the chain rule): The "exact" proof divides by
+    h·f'(x̂) + r_1(h) (line 238), which can be 0 for arbitrarily small h (e.g. if f'(x̂) = 0 and f is
+    constant near x̂).  Line 241 then replaces lim r_2(k(h))/k(h) by lim r_2(h)/h, which needs k(h) ≠ 0
+    and k(h) → 0.  This is the well-known gap in this proof; it can be closed by defining
+    ρ(k) := r_2(k)/k for k ≠ 0 and ρ(0) := 0 and writing r_2(k) = k·ρ(k).
+
+57. ableitung.tex:292: "gegen die Ableitung (g∘f)(x̂)" — the prime is missing: (g∘f)'(x̂).
+
+58. ableitung.tex:304-306: "Ist die Funktion f als Potenzreihe definiert, Σ a_n x^n" — "f(x) =" is
+    missing in front of the series.  The theorem is used without proof (as the remark says); the remark
+    also says "wir nicht die Zeit haben" (G9).
+
+59. ableitung.tex:421-444: The inequality sin φ ≤ φ ≤ tan φ only holds for 0 < φ < π/2, and the limit is
+    then only computed for φ → 0 from the right.  The case φ < 0 (symmetry of sin(φ)/φ) should be
+    mentioned.
+
+60. ableitung.tex:538 and 543: "d/dx arctan(tan(x)) · 1/cos²(x) = 1" and "d/dx arctan(tan(x)) =
+    cos²(x)" — what is meant is arctan'(tan(x)) (as in line 533 and 563).  d/dx arctan(tan(x)) is 1.
+
+61. ableitung.tex:633: "die ε-Umgebung des Punktes x" — should be x̄.
+
+62. ableitung.tex:648: "Pierre de Fermat, 160?--1665" — the question mark looks like a typo in print.
+    Fermat was born 1601 or 1607 (the year is uncertain); write e.g. "1607(?)--1665".
+
+63. ableitung.tex:817: The mean value theorem is attributed to Cauchy.  It is usually attributed to
+    Lagrange (1797); Cauchy's name is attached to the extended mean value theorem (line 870).
+
+64. ableitung.tex:933-936: "Wir haben diesen Satz bereits mehrfach in der Vorlesung 'Algorithmen und
+    Komplexität' ... benutzt" (G9).
+
+65. ableitung.tex:1056: lim_{x→0} x·ln(x) — ln is only defined for x > 0, so it should be x → 0+ (or
+    x ↓ 0).  One-sided limits have not been defined.
+
+66. ableitung.tex:1125: In the proof of "⇒" only h > 0 is considered.  That is fine because the limit
+    exists, but it should be said; at the right end point of D there is no h > 0 at all.
+
+67. ableitung.tex:1234-1235: Satz satz:monoton-diff only gives "monoton steigend" for f'' ≥ 0; for
+    "streng monoton steigend" the exercise after it (f' > 0 ⇒ streng monoton) is needed.  Line 1244 uses
+    "streng monoton wachsend" (elsewhere "steigend").
+
+68. ableitung.tex:1393-1429 (proof of "f konvex ⇒ f'' ≥ 0"): g has a strict local maximum, so g(x) <
+    g(x_0) holds for x ≠ x_0 in U_{δ2}(x_0) (line 1397 omits x ≠ x_0).  Line 1425 should say that x_1 and
+    x_2 lie in the δ_2-neighbourhood (not δ_1), because the strict maximum was established there.
+
+69. ableitung.tex:1437-1443: "x_1 < x_0 < x_2" holds only for t ∈ (0,1); the trivial cases t = 0 and
+    t = 1 should be excluded first.
+
+70. ableitung.tex:1580: "f'(x) = λ·f(x) für ein λ ∈ ℝ" — the quantifier "für alle x ∈ ℝ" is missing.
+
+71. ableitung.tex:1667: "für beliebige λ ∈ ℝ_0^*" — this notation is not defined; line 1720 correctly uses
+    ℝ_+^*.  Also, ln is used (lines 383ff, 1723) before it is defined as the inverse of exp in
+    chapter 6 (anwendungen.tex:284); stetige-funktionen.tex:633 even uses it in chapter 4.
+
+
+Chapter 6: Anwendungen (anwendungen.tex)
+----------------------------------------
+
+72. anwendungen.tex:159-161: The extended mean value theorem (ableitung.tex:870) requires g'(x) ≠ 0 on
+    the whole interval, but g_0'(0) = 0 at the end point 0 (and likewise for g_1, ..., g_n).  The
+    theorem would have to be stated with g' ≠ 0 only on the open interval.  Also x < 0 (interval
+    [x,0]) is not mentioned, and χ_1 should lie in the open interval.
+
+73. anwendungen.tex:198: "auf die beiden Funktionen error_n^{(k)}(χ_k) und g_k(x)" — the function is
+    error_n^{(k)}(x); χ_k is a point.
+
+74. anwendungen.tex:383: "= −Σ_{k=1}^n x^k/k" — the upper limit must be ∞.  Line 385: "Subtrahieren wir
+    diese Gleichung von der Gleichung (eq:taylorLnLagrange)" — the series (eq:taylorLnSimple) is meant,
+    not the Lagrange form.
+
+75. anwendungen.tex:441-444: n ≥ 9 means that the sum runs from 0 to 9, i.e. 10 terms are needed, not
+    "die ersten 9 Glieder".  (The value 0.69314718054981171974 and the error ≈ 10^{-11} were checked and
+    are correct.)
+
+76. anwendungen.tex:571: "|arctan(x) − Σ (−1)^k/(2k+1)| ≤ ..." — it must be arctan(1) (the sum does not
+    depend on x).
+
+77. anwendungen.tex:627-633: Taking arctan on both sides is only allowed if arctan(x) + arctan(y) lies in
+    (−π/2, π/2), i.e. for x·y < 1.  This condition is missing in the addition theorem
+    (eq:arcTangensAddition) and in (eq:arctandouble) (|x| < 1).  It is satisfied in all applications.
+
+78. anwendungen.tex:511, 690, 699 write "Arcus-Tangens", lines 541, 590, 627, 657 "Arkustangens".  One
+    spelling should be used.  (I changed "Cosinus" to "Kosinus" for consistency with the rest of the
+    book.)
+
+79. anwendungen.tex:719: "ein Polynom p(x) vom Grad n" — should be "vom Grad höchstens n" (the exercise at
+    line 983 says "vom Grad ≤ n").
+
+80. anwendungen.tex:802: "Σ y_k L_k(x_j) = Σ y_j δ_{j,k}" — inside the sum it must be y_k δ_{k,j}.
+
+81. anwendungen.tex:904-908: Error in the computation of c_2: c_1 = (y_1 − y_0)/(x_1 − x_0), but the
+    text substitutes (y_1 − y_0)/(x_2 − x_0).  All four lines must have x_1 − x_0 in the denominator of
+    the c_1 term, giving c_2 = ((y_2−y_0)/(x_2−x_0) − (y_1−y_0)/(x_1−x_0))/(x_2−x_1).
+
+82. anwendungen.tex:913-923: The induction start "k = 1: Für alle i = 0,...,n setzen wir [x_k]_dd :=
+    y_k" should read [x_i]_dd := y_i.  The text alternates between "Rang k" (line 913) and "Ordnung k"
+    (line 925).  The claim c_k = [x_0,...,x_k]_dd (line 931) is not proved.
+
+83. anwendungen.tex:973: "für i = 1,...,n−k−1 gibt es also z_i" — there are n+1−k zeros, hence n−k gaps,
+    so i must run from 1 to n−k.  The induction step also does not say that this gives n−k = n+1−(k+1)
+    zeros.
+
+84. anwendungen.tex:1091: "indem wir x_1 := 0 und x_{n+1} := cos(x_n) definiert hatten" — in chapter 3 the
+    sequence starts with x_1 := 1 (folgen-und-reihen.tex:64 and the program).
+
+85. anwendungen.tex:1400: "Diese Tabelle zeigt, dass bereits nach 36 Iterationen eine Genauigkeit von
+    10^{-6} erreicht ist."  Recomputation gives |x_n − x̄| < 10^{-6} from n = 33 on (with x_1 = 1).  The
+    table only shows 6 decimals, which is probably why 36 was read off.
+
+86. anwendungen.tex:1431-1433: "In der Tat kann gezeigt werden, dass auch für eine schwach kontrahierende
+    Abbildung f die Folge ... konvergiert."  This needs a compact interval f: [a,b] → [a,b] (Edelstein's
+    theorem); on ℝ it is false in general.
+
+87. anwendungen.tex:1435 and Table tab:sinXisX: The text sets x_1 := 1, but the first row of the table
+    shows 0.8414709848078965 = sin(1) = x_2.  The other rows are correct for x_1 = 1 (checked with
+    Python, 10^8 iterations).
+
+88. anwendungen.tex:1539, 1565, 1616 (captions): "x_{n+1} = (cos(x) + α·x_n)/(1+α)" — cos(x_n); and
+    "(cos(x_n) + sin(x_n)·x)/(1 + sin(x_n))" — the last x must be x_n.  Line 1585 likewise uses x instead
+    of x_n.
+
+89. anwendungen.tex:1607: The program sets n := 7 but never uses n (the loop is "for (i in [1 .. 7])").
+    Table tab:solution-smart shows 6 values, the program prints 7.
+
+90. anwendungen.tex:1720: The fourth value of the iteration for ∛2 is 1.259933493 (1.2599334934...), not
+    ...494.
+
+91. anwendungen.tex:1724-1725: "Das Newton'sche Verfahren ist nicht robust, denn im Allgemeinen
+    konvergiert das Verfahren nicht." — "im Allgemeinen ... nicht" says that it usually fails; meant is
+    "nicht in jedem Fall".
+
+92. anwendungen.tex:1876-1881: The lemma g ≤ f is only proved on [a,b]; it should be argued that
+    x_{n+1} ∈ [a,b] (it follows from g(ξ) ≤ f(ξ) = 0 and g increasing that x_{n+1} ≥ ξ).
+
+93. anwendungen.tex:1947-1950: The digit counts disagree with chapter 3 (folgen-und-reihen.tex:1156-1158),
+    where the same numbers are given as 23, 47 and 96 digits.  Recomputation confirms 2, 5, 11, 23, 47,
+    96 correct decimals for x_2, ..., x_7; the text here says 24, 48 and 100.  (The listing shows only 89
+    decimals, so "100 Stellen" cannot be seen from it.)
+
+94. anwendungen.tex:2019: "λ_{n+1} = 2·λ_n + 0.3" should be "≥".
+
+95. anwendungen.tex:2133: "für alle x ∈ ℝ" — should be ℝ^n.
+
+96. anwendungen.tex:2034-2150: n is used both for the dimension of the matrix (A ∈ ℝ^{n×n}) and for the
+    iteration index (x^{(n)}, q^n).  This makes the estimate in the theorem hard to read.
+
+97. anwendungen.tex:2301-2304: "Diese Lösung wird nach 35 Iterationen gefunden." and "Die exakte Lösung
+    wird nach 35 Schritten gefunden." say the same thing twice.  (With floating-point numbers the result
+    is exactly 1.0 after 35 steps; mathematically the iteration never reaches the solution exactly.)
+
+98. anwendungen.tex:2223: x := xNew := [...] and later x := xNew rely on the value semantics of SetlX lists.
+    In the Python translation the list has to be copied, otherwise the program silently turns into the
+    Gauss-Seidel method.  Worth a remark if the book switches to Python (G10).
+
+99. Course references in this chapter (G9): 541 "Wir gehen in der Vorlesung einen anderen Weg", 561 "Das
+    würde uns jetzt allerdings zu viel Zeit kosten", 2041 "haben Sie im ersten Semester kennengelernt",
+    2430 "aus Zeitgründen".
+
+
+Chapter 7: Integral-Rechnung (integration.tex)
+----------------------------------------------
+
+100. integration.tex:146-159: The integral is defined as the limit of the right Riemann sums with n equal
+     subintervals.  This is weaker than Riemann integrability: e.g. the indicator function of ℚ on
+     [0,1] would be "integrable" with integral 1, because all points a + i·(b−a)/n are rational.  Either
+     restrict the definition (e.g. to continuous or monotone functions, for which it agrees with the
+     Riemann integral) or add a remark.  The claim at lines 123-128 that every function can be split into
+     monotone pieces is also not true in general (it is true for piecewise monotone functions).
+
+101. integration.tex:387-392: "Ist f eine differenzierbare Funktion, so ist f offenbar eine
+     Stamm-Funktion der Funktion f'(x).  Also gilt ∫_u^v f'(x) dx = f(v) − f(u)."  The Hauptsatz
+     (line 346) assumes that the integrand is continuous, so f must be continuously differentiable.
+
+102. integration.tex:340: "Gleichzeitig ist dieser Satz das zentrale Ergebnis dieser Vorlesung." (G9)
+
+103. integration.tex:727: "Lösen wir diese Gleichung nach x auf, so wird der Kreis durch die beiden
+     Funktionen x ↦ √(1−x²) und x ↦ −√(1−x²) ... beschrieben." — the equation is solved for y.
+
+104. integration.tex:664-693: The area argument for the integral of the inverse function tacitly assumes
+     a ≥ 0 and f(a) ≥ 0 (as in the figure).  Formula (eq:umkehr) is true in general, but the derivation
+     only covers this case.
+
+105. integration.tex:833-863: The integrand 1/√(1−x²) is unbounded at x = 1, i.e. this is an improper
+     integral, which is only introduced in the next section.  Also f is reused for sin(x) at line 846,
+     although f(x) = √(1−x²) in this example.
+
+106. integration.tex:1050: "I(α) = ln(x)" — I(α) was defined as the improper integral; what is meant is
+     ∫_1^x 1/t dt = ln(x).
+
+107. integration.tex:1177: "Integrals ∫_0^1 exp(x²) dx" — the minus sign is missing; everywhere else
+     (lines 1182, 1193) it is exp(−x²).  The numbers for n = 3 (0.7399864752) and the exact value were
+     checked.  For n = 300 the trapezoidal rule gives 0.7468234516, not ...4519 (line 1186); the
+     statement about the error is still correct.
+
+108. integration.tex:1323-1335: n is even, so (n−1)/2 is not an integer.  The index set {0,...,(n−1)/2}
+     must be {0,...,n/2 − 1}, the first sum in (eq:intSimpson) must run to n/2 − 1 and the sum over
+     f(x_{2i}) from 1 to n/2 − 1.  (The values 0.7471804290 for Kepler's rule and 0.746824183 for
+     Simpson with n = 20 were checked.)
+
+109. integration.tex:1302-1308: "so erhalten wir mit Hilfe von SymPy das Ergebnis" — the computation is
+     not shown (the commented-out code is actually Maple syntax).  Either show the few lines of SymPy
+     or say that the integral is elementary.
+
+
+Chapter 8: π und e sind irrational (irrational.tex)
+---------------------------------------------------
+
+110. irrational.tex:235: "Dann haben wir u'(x) = f^{(2n+3)}(x)" — with u(x) = f^{(2n+3)}(x) it must be
+     u'(x) = f^{(2n+4)}(x).
+
+111. irrational.tex:331: "g_n^{(k)}(0) ∈ ℕ für alle k ∈ ℕ" — the coefficients c_i are integers that can be
+     negative, and case 2 (line 374) only shows g_n^{(k)}(0) ∈ ℤ.  It should be ℤ (which is all that is
+     needed).
+
+112. irrational.tex:391-394: That the integral of a continuous non-negative function that is not identically
+     0 is positive has not been proved in chapter 7.  Perhaps add a short argument (continuity gives a
+     small interval where the integrand is ≥ some c > 0).
+
+113. irrational.tex:531-532: "können wir die Gamma-Funktion als eine Erweiterung der Fakultäts-Funktion auf
+     die natürlichen Zahlen auffassen" — the factorial is already defined on ℕ; Γ extends it to the positive
+     real numbers.  The definition of Γ (line 524) also does not say for which x it is defined (x > 0).
+
+114. irrational.tex:500-509: "Leider bleibt in dieser Vorlesung keine Zeit mehr ..." (G9) and two links to
+     www.mathematik.uni-muenchen.de/~fritsch/... that should be checked (personal pages of retired
+     professors often disappear).  A reference to a book (e.g. Aigner/Ziegler, "Das BUCH der Beweise")
+     would be more stable.
+
+115. irrational.tex:102, 491: "Eulersche Zahl", while the chapter title and the section title say
+     "Euler'sche Zahl" (see item 6).
+
+
+Chapter 9: Fourier-Analyse (fourier.tex)
+----------------------------------------
+
+116. fourier.tex:545: "a_{2n+1} = −4/(π·n²)" is wrong; the computation above gives
+     a_n = 2/(π n²)·((−1)^n − 1), hence a_{2n+1} = −4/(π·(2n+1)²).  (The final series in line 556 is
+     correct.)
+
+117. fourier.tex:109-110: "Setzen wir die Gleichungen (eq:intCos) und (eq:intSin) in Gleichung
+     (eq:fourierEq) ein" — it is equation (eq:fourierEq1) into which they are substituted.  Similarly
+     line 316-317: "multiplizieren wir die Gleichung (eq:fourier) mit sin(n·x)" — (eq:fourier) is the
+     series without f; (eq:fourierEq) is meant.
+
+118. fourier.tex:117: "Um die Koeffizienten a_k für k ≥ 0 zu bestimmen" — a_0 was just computed; k ≥ 1.
+
+119. fourier.tex:481-492: The function s defined here (x on [0,π], 2π − x on [π,2π]) is a triangle wave
+     ("Dreieck-Funktion"), not a sawtooth wave.  The usual sawtooth s(x) = x on (−π,π) is discontinuous.
+     Renaming would only affect this subsection, the caption and the figure (Figures/saegezahn.eps).
+
+120. fourier.tex:10-11, 80, 377: "Im Rahmen dieser Vorlesung ... reicht die Zeit nicht aus", "geht über den
+     Rahmen dieser Vorlesung hinaus", "im Rahmen der Vorlesung aus Zeitgründen" (G9).  The convergence
+     theorem is stated without proof; a reference would help.
+
+121. fourier.tex:288-294: H_{n,k} = 0 is justified with (eq:intSin), which was only shown for k ≥ 1; for
+     k − n ≤ 0 one also needs sin(0·x) = 0 and sin(−m·x) = −sin(m·x).
+
+
+Chapter 10: Rundungsfehler (rundungsfehler.tex)
+-----------------------------------------------
+
+122. rundungsfehler.tex:63-77 (Java program harmonic): the variable sum is initialised with 1.0F = 1/1 and
+     the loop starts with n = 1, so the term 1/1 is added twice; the program computes 1 + Σ 1/k.  That is
+     exactly why the sum stops at 16.0: recomputation with IEEE single precision (numpy.float32) gives
+     "n = 1673864, sum = 16.0" for the program as printed, but n = 2097153 (last term 1/2^21) and sum =
+     15.403683 for the corrected program (n = 2 at the start, or sum = 0.0F and oldSum = -1.0F).  The
+     explanation in the text (16 + 1/n is rounded to 16) only fits the buggy version.
+
+123. rundungsfehler.tex:107: "eps := min({x ∈ ℝ | x > 0 ∧ 1 ⊕ x > 1})" — with round-to-nearest this
+     minimum does not exist (the infimum is 2^{-53}, but 1 ⊕ 2^{-53} = 1).  The programs compute 2^{-52}
+     resp. 2^{-23}, the distance between 1 and the next larger floating-point number, which is the usual
+     definition of the machine epsilon.  The text and the programs should use the same definition
+     (e.g. "die kleinste Zweierpotenz 2^{-k} mit 1 ⊕ 2^{-k} > 1").
+
+124. rundungsfehler.tex:111-117: "Bei der im IEEE-Standard 754 definierten 32-Bit-Architektur" / "Bei einer
+     64-Bit-Architektur" — these are the number formats single precision (32 bit) and double precision
+     (64 bit), not computer architectures.  (A 64-bit computer also has 32-bit floats.)
+
+125. rundungsfehler.tex:31-36: The text talks about Java's float type; the rest of the book uses SetlX (and
+     now Python).  Python has no 32-bit float type of its own; the notebook uses numpy.float32.
+
+126. rundungsfehler.tex:42: Link to www.devtopics.com (should be checked), and line 163 "Leider muss die
+     Vorlesung aus Zeitgründen an dieser Stelle enden." (G9).  For a book, the chapter is very short and
+     ends abruptly.

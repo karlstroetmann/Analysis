@@ -5,7 +5,7 @@ Differential-Gleichungen.  Daneben ist die Fourier-Analyse ein wichtiges Hilfsmi
 \href{https://de.wikipedia.org/wiki/Signalverarbeitung}{Signalverarbeitung}.
 Wir beschränken uns in diesem Kapitel auf die Untersuchung von
 \href{https://de.wikipedia.org/wiki/Fourierreihe}{Fourier-Reihen}, die nach
-(\href{http://de.wikipedia.org/wiki/Joseph_Fourier}{Jean Baptiste Joseph Fourier}, 1768--1830) benannt sind.
+\href{http://de.wikipedia.org/wiki/Joseph_Fourier}{Jean Baptiste Joseph Fourier} (1768--1830) benannt sind.
 Dabei zerlegen wir eine \blue{periodische} Funktion in Sinus-Schwingungen verschiedener Frequenzen.  
 Im Rahmen dieser Vorlesung werden wir die Fourier-Analyse nur zur Berechnung von unendlichen Reihen einsetzen,
 denn für die anderen Anwendungen reicht die Zeit nicht aus.
@@ -43,17 +43,17 @@ befassen.
 }
 periodische Funktion der Periode $2 \cdot \pi$ als unendliche Linear-Kombination der oben
 vorgestellten Funktionen 
-darstellen lässt.  Genauer definieren wir folgendes: 
+darstellen lässt.  Genauer definieren wir Folgendes: 
 
 \begin{Definition}[Fourier-Reihe]
-  Es seien $\bigl(a_n)_{n\in\mathbb{N}}$ und $\folgea{b_n}$ Folgen reeller Zahlen.  Dann bezeichnen
+  Es seien $\bigl(a_n\bigr)_{n\in\mathbb{N}}$ und $\folgea{b_n}$ Folgen reeller Zahlen.  Dann bezeichnen
   wir den Ausdruck
   \begin{equation}
     \label{eq:fourier}
     \colorbox{red}{\colorbox{orange}{\framebox{$\ds\bruch{1}{2}\cdot a_0 \;+\; \sum\limits_{k=1}^\infty a_k\cdot \cos(k\!\cdot\!x) \;+\;
                                \sum\limits_{k=1}^\infty b_k\cdot \sin(k\!\cdot\!x)$}}} 
   \end{equation}
-  als die mit den Folgen  $\bigl(a_n)_{n\in\mathbb{N}}$ und $\folge{b_n}$ gebildete \blue{Fourier-Reihe.}
+  als die mit den Folgen  $\bigl(a_n\bigr)_{n\in\mathbb{N}}$ und $\folge{b_n}$ gebildete \blue{Fourier-Reihe.}
 \end{Definition}
 
 \section{Berechnung der Fourier-Koeffizienten}
@@ -139,7 +139,7 @@ Vertauschen wir Integration und Summation, so erhalten wir
 & + & \displaystyle \sum\limits_{k=1}^\infty b_k\cdot \int_0^{2\cdot\pi} \cos(n\!\cdot\!x)\cdot\sin(k\!\cdot\!x) \,\dr x 
 \end{array}  
 \end{equation}
-Wir berechnen als nächstes die Integrale, die in dieser Formel auftreten.
+Wir berechnen als Nächstes die Integrale, die in dieser Formel auftreten.
 Das erste Integral hat nach Gleichung (\ref{eq:intCos}) den Wert 0.
 Zur Berechnung der anderen Integrale definieren wir
 \\[0.3cm]
@@ -172,7 +172,7 @@ I_{n,k} & = & \displaystyle\int_0^{2\cdot\pi} \cos(n\!\cdot\!x)\cdot\cos(k\!\cdo
 \end{array}
 $
 \\[0.3cm]
-Damit haben wir $I_{n,k}$ auf $J_{n,k}$ zurück geführt.  Jetzt berechnen wir $J_{n,k}$
+Damit haben wir $I_{n,k}$ auf $J_{n,k}$ zurückgeführt.  Jetzt berechnen wir $J_{n,k}$
 durch partielle Integration.  Wir setzen
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -198,7 +198,7 @@ $
 $
 \\[0.3cm]
 denn $\sin(k \cdot 2\cdot\pi) = \sin(0) = 0$.
-Damit haben wir die Berechnung von $J_{n,k}$ auf $I_{n,k}$ zurück geführt.
+Damit haben wir die Berechnung von $J_{n,k}$ auf $I_{n,k}$ zurückgeführt.
 Insgesamt haben wir die Gleichungen 
 \\[0.3cm]
 \hspace*{1.3cm}
@@ -214,7 +214,7 @@ Falls $k\not=n$ ist, folgt daraus sofort
 \hspace*{1.3cm}
 $I_{n,k} = 0$ \quad und \quad $J_{n,k} = 0$.
 \\[0.3cm]
-In dem Fall $k=n$ hat die bisherige Rechnung uns nicht viel weiter gebracht.  In diesem Fall wissen wir lediglich,
+In dem Fall $k=n$ hat die bisherige Rechnung uns nicht viel weitergebracht.  In diesem Fall wissen wir lediglich,
 dass $I_{n,n} = J_{n,n}$ gilt.  Hier hilft uns eine Addition weiter:
 \\[0.1cm]
 \hspace*{1.3cm}
@@ -258,7 +258,7 @@ $\delta_{n,k} = \left\{
 \right.
 $
 \\[0.2cm]
-gilt.  Um die Gleichung \ref{eq:fourierAk1} nach den Koeffizienten $a_k$ auflösen zu können, müssen wir noch die 
+gilt.  Um die Gleichung (\ref{eq:fourierAk1}) nach den Koeffizienten $a_k$ auflösen zu können, müssen wir noch die 
 Integrale 
 \\[0.3cm]
 \hspace*{1.3cm}
@@ -292,7 +292,7 @@ $
 $
 \\[0.3cm]
 nach Gleichung (\ref{eq:intSin}).
-Für $n>0$ schreibt sich damit die Formel \ref{eq:fourierAk1} wie folgt
+Für $n>0$ schreibt sich damit die Formel (\ref{eq:fourierAk1}) wie folgt
 \\[0.3cm]
 \hspace*{1.3cm}
 $
@@ -312,9 +312,9 @@ Damit haben wir für den Fourier-Koeffizienten $a_n$ die Formel
   \label{eq:fourierAk}
 \colorbox{red}{\colorbox{orange}{\framebox{$a_n = \bruch{1}{\pi} \cdot\int_0^{2\cdot\pi}f(x)\cdot\cos(n\!\cdot\!x)\,\dr x$}}}   
 \end{equation}
-gefunden.  Vergleichen wir diese Formel mit der Formel \ref{eq:fourierA0}, so sehen wir, dass diese Gleichung
+gefunden.  Vergleichen wir diese Formel mit der Formel (\ref{eq:fourierA0}), so sehen wir, dass diese Gleichung
 auch in dem Fall $n=0$ richtig ist.  Um die Koeffizienten $b_n$ zu berechnen, multiplizieren wir die Gleichung
-\ref{eq:fourier} mit $\sin(n\!\cdot\!x)$ und integrieren über das Intervall $[0,2\!\cdot\!\pi]$. Dann  erhalten wir
+(\ref{eq:fourier}) mit $\sin(n\!\cdot\!x)$ und integrieren über das Intervall $[0,2\!\cdot\!\pi]$. Dann  erhalten wir
 nach einer Rechnung, die ganz analog zur Berechnung der Koeffizienten $a_k$ verläuft, das Ergebnis
 \begin{equation}
   \label{eq:fourierBk}
@@ -322,10 +322,10 @@ nach einer Rechnung, die ganz analog zur Berechnung der Koeffizienten $a_k$ verl
 \end{equation}
 
 \section{Konvergenz$^*$}
-Wir müssen noch die Frage beantworten, für welche Funktionen $f$ die mit Hilfe der Gleichungen (\ref{eq:fourierAk})
+Wir müssen noch die Frage beantworten, für welche Funktionen $f$ die mit Hilfe der Gleichungen (\ref{eq:fourierAk}),
 (\ref{eq:fourierBk}) und (\ref{eq:fourier})  aufgestellte Fourier-Reihe gegen $f$ konvergiert. 
 Wir wollen uns mit einem Satz begnügen, der im Wesentlichen auf 
-\href{https://en.wikipedia.org/wiki/Peter_Gustav_Lejeune_Dirichlet}{Peter Gustav Lejeune Dirichlet} (1805 - 1859) zurück geht.
+\href{https://en.wikipedia.org/wiki/Peter_Gustav_Lejeune_Dirichlet}{Peter Gustav Lejeune Dirichlet} (1805--1859) zurückgeht.
 Zuvor benötigen wir noch zwei Definitionen.
 
 \begin{Definition}[Einschränkung einer Funktion]
@@ -338,17 +338,17 @@ Zuvor benötigen wir noch zwei Definitionen.
 \end{Definition}
 
 \begin{Definition}[stetig differenzierbar]
-  Eine Funktion $f:[a,b] \rightarrow \mathbb{R}$ ist \blue{stetig differenzierbar}
+  Eine Funktion $f:[a,b] \rightarrow \mathbb{R}$ ist \blue{stetig differenzierbar},
   falls $f$ differenzierbar ist und außerdem die Ableitung $f':[a,b] \rightarrow
   \mathbb{R}$ stetig ist. 
 \end{Definition}
 
 \begin{Definition}[stückweise stetig differenzierbar]
-  Eine Funktion $f:[0,2\!\cdot\!\pi] \rightarrow \mathbb{R}$ ist \blue{stückweise stetig differenzierbar} 
-  falls es ein $n\in\mathbb{N}$ und Zahlen $x_0$, $x_1$, $\cdots$, $x_n$ gibt mit 
+  Eine Funktion $f:[0,2\!\cdot\!\pi] \rightarrow \mathbb{R}$ ist \blue{stückweise stetig differenzierbar}, 
+  falls es ein $n\in\mathbb{N}$ und Zahlen $x_0$, $x_1$, $\cdots$, $x_n$ mit 
   \\[0.1cm]
   \hspace*{1.3cm}
-  $0 = x_0\leq x_1 \leq x_2 \cdots \leq x_{n-1} \leq x_n = 2\!\cdot\!\pi$
+  $0 = x_0\leq x_1 \leq x_2 \leq \cdots \leq x_{n-1} \leq x_n = 2\!\cdot\!\pi$
   \\[0.1cm]
   gibt, so dass für alle $i=1,\cdots,n$ gilt: 
   \\[0.1cm]
@@ -356,7 +356,7 @@ Zuvor benötigen wir noch zwei Definitionen.
   $f\!\upharpoonright_{[x_{i-1}, x_i]}$ ist stetig differenzierbar.  
 \end{Definition}
 
-Ein Beispiel für eine stückweise stetige Funktion sehen Sie in Abbildung
+Ein Beispiel für eine stückweise stetig differenzierbare Funktion sehen Sie in Abbildung
 \ref{fig:saegezahn.eps} auf Seite \pageref{fig:saegezahn.eps}.  Die Funktion selber ist zwar stetig, aber in
 den Punkten $0$, $\pi$ und $-\pi$ ist die Ableitung dieser Funktion nicht definiert.
 
@@ -428,7 +428,7 @@ ein zum Punkt $x=0$ symmetrisches Intervall wie folgt vereinfacht werden:
 \end{equation}
 
 \exercise
- Beweisen Sie die Gleichung \ref{eq:intGerade}.  \eox
+ Beweisen Sie die Gleichung (\ref{eq:intGerade}).  \eox
 
 \begin{Satz}
   Ist die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ periodisch mit der Periode
@@ -517,7 +517,7 @@ dieser Funktion.
           \bruch{2}{\pi} \cdot\int_{0}^{\pi} x \,\dr x = 
           \bruch{2}{\pi} \cdot \bruch{x^2}{2} \,\bigg|_0^\pi = \bruch{2}{\pi} \cdot \bruch{\pi^2}{2} =\pi$.
       \\[0.1cm]
-      Falls $n > 0$ ist, berechnen wir das Integral mit Hilfe einer partieller Integration.  Wir setzen
+      Falls $n > 0$ ist, berechnen wir das Integral mit Hilfe einer partiellen Integration.  Wir setzen
       \\[0.2cm]
       \hspace*{1.3cm}
       $u(x) = x$ \quad und \quad $v'(x) = \cos(n \cdot x)$.      
@@ -576,8 +576,8 @@ Damit sind wir jetzt in der Lage, die Reihe
 \hspace*{1.3cm}
 $\ds \sigma := \sum\limits_{n=1}^\infty \frac{1}{n^2}$
 \\[0.2cm]
-zu berechnen.  Zunächst zerlegen wir die Reihe in einen Teil, der nur über die geraden Indices 
-läuft und einen Teil, der über die ungeraden Indices läuft: 
+zu berechnen.  Zunächst zerlegen wir die Reihe in einen Teil, der nur über die geraden Indizes 
+läuft und einen Teil, der über die ungeraden Indizes läuft: 
 \\[0.3cm]
 \hspace*{1.3cm}
 $
@@ -596,9 +596,9 @@ Damit haben wir also die Formel
 \\[0.3cm]
 \hspace*{1.3cm} \colorbox{red}{\colorbox{orange}{\framebox{ $\ds\sum\limits_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$}}}
 \\[0.3cm]
-gezeigt.  Die Frage nach dem Wert dieser Reihe war 1644 als \href{https://de.wikipedia.org/wiki/Basler_Problem}{Baseler Problem} von
+gezeigt.  Die Frage nach dem Wert dieser Reihe war 1644 als \href{https://de.wikipedia.org/wiki/Basler_Problem}{Basler Problem} von
 \href{https://de.wikipedia.org/wiki/Pietro_Mengoli}{Pietro Mengoli} gestellt worden.  Führende Mathematiker des
-17-ten Jahrhunderts hatten sich erfolglos mit dieser Frage beschäftigt.
+17.~Jahrhunderts hatten sich erfolglos mit dieser Frage beschäftigt.
 Im Jahre 1735 gelang es \href{https://en.wikipedia.org/wiki/Leonhard_Euler}{Leonhard Euler} (1707--1783), dieses Problem zu lösen.
 \pagebreak
 

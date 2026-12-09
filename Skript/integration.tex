@@ -2,7 +2,7 @@
 \section{Einführung des Integral-Begriffs}
 In diesem Kapitel beschäftigen wir uns mit der Frage, wie die Fläche zwischen einer Kurve und der
 $x$-Achse berechnet werden kann.  Dabei gehen wir davon aus, dass die Kurve durch eine Funktion der
-Form $x \mapsto f(x)$ definiert wird.  Um die Dinge konkret zu machen betrachten wir die Funktion 
+Form $x \mapsto f(x)$ definiert wird.  Um die Dinge konkret zu machen, betrachten wir die Funktion 
 $x \mapsto x^2$ und fragen, welche Fläche von dieser Kurve und der $x$-Achse im Intervall
 $[0,1]$ eingeschlossen wird.  Diese Fläche ist in Abbildung \ref{fig:xhoch2int.eps} 
 grau dargestellt.  
@@ -94,7 +94,7 @@ $\ds\sum\limits_{i=0}^{n-1} f(a+i\cdot h)\cdot h \leq \int_a^b f(x) \,\dr x \leq
 gefunden.  Die linke Summe bezeichnen wir als \blue{Unter-Summe}, die Summe auf der
 rechten Seite der Ungleichungskette nennen wir \blue{Ober-Summe}.
 Wir können hoffen, dass für wachsende Werte von $n$ die Werte von Ober-Summe und
-Unter-Summe gegen den selben Grenzwert konvergieren.  Dazu berechnen wir zunächst die
+Unter-Summe gegen denselben Grenzwert konvergieren.  Dazu berechnen wir zunächst die
 Differenz dieser beiden Summen:
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -110,8 +110,8 @@ $
 $
 \\[0.3cm]
 Damit ist klar, dass bei einer monoton steigenden Funktion die Ober-Summe für eine
-wachsende Zahl $n$ von Intervallen gegen den 
-selben Wert konvergiert wie die Unter-Summe.  Daher definieren wir
+wachsende Zahl $n$ von Intervallen gegen 
+denselben Wert konvergiert wie die Unter-Summe.  Daher definieren wir
 \begin{equation}
   \label{eq:integral}
   \int_a^b f(x) \,\dr x := \lim\limits_{n\rightarrow \infty} \sum\limits_{i=1}^n f\Bigl(a + i
@@ -119,8 +119,8 @@ selben Wert konvergiert wie die Unter-Summe.  Daher definieren wir
 \end{equation}
 Diesen Grenzwert nennen wir auch das \blue{Integral} von $f$ in dem Intervall $[a,b]$.
 Die so gegebene Definition ist zunächst nur für monoton wachsende Funktionen schlüssig,
-aber es ist offensichtlich, dass das Integral für monoton fallende Funktionen auf die
-selbe Weise berechnet werden kann.  Ist nun eine Funktion $f$ in dem Intervall $[a,b]$ weder
+aber es ist offensichtlich, dass das Integral für monoton fallende Funktionen auf
+dieselbe Weise berechnet werden kann.  Ist nun eine Funktion $f$ in dem Intervall $[a,b]$ weder
 monoton fallend noch monoton steigend, so können wir versuchen, das Intervall so in
 Teilintervalle aufzuspalten, dass $f$ in jedem Teilintervall monoton fallend oder monoton
 steigend ist.  Da wir auf jedem dieser Teilintervalle das Integral nach der Formel 
@@ -173,7 +173,7 @@ Der so eingeführte Integral-Begriff hat folgende Eigenschaften:
       $\ds\int_a^b \alpha\cdot f(x) + \beta\cdot g(x)\,\dr x = \alpha\cdot \int_a^b f(x)\,\dr x + \beta\cdot \int_a^b g(x)\,\dr x$.
       \\[0.2cm]
       Diese Eigenschaft folgt aus der Tatsache, dass einerseits sowohl die Summe als auch das
-      Produkt zweier konvergenter Folgen wieder konvergent sind und das andererseits im Falle
+      Produkt zweier konvergenter Folgen wieder konvergent sind und dass andererseits im Falle
       konvergenter Folgen der Grenzwert sowohl mit der Summe als auch mit dem Produkt vertauscht
       werden kann.
 \item \blue{Monotonie:}  Sind $f$ und $g$ zwei Funktionen, so dass
@@ -225,7 +225,7 @@ Also gibt es ein $\xi \in [a,b]$, so dass
 \hspace*{1.3cm}
 $f(\xi) = \ds \frac{1}{b-a} \cdot \int_a^b f(x)\, \dr x$
 \\[0.2cm]
-gilt und dass ist äquivalent zu 
+gilt und das ist äquivalent zu 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds f(\xi) \cdot  (b- a) = \int_a^b f(x)\, \dr x$. \hspace*{\fill} $\Box$
@@ -384,7 +384,7 @@ Der letzte Satz gibt Anlass zu einer Schreibweise.  Für eine Funktion $F$  defi
 \hspace*{1.3cm}
 $F(x) \Big|_u^v := F(v) - F(u)$.
 \\[0.2cm]
-Den letzten Satz können wir eine wichtige Schlussfolgerung ziehen:  Ist $f:[a,b] \rightarrow\mathbb{R}$
+Aus dem letzten Satz können wir eine wichtige Schlussfolgerung ziehen:  Ist $f:[a,b] \rightarrow\mathbb{R}$
 eine differenzierbare Funktion, so ist $f$ offenbar eine Stamm-Funktion der Funktion $f'(x)$.
 Also gilt:
 \begin{equation}
@@ -397,7 +397,7 @@ Differential-Operator invers ist.
 \section{Regeln zur Berechnung von Integralen}
 Der Hauptsatz der Differential- und Integral-Rechnung ermöglicht es, Regeln zur Berechnung
 von Integralen aufzustellen.  Tabelle \ref{tab:integrale} zeigt die Stamm-Funktionen der
-wichtigsten Funktionen.  Um diese Tabelle zu verifizieren reicht es aus, die in der rechten
+wichtigsten Funktionen.  Um diese Tabelle zu verifizieren, reicht es aus, die in der rechten
 Spalte der Tabelle angegebene Funktion nach $x$ zu differenzieren.
 Wir führen dies exemplarisch für den Eintrag $\ln(x)$ vor.  Es gilt
 \\[0.3cm]
@@ -464,7 +464,7 @@ Diese beiden Gleichungen können wir zu
 \hspace*{1.3cm}
 $\dfo \ln\bigl(|x|\bigr) = \frac{1}{x}$
 \\[0.2cm]
-zusammen fassen und folglich haben wir
+zusammenfassen und folglich haben wir
 \\[0.2cm]
 \hspace*{1.3cm}
  $\bint \frac{1}{x}\,\dr x = \ln\bigl(|x|\bigr)$.
@@ -472,7 +472,7 @@ zusammen fassen und folglich haben wir
 Wir können die einzelnen Einträge der Tabelle zwar durch Differenzieren leicht
 verifizieren, aber dabei bleibt die Frage offen, wie die Einträge dieser Tabelle gefunden
 wurden.  Wir stellen jetzt einige Sätze auf, mit deren Hilfe wir Stamm-Funktionen
-gegebener Funktionen berechnen können.  Wir erhalten diese Sätze indem wir die
+gegebener Funktionen berechnen können.  Wir erhalten diese Sätze, indem wir die
 Regeln, die wir zur Differenzierung aufgestellt haben, umdrehen.  
 
 
@@ -489,14 +489,14 @@ Nach dem Hauptsatz gilt dann
   \int_a^b f'(x) \cdot  h'(f(x))\, \dr x  =  h\bigl(f(b)\bigr) - h\bigl(f(a)\bigr)
 \end{equation} 
 Wir definieren nun $g(x) := h'(x)$.  Dann ist $h$ eine Stamm-Funktion der Funktion $g$, es
-gilt also $h(x) = \int g(x)\, \dr x \,+\, d$ , was wir nach dem Hauptsatz auch als
+gilt also $h(x) = \int g(x)\, \dr x \,+\, d$, was wir nach dem Hauptsatz auch als
 \begin{equation}
   \label{eq:subst1}
 h\bigl(f(b)\bigr) - h\bigl(f(a)\bigr) = \int_{f(a)}^{f(b)} g(x)\,\dr x  
 \end{equation}
 schreiben können.
 Ersetzen wir in Gleichung (\ref{eq:subst0})  $h'$
-durch $g$ so erhalten wir zusammen mit Gleichung (\ref{eq:subst1})  die \blue{Substitutions-Regel}:
+durch $g$, so erhalten wir zusammen mit Gleichung (\ref{eq:subst1})  die \blue{Substitutions-Regel}:
 \begin{equation}
   \label{eq:subst}
 \colorbox{red}{\colorbox{orange}{\framebox{
@@ -596,13 +596,13 @@ Bei den folgenden Aufgaben dürfen Sie die Substitutions-Regel in suggestiver We
       $\ds\int_0^1 (x-1)^8 \cdot (x+1) \, \dr x$.
 
       \hint
-      überlegen Sie, wie Sie sich durch Anwendung der Substitutions-Regel eine längliche Rechnung ersparen können.
+      Überlegen Sie, wie Sie sich durch Anwendung der Substitutions-Regel eine längliche Rechnung ersparen können.
       \eox
 \end{enumerate}
 
 
 \subsection{Partielle Integration}
-Als nächstes überlegen wir, wie wir aus der Produkt-Regel der Differential-Rechnung
+Als Nächstes überlegen wir, wie wir aus der Produkt-Regel der Differential-Rechnung
 eine Regel zur Berechnung von Integralen gewinnen können.  Es gilt
 \\[0.2cm]
 $
@@ -620,9 +620,9 @@ Die Stamm-Funktion von $\dfo\Bigl( u(x)\cdot v(x) \Bigr)$ ist natürlich $u(x)\c
 \end{equation}
 gefunden. Diese Gleichung setzt die Stamm-Funktionen von $u'(x)\cdot  v(x)$
 und $u(x) \cdot  v'(x)$ in Beziehung: Die Stamm-Funktion der ersten Funktion kann auf die
-Stamm-Funktion der zweiten Funktion zurück geführt werden.
+Stamm-Funktion der zweiten Funktion zurückgeführt werden.
 Die Regel zur partiellen Integration lässt sich nicht nur für die Berechnung der
-Stamm-Funktion eines Produkts einsetzen, sondern sie wird auch benutzt um die Integrale von
+Stamm-Funktion eines Produkts einsetzen, sondern sie wird auch benutzt, um die Integrale von
 Umkehr-Funktionen zu bestimmen.  Als Beispiel zeigen wir, wie sich das Integral der 
 Funktion $\ln(x)$ mittels partieller Integration bestimmen lässt.
 \\[0.3cm]
@@ -651,22 +651,22 @@ Berechnen Sie die folgenden Integrale:
 
 \subsection{Das Integral von Umkehr-Funktionen$^*$}
 Wir zeigen noch einen anderen Weg, mit dem das Integral der Umkehr-Funktion einer Funktion
-berechnet werden kann.  Es sei also eine Funktion $f:[a,b] \rightarrow\mathbb{R}$ geben,
+berechnet werden kann.  Es sei also eine Funktion $f:[a,b] \rightarrow\mathbb{R}$ gegeben,
 die eine Umkehr-Funktion hat.  Wir setzen zur Vereinfachung jetzt voraus, dass die
-Funktion $f$ monoton steigend ist, wenn $f$ monoton fallend ist, liegen die Dinge analog.
+Funktion $f$ monoton steigend ist; wenn $f$ monoton fallend ist, liegen die Dinge analog.
 Die Umkehr-Funktion von $f$ sei die Funktion
 \\[0.2cm]
 \hspace*{1.3cm}
- $g:\bigl[f(a), f(b)\bigl]
+ $g:\bigl[f(a), f(b)\bigr]
 \rightarrow\mathbb{R}$, \quad für alle $x\in[a,b]$ gilt also $g\bigl(f(x)\bigr) = x$.  
 \\[0.2cm]
 Analog gilt dann für alle $y\in\bigl[f(a),f(b)\bigr]$ die Gleichung
 $f\bigl(g(y)\bigr) = y$. Abbildung \ref{fig:umkehr.eps} zeigt eine monoton steigende Funktion $f$.  Durch
-Spiegelung an der Winkelhalbierung geht die Funktion $f$ in die Umkehr-Funktion über,
+Spiegelung an der Winkelhalbierenden geht die Funktion $f$ in die Umkehr-Funktion über,
 wenn wir also die $y$-Achse als $x$-Achse ansehen, zeigt die Abbildung die Umkehr-Funktion.
-Wir betrachten jetzt die Fläche des Rechtecks, dessen linke unter Ecke
+Wir betrachten jetzt die Fläche des Rechtecks, dessen linke untere Ecke
 im Ursprung des Koordinaten-Systems liegt und dessen rechte obere Ecke die Koordinaten
-$\bigl\langle b,f(b)\bigr\rangle$ hat.  Dieses Rechtecks hat den Flächeninhalt $b\cdot f(b)$.
+$\bigl\langle b,f(b)\bigr\rangle$ hat.  Dieses Rechteck hat den Flächeninhalt $b\cdot f(b)$.
 Diese Fläche setzt sich aus drei Teilen zusammen, die in der Figur unterschiedlich markiert
 sind.
 \begin{enumerate}
@@ -719,7 +719,7 @@ Wir betrachten die Funktion $f(x) = \ln(x)$ mit der Umkehr-Funktion
 $g(x) = \exp(x)$.  Wegen $\ds\int \exp(x)\,\dr x = \exp(x)$ gilt 
 \\[0.3cm]
 \hspace*{1.3cm}
-$\bint \ln(x) = x\cdot \ln(x) - \exp\bigl(\ln(x)\bigr) = x\cdot \ln(x) - x$. \eox
+$\bint \ln(x)\,\dr x = x\cdot \ln(x) - \exp\bigl(\ln(x)\bigr) = x\cdot \ln(x) - x$. \eox
 
 \subsection{Berechnung der Fläche eines Kreises}
 Wir zeigen, wie sich der Flächen-Inhalt eines Kreises berechnen lässt.  Ein Kreis vom Radius 1 kann
@@ -745,7 +745,7 @@ Wegen $0=\sin(0)$ und $1 = \sin(\pi/2)$ haben wir
 $\ds I = \int_0^{\frac{\pi}{2}} \sqrt{1 - \sin^2(t)\,} \cdot \cos(t)\, \dr t = \int_0^{\frac{\pi}{2}} \cos(t) \cdot \cos(t)\, \dr t$.
 \\[0.2cm]
 Dieses Integral versuchen wir nun mit partieller Integration zu vereinfachen.  Wir setzen
-in Gleichung (\ref{eq:partInt0})  $u(t) := \cos(t)$ und $v'(t) := \cos(t)$ .  Wegen $u'(t) = -\sin(t)$ und $v(t) = \sin(t)$ 
+in Gleichung (\ref{eq:partInt0})  $u(t) := \cos(t)$ und $v'(t) := \cos(t)$.  Wegen $u'(t) = -\sin(t)$ und $v(t) = \sin(t)$ 
 erhalten wir dann 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -776,7 +776,7 @@ ganze Kreis hat also die Fläche $\pi$.
 Gelegentlich tritt das Problem auf, die Länge der Strecke zu berechnen, die durch einen
 Funktions-Graphen beschrieben wird.  Geht es darum, die Bogenlänge des Graphen der Funktion 
 $f:[a,b] \rightarrow\mathbb{R}$ in dem Intervall $[a,b]$ zu berechnen, so zerlegen wir das
-Intervall in $[a,b]$ in $n$ Teilintervalle der Länge 
+Intervall $[a,b]$ in $n$ Teilintervalle der Länge 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds h = \frac{b - a}{n}$.
@@ -800,7 +800,7 @@ Also haben wir
 \hspace*{1.3cm}
 $f(x+h) - f(x) \approx f'(x) \cdot h$.
 \\[0.2cm]
-Setzen wir diesen Wert in der obigen Formel für ein, so erhalten wir
+Setzen wir diesen Wert in die obige Formel für $ds$ ein, so erhalten wir
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds ds \approx \sqrt{h^2 + \bigl(f'(x) \cdot h\bigr)^2\,} = h \cdot \sqrt{1 + \Bigl(\frac{\mathrm{d}\/f}{\dr x}\Bigr)^2\,}$.
@@ -873,14 +873,14 @@ Berechnen Sie die Bogenlänge der Parabel $x \mapsto x^2$ im Intervall $[0,1]$.
 Diese Aufgabe ist zwar etwas anspruchsvoller, aber dafür ist die Lösung umso lehrreicher.  Es ist
 sinnvoll, die Lösung in die folgenden Schritte aufzuteilen:
 \begin{enumerate}[(a)]
-\item Zunächst definieren wir die beiden Funktionen $\sinh(x)$ (lese: \blue{Sinus Hyperbolicus}) und
-      $\cosh(x)$ (lese: \blue{Cosinus Hyperbolicus}) wie folgt:
+\item Zunächst definieren wir die beiden Funktionen $\sinh(x)$ (lies: \blue{Sinus Hyperbolicus}) und
+      $\cosh(x)$ (lies: \blue{Cosinus Hyperbolicus}) wie folgt:
       \\[0.2cm]
       \hspace*{1.3cm}
       $\ds\sinh(x) = \frac{1}{2} \cdot \bigl(e^x - e^{-x}\bigr)$ \quad und \quad
       $\ds\cosh(x) = \frac{1}{2} \cdot \bigl(e^x + e^{-x}\bigr)$. 
 \item Die Umkehrfunktion der Funktion $x \mapsto \sinh(x)$ können Sie auf den natürlichen
-      Logarithmus zurück führen, indem Sie die Gleichung
+      Logarithmus zurückführen, indem Sie die Gleichung
       \\[0.2cm]
       \hspace*{1.3cm}
       $y = \frac{1}{2} \cdot \bigl(e^x - e^{-x}\bigr)$
@@ -911,7 +911,7 @@ sinnvoll, die Lösung in die folgenden Schritte aufzuteilen:
       mit Hilfe einer partiellen Integration, wobei wir im Verlaufe der Rechnung an geeigneter
       Stelle die Identität $\cosh^2(x) = 1 + \sinh^2(x)$ berücksichtigen. 
 \item Das bei der Berechnung der Bogenlänge der Parabel auftretende Integral kann nun vermittels einer
-      Substitution auf das Integral $I(x)$ zurück geführt werden. \eod 
+      Substitution auf das Integral $I(x)$ zurückgeführt werden. \eod 
 \end{enumerate}
 
 
@@ -1114,18 +1114,18 @@ Die Gleichung $x = \cos(x)$ haben wir zwar numerisch lösen können, aber wir wa
 der Lage, einen algebraischen Ausdruck für die Lösung anzugeben.  Auch bei der Integration
 von Funktionen ist es nicht immer möglich, einen algebraischen Ausdruck für die
 Stamm-Funktion einer Funktion anzugeben.  Beispielsweise konnte Liouville 
-(\href{https://de.wikipedia.org/wiki/Joseph_Liouville}{Joseph Liouville}, 1809 -- 1882) beweisen, dass das
+(\href{https://de.wikipedia.org/wiki/Joseph_Liouville}{Joseph Liouville}, 1809--1882) beweisen, dass das
 unbestimmte Integral
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds\int \exp(-x^2)\, \dr x$
 \\[0.2cm]
-nicht auf die uns bisher bekannten Funktionen zurück geführt werden kann \cite{rosenlicht:72}.  Für die
+nicht auf die uns bisher bekannten Funktionen zurückgeführt werden kann \cite{rosenlicht:72}.  Für die
 praktische Berechnung von Integralen benötigen wir daher numerische Methoden.
 
 \subsection{Die Trapez-Regel$^*$}
-Die wohl naheliegenste Methode besteht darin, die zu integrierende Funktion stückweise
-linear zu interpolieren und dann das zur berechnende Integral durch das Integral der
+Die wohl naheliegendste Methode besteht darin, die zu integrierende Funktion stückweise
+linear zu interpolieren und dann das zu berechnende Integral durch das Integral der
 stückweise linearen Funktion zu approximieren.
 Ist das Integral $\int_a^b f(t)\,\dr t$ zu berechnen, so wird zunächst das Intervall $[a,b]$
 in $n$ gleich große Teilintervalle zerlegt.  Das $i$-te Teilintervall ist $[a+(i-1)\cdot h,
@@ -1182,7 +1182,7 @@ Führen wir die Berechnung tatsächlich aus, so erhalten wir die Näherung
 $\dint{0}{1} \exp(-x^2)\,\dr x \approx 0.7399864752\cdots$.
 \\[0.2cm]
 Der exakte Wert ist $0.7468241328$, unter Berücksichtigung der Tatsache, dass wir $n=3$
-gewählt haben ist die Näherung also gar nicht so schlecht.   Erhöhen wir $n$ auf den Wert 
+gewählt haben, ist die Näherung also gar nicht so schlecht.   Erhöhen wir $n$ auf den Wert 
 $300$, so erhalten wir mit der Trapez-Regel die Näherung $0.7468234519$, der Fehler ist
 dann also kleiner als $10^{-6}$.  Im nächsten Satz geben wir eine theoretische Analyse des
 Fehlers.
@@ -1238,14 +1238,14 @@ also haben wir
 \hspace*{1.3cm}
  $|(x-x_{i-1})\cdot (x-x_i)| = -(x-x_{i-1})\cdot (x-x_i)$.
 \\[0.2cm]
-Integrieren wir die Ungleichung \ref{eq:intError1} in dem Intervall $[x_{i-1},x_i]$, so
+Integrieren wir die Ungleichung (\ref{eq:intError1}) in dem Intervall $[x_{i-1},x_i]$, so
 erhalten wir 
 \\[0.3cm]
 \hspace*{1.3cm}
 $
 \begin{array}[t]{cl}
       & \ds  \left|\int_{x_{i-1}}^{x_i} f(x)\,\dr x - \int_{x_{i-1}}^{x_i}p(x)\,\dr x\right| \\[0.5cm]
- \leq & \ds  \int_{x_{i-1}}^{x_i} \bigl|f(x)\,\dr x - p(x)\bigr|\,\dr x \\[0.5cm]
+ \leq & \ds  \int_{x_{i-1}}^{x_i} \bigl|f(x) - p(x)\bigr|\,\dr x \\[0.5cm]
  \leq & \ds \frac{K}{2} \cdot  \int_{x_{i-1}}^{x_i} \bigl|(x-x_{i-1})\cdot (x-x_i)\bigr|\,\dr x  \\[0.5cm]
  \leq & \ds -\frac{K}{2} \cdot  \int_{x_{i-1}}^{x_i} (x-x_{i-1})\cdot (x-x_i)\,\dr x  \\[0.5cm]
  =    & \ds -\frac{K}{2} \cdot  \frac{-1}{6} \cdot  (x_i-x_{i-1})^3\\[0.3cm]
@@ -1272,7 +1272,7 @@ Falls wir also die Zahl der Intervalle verzehnfachen, sinkt der Fehler auf ein H
 \vspace*{0.3cm}
 
 \exercise
-Berechnen Sie, in wieviele Teilintervalle das Intervall $[0,1]$
+Berechnen Sie, in wie viele Teilintervalle das Intervall $[0,1]$
 aufgeteilt werden muss, wenn das Integral
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1312,7 +1312,7 @@ $\ds \int_{x_{i-1}}^{x_{i+1}} p(x)\,\dr x = \frac{1}{6}\cdot \bigl(f(x_{i-1}) + 
 \\[0.2cm]
 Unterteilen wir das Intervall $[a,b]$ lediglich in zwei Teilintervalle $[a,\frac{a+b}{2}]$
 und $[\frac{a+b}{2},b]$, so können wir die obige Formel direkt verwenden.  Wir erhalten
-dann die \blue{Kepler'sche Fassregel} (Johannes Kepler, 1571 -- 1630).
+dann die \blue{Kepler'sche Fassregel} (Johannes Kepler, 1571--1630).
 \begin{equation}
   \label{eq:keplerFass}
   \int_a^b f(x)\,\dr x \approx \frac{1}{6} \cdot \Bigl( f(a) + 4 \cdot f\Bigl(\frac{a+b}{2}\Bigr) + f(b)\Bigr)\cdot (b-a)
@@ -1321,7 +1321,7 @@ Berechnen wir das Integral $\int_0^1 \exp(-x^2)\, \dr x$ mit dieser Regel, so er
 $0.7471804290$ und der Fehler ist bereits kleiner als $4 \cdot 10^{-4}$.
 
 Unterteilen wir das Intervall $[a,b]$ in $n$ Intervalle und ist darüber hinaus $n$ eine
-gerade Zahl, so können wir die Regel \ref{eq:keplerFass} jeweils auf die beiden  benachbarten
+gerade Zahl, so können wir die Regel (\ref{eq:keplerFass}) jeweils auf die beiden  benachbarten
 Intervalle $[x_{2\cdot i},x_{2\cdot i+1}]$ und $[x_{2\cdot i+1},x_{2\cdot i+2}]$ anwenden,
 wobei der Index $i$ über alle Elemente der Menge $\{0,\cdots,(n-1)/2\}$ läuft.
 Setzen wir $h:=\frac{b-a}{n}$ und $x_i := a + i\cdot h$, so erhalten wir
@@ -1335,7 +1335,7 @@ die Formel
                                                           2\cdot \sum\limits_{i=1}^{(n-1)/2} f(x_{2\cdot i}) \;+\; f(x_n)\biggr) \\[0.3cm]
 \end{array}
 \end{equation}
-Die obige Formel trägt den Namen Simpson'sche Regel (Thomas Simpson, 1710 -- 1761).
+Die obige Formel trägt den Namen Simpson'sche Regel (Thomas Simpson, 1710--1761).
 Falls die Funktion $f$ insgesamt viermal differenzierbar ist und falls darüber hinaus 
 die vierte Ableitung von $f$ der Ungleichung 
 \\[0.2cm]
@@ -1361,7 +1361,7 @@ $0.746824183$ und der Fehler ist kleiner als $10^{-7}$.
       \\[0.2cm]
       \hspace*{1.3cm}$\ds \int_0^{\frac{1}2} \sin(x)\, \dr x$.
 \item Geben Sie eine möglichst genaue Abschätzung für den Approximations-Fehler.
-\item Vergleichen Sie ihr Ergebnis mit dem exakten Wert. \eod
+\item Vergleichen Sie Ihr Ergebnis mit dem exakten Wert. \eod
 \end{enumerate}
 \pagebreak
 
@@ -1381,7 +1381,7 @@ Gehen  Sie zur Berechnung dieser Summe in folgenden Schritten vor.
       den Sie bei der Integration in Teil (a) erhalten.
       
       \textbf{Hinweis}: Schätzen Sie die auftretenden Summen durch Integrale nach oben ab.
-\item Berechnen Sie, wir groß Sie $n$ wählen müssen, damit der Approximations-Fehler
+\item Berechnen Sie, wie groß Sie $n$ wählen müssen, damit der Approximations-Fehler
       kleiner als $10^{-6}$ bleibt.
 \item Geben Sie nun einen Näherungs-Wert für die Summe $\ds\sum\limits_{k=1}^\infty \frac{1}{k^2}$ an,
       der sich von dem exakten \\[-0.2cm]

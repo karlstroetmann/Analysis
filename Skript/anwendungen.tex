@@ -106,7 +106,7 @@ beliebig oft differenzierbar ist, die der Funktion $f$ zugeordnete \blue{Taylor-
 
 \remark
 Im Allgemeinen wissen wir nicht, ob die Reihe $\textsl{taylor}(f,x)$ konvergiert.  Selbst
-wenn die Reihe konvergiert folgt daraus noch nicht, dass $f(x) = \textsl{taylor}(f,x)$
+wenn die Reihe konvergiert, folgt daraus noch nicht, dass $f(x) = \textsl{taylor}(f,x)$
 ist.  Als Beispiel dazu betrachten wir die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$, die durch
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -272,8 +272,8 @@ $x^{n+1}$, so haben wir gezeigt, dass es ein $\chi \in [0,x]$ gibt, so dass
 \end{equation}
 gilt.  Diese Formel bezeichnen wir als die 
 \blue{Taylor-Entwicklung} 
-(\href{http://en.wikipedia.org/wiki/Brook_Taylor}{Brook Taylor}, 1685 -- 1731) der Funktion $f$ mit \blue{Lagrange'schem Restglied}
-(\href{http://en.wikipedia.org/wiki/Lagrange}{Joseph Louis Lagrange}, 1736 -- 1813). 
+(\href{http://en.wikipedia.org/wiki/Brook_Taylor}{Brook Taylor}, 1685--1731) der Funktion $f$ mit \blue{Lagrange'schem Restglied}
+(\href{http://en.wikipedia.org/wiki/Lagrange}{Joseph Louis Lagrange}, 1736--1813). 
 
 \section{Beispiele von Taylor-Entwicklungen}
 Wir zeigen nun, wie wir verschiedene transzendente Funktionen 
@@ -325,7 +325,7 @@ Setzen wir hier $x = 0$, so sehen wir, dass
 \hspace*{1.3cm}
 $f^{(n)}(0) = (-1)^{n+1}\cdot \bruch{(n-1)!}{(1+0)^n} = (-1)^{n+1}\cdot (n-1)!$ 
 \\[0.3cm]
-gilt.  Wegen $f(0) = \ln(1) = 0$ erhalten wir für die Taylor-Entwicklungen der Funktion $\ln(1+x)$ das Ergebnis 
+gilt.  Wegen $f(0) = \ln(1) = 0$ erhalten wir für die Taylor-Entwicklung der Funktion $\ln(1+x)$ das Ergebnis 
 \begin{equation}
   \label{eq:taylorLnSimple}
   \textsl{taylor}\bigl(x \mapsto \ln(1+x),x \bigr) = \sum\limits_{n=1}^\infty (-1)^{n+1}\cdot \bruch{(n-1)!\cdot x^n}{n!} = \sum\limits_{n=1}^\infty (-1)^{n+1}\cdot \bruch{x^n}{n}.
@@ -437,7 +437,7 @@ $
 \end{array}
 $
 \\[0.2cm]
- Um $\ln(2)$ auf eine Genauigkeit von $10^{-9}$ zu berechnen reicht es also aus, wenn wir
+ Um $\ln(2)$ auf eine Genauigkeit von $10^{-9}$ zu berechnen, reicht es also aus, wenn wir
  in der Formel (\ref{eq:taylorLnEfficient}) die ersten 9 Glieder der Summe berücksichtigen.  Wir erhalten
  \\[0.2cm]
  \hspace*{1.3cm} $\ln(2) \approx 2 \cdot  \displaystyle\sum\limits_{n=0}^9
@@ -448,7 +448,7 @@ dass wir bei der Abschätzung der Summe durch die geometrische Reihe den Faktor 
   k+1}$ vernachlässigt haben.
 \vspace*{0.3cm}
 
-Das Verfahren, das wir oben benutzt haben um $\ln(2)$ zu berechnen, lässt sich
+Das Verfahren, das wir oben benutzt haben, um $\ln(2)$ zu berechnen, lässt sich
 verallgemeinern.  Ist die Aufgabe gegeben, für eine gegebene reelle Zahl $r$ den
 natürlichen Logarithmus $\ln(r)$ zu berechnen, so setzen wir 
 \\[0.2cm]
@@ -504,7 +504,7 @@ berechnen, wobei $\ln(r)$ mit Hilfe der Formel (\ref{eq:Ln}) gefunden wird.
 \colorbox{red}{\framebox{\colorbox{orange}{$\ds \mathrm{e}^{i \cdot x} = \cos(x) + i \cdot \sin(x)$,}}}
 \\[0.2cm]
 die auf 
-\href{http://en.wikipedia.org/wiki/Leonhard_Euler}{Leonhard Euler} (1707--1783) zurück geht.
+\href{http://en.wikipedia.org/wiki/Leonhard_Euler}{Leonhard Euler} (1707--1783) zurückgeht.
 \eox
 
 
@@ -512,7 +512,7 @@ die auf
 Die direkte Berechnung der Taylor-Reihe einer Funktion mit Hilfe der Formel
 (\ref{eq:taylorFormula}) ist unter Umständen sehr mühsam.  Wollen wir beispielsweise die
 Funktion $x \mapsto \arctan(x)$ in einer Taylor-Reihe entwickeln, so berechnen wir mit 
-\href{http://www.wolframalpha.com}{WolframAlpha$^{\scriptsize\textregistered}$} die
+\href{http://www.wolframalpha.com}{WolframAlpha\textsuperscript{\textregistered}} die
 ersten fünf Ableitungen wie folgt:
 \begin{enumerate}
 \item $\arctan^{(1)}(x) = \bruch{1}{1+{x}^{2}}$.
@@ -538,7 +538,7 @@ $\ds\frac{1}{1 + x^2} = \frac{1}{2} \cdot \left(\frac{1}{1 + i \cdot x} + \frac{
 \eox
 \vspace*{0.2cm}
 
-Wir gehen in der Vorlesung einen anderen Weg um die Taylor-Reihe der Arkustangens-Funktion
+Wir gehen in der Vorlesung einen anderen Weg, um die Taylor-Reihe der Arkustangens-Funktion
 zu berechnen.  Dazu  stellen wir
 die Ableitung der Funktion $x \mapsto\arctan(x)$ durch eine geometrische Reihe dar: 
 \\[0.3cm]
@@ -551,7 +551,7 @@ Stelle $0$ den Wert $0$ haben, denn es gilt $\arctan(0) = 0$.  Damit finden wir
   \label{eq:taylorArctan}
   \arctan(x) = \sum\limits_{n=0}^\infty \bigl(-1\bigr)^n \cdot  \bruch{x^{2\cdot n+1}}{2\cdot n+1}
 \end{equation}
-Da $\ds\tan\Bigl(\frac{\pi}{4}\Bigr) = 1$, also $\ds\arctan\bigl(1) = \frac{\pi}{4}$ ist, haben wir die Formel
+Da $\ds\tan\Bigl(\frac{\pi}{4}\Bigr) = 1$, also $\ds\arctan(1) = \frac{\pi}{4}$ ist, haben wir die Formel
 \begin{equation}
   \label{eq:PiViertel}
   \bruch{\pi}{4} = \sum\limits_{n=0}^\infty (-1)^n \cdot  \bruch{1}{2\cdot n+1} = 
@@ -584,12 +584,12 @@ $
 \end{array}
 $
 \\[0.2cm]
-Wir  müssten wir also etwa 500 Millionen Terme aufsummieren um die geforderte Genauigkeit
+Wir  müssten also etwa 500 Millionen Terme aufsummieren, um die geforderte Genauigkeit
 zu erreichen.  
 
 Es gibt noch eine elegantere Möglichkeit, die Kreiszahl $\pi$ mit Hilfe des Arkustangens zu
 berechnen.  Um eine Formel zu erhalten, die schneller konvergiert, gehen wir von den
-Additions-Theoremen von Sinus und Cosinus aus.  Diese lauten:
+Additions-Theoremen von Sinus und Kosinus aus.  Diese lauten:
 \\[0.2cm]
 \hspace*{1.3cm}
 $\sin(\alpha + \beta) = \sin(\alpha) \cdot \cos(\beta) + \cos(\alpha) \cdot \sin(\beta)$ \quad und
@@ -637,7 +637,7 @@ Hier setzen wir nun $y := x$.  Das liefert
   \label{eq:arctandouble}
 2\cdot \arctan(x) = \arctan\left(\bruch{2\cdot x}{1 - x^2}\right)  
 \end{equation}
-Damit können wir die Machin'sche Formel (John Machin, 1686 -- 1751) zeigen:
+Damit können wir die Machin'sche Formel (John Machin, 1686--1751) zeigen:
 \\[0.2cm]
 \hspace*{1.3cm}
 \colorbox{red}{\colorbox{orange}{\framebox{$\ds\frac{\pi}{4} = 4 \cdot \arctan\Bigl(\frac{1}{5}\Bigr) - \arctan\Bigl(\frac{1}{239}\Bigr)$}}}
@@ -703,7 +703,7 @@ sehr schnell.
 \end{enumerate}
 
 \section{Polynom-Interpolation}
-Nach dem wir uns im letzten Abschnitt damit beschäftigt haben für eine gegebene Funktion
+Nachdem wir uns im letzten Abschnitt damit beschäftigt haben, für eine gegebene Funktion
 $f$ eine Folge von Polynomen zu konstruieren, deren Ableitungen im Punkt $0$ mit der
 Funktion $f$ übereinstimmen, zeigen wir jetzt, wie sich Polynome konstruieren lassen, die
 mit einer Funktion $f$ an vorgegebenen Punkten übereinstimmen.  Sind $n+1$ Paare der Form
@@ -725,10 +725,10 @@ gilt.  Wir zeigen nun, dass diese Aufgabe lösbar ist:  Zu einer gegebenen Liste
 $n+1$ verschiedenen \blue{Stützstellen} 
 \\[0.2cm]
 \hspace*{1.3cm}
-$\bigl[x_0, x_1, \cdots, x_n]$
+$[x_0, x_1, \cdots, x_n]$
 \\[0.2cm]
 definieren wir das $k$-te \blue{Lagrange'sche Polynom} 
-(\href{https://de.wikipedia.org/wiki/Joseph-Louis_Lagrange}{Joseph-Louis Lagrange}, 1736 -- 1813)
+(\href{https://de.wikipedia.org/wiki/Joseph-Louis_Lagrange}{Joseph-Louis Lagrange}, 1736--1813)
 vom Grad $n$ für alle $k\in\{0,1,\cdots,n\}$ wie folgt: 
 \begin{equation}
   \label{eq:lagrangePolynom}
@@ -745,7 +745,7 @@ Ist eine Liste $[x_0,x_1,\cdots,x_n]$ von $n+1$ verschiedenen Stützstellen gege
 haben die Lagrange'schen Polynome eine sehr nützliche Eigenschaft.  Um diese
 Eigenschaft einfacher schreiben zu können, definieren wir für natürliche Zahlen $j$ und
 $k$ das \href{https://de.wikipedia.org/wiki/Kronecker-Delta}{Kronecker-Delta}
-(\href{https://de.wikipedia.org/wiki/Leopold_Kronecker}{Leopold Kronecker}, 1823 -- 1891) wie folgt:
+(\href{https://de.wikipedia.org/wiki/Leopold_Kronecker}{Leopold Kronecker}, 1823--1891) wie folgt:
 \begin{equation}
   \label{eq:kroneckerDelta}
   \delta_{k,j} = \left\{ \begin{array}[c]{ll}
@@ -835,8 +835,8 @@ Sie ein Polynom $p(x)$ vom Grade 1, so dass
 \hspace*{1.3cm} $p(n) = 1.0$ \quad und \quad $\ds p\Bigl(\frac{n}{2}\Bigr) = 4.0$
 \\[0.2cm]
 gilt.  Hat ein Teilnehmer einer Klausur $k$ von $n$ Punkten erreicht, so ist $p(k)$ die
-Note, mit der die Leistung bewertet wird.  Falls $p(k) > 5,0$ ist, wird die Leistung mit der Note
-$5,0$ bewertet.
+Note, mit der die Leistung bewertet wird.  Falls $p(k) > 5.0$ ist, wird die Leistung mit der Note
+$5.0$ bewertet.
 \eox
 
 \subsection{Interpolation nach Newton$^*$}
@@ -878,7 +878,7 @@ berechnet werden.
       \hspace*{1.3cm}
       $y_0 = c_0$.
 \item Um $c_1$ zu bestimmen, setzen wir in Gleichung (\ref{eq:newtonInterpolation}) für 
-      $x$ den Wert $x_1$ ein.  Dann fallen alle Terme bis auf die ersten beiden Term weg und wir 
+      $x$ den Wert $x_1$ ein.  Dann fallen alle Terme bis auf die ersten beiden Terme weg und wir 
       erhalten
       \\[0.2cm]
       \hspace*{1.3cm}
@@ -930,7 +930,7 @@ Newton'schen Ansatz (\ref{eq:newtonInterpolation}) gilt nun
   \label{eq:newtonInterpolationCk}
   c_k = [x_0,x_1,\cdots,x_k]_{\mathrm{dd}},
 \end{equation}
-das Interpolations-Problem ein Polynom $p(x)$ zu finden, für das
+das Interpolations-Problem, ein Polynom $p(x)$ zu finden, für das
 \\[0.2cm]
 \hspace*{1.3cm}
 $p(x_0) = y_0$, \quad
@@ -944,7 +944,7 @@ gilt, wird also durch das Polynom
 \end{equation}
 gelöst.
 \subsection{Der Interpolations-Fehler}
-Wir untersuchen als nächstes, wie groß der Fehler bei der Polynom-Interpolation werden
+Wir untersuchen als Nächstes, wie groß der Fehler bei der Polynom-Interpolation werden
 kann.  Dazu beweisen wir zunächst den folgenden Hilfs-Satz.  Dieser Satz ist eine Verallgemeinerung
 des Satzes von Rolle (Satz \ref{satz:rolle}). 
 
@@ -966,7 +966,7 @@ Diesen Nachweis führen wir durch Induktion über $k$.
              $f^{(k)}(x)$ mindestens $n + 1 -k$ verschiedene Nullstellen.
              Nehmen wir an, diese Nullstellen seien der Größe nach geordnet als
              \\[0.2cm]
-             \hspace*{1.3cm} $y_1 < y_2 < \cdots y_{n+1-k}$. \\[0.2cm]
+             \hspace*{1.3cm} $y_1 < y_2 < \cdots < y_{n+1-k}$. \\[0.2cm]
              Wegen $k+1\leq n$ ist die Funktion $f^{(k)}(x)$ nach Voraussetzung
              differenzierbar und nach dem Satz von Rolle hat die Ableitung dieser Funktion
              jeweils zwischen zwei Nullstellen $y_i$ und $y_{i+1}$ eine Nullstelle, 
@@ -974,7 +974,7 @@ Diesen Nachweis führen wir durch Induktion über $k$.
              \\[0.2cm]
              \hspace*{1.3cm} $\dfo f^{(k)}(z_i) = f^{(k+1)}(z_i) = 0$.
 \end{enumerate}
-Setzen wir in der gerade bewiesenen Behauptung für $k$ den Wert $n$ ein, so sehen wir, dass die Funktion $f^{(n)}(x)$ in dem Interval
+Setzen wir in der gerade bewiesenen Behauptung für $k$ den Wert $n$ ein, so sehen wir, dass die Funktion $f^{(n)}(x)$ in dem Intervall
 $[x_0,x_n]$ mindestens $n+1-n=1$ Nullstelle hat, also gibt es das gesuchte
 $\xi\in[x_0,x_n]$.
 \hspace*{\fill} $\Box$
@@ -1065,7 +1065,7 @@ $ \hspace*{\fill} $\Box$
 
 \exercise
 Für die Funktion $x \mapsto \sin(x)$ soll im Intervall
-$[0,\frac{\pi}{2}]$ ein Tabelle erstellt werden, so dass der bei linearer Interpolation entstehende
+$[0,\frac{\pi}{2}]$ eine Tabelle erstellt werden, so dass der bei linearer Interpolation entstehende
 Interpolations-Fehler kleiner als $10^{-5}$ ist.  Das Intervall $[0,\frac{\pi}{2}]$ soll zu diesem
 Zweck in gleich große Intervalle aufgeteilt werden.  Berechnen Sie die Anzahl der
 Einträge, die für die Erstellung der Tabelle notwendig ist. \eox
@@ -1073,7 +1073,7 @@ Einträge, die für die Erstellung der Tabelle notwendig ist. \eox
 
 \section{Der Banach'sche Fixpunkt-Satz}
 Der \href{http://de.wikipedia.org/wiki/Banachscher_Fixpunktsatz}{Banach'sche Fixpunkt-Satz}, der 1922 von 
-\href{http://en.wikipedia.org/wiki/Stefan_Banach}{Stefan Banach} (1892 -- 1945) bewiesen wurde, ist ein
+\href{http://en.wikipedia.org/wiki/Stefan_Banach}{Stefan Banach} (1892--1945) bewiesen wurde, ist ein
 wichtiges Hilfsmittel zur Lösung von Gleichungen.  Wir werden den Banach'schen
 Fixpunkt-Satz nur für den Spezialfall der reellen Zahlen formulieren und beweisen.
 In der Mathematik wird dieser Satz in einem abstrakteren Rahmen verwendet, die Menge der
@@ -1157,13 +1157,13 @@ $
 \\[0.2cm]
 wobei wir bei der letzten Ungleichung benutzt haben, dass die Funktionswerte von $f$ näher
 beieinander liegen als die Argumente.  Um diese Argumentation wasserdicht zu machen, definieren wir
-zunächst formal unter welchen Umständen die Funktionswerte einer Funktion näher beieinander liegen
+zunächst formal, unter welchen Umständen die Funktionswerte einer Funktion näher beieinander liegen
 als die Argumente.  Die nun folgende Definition ist etwas schärfer, als Sie es vielleicht im ersten
 Moment vermuten würden.  Das werden wir später noch diskutieren.
 \pagebreak
 
 \begin{Definition}[kontrahierend] \lb
-Eine Funktion $f:[a,b] \rightarrow [a,b]$ ist eine \blue{kontrahierende Abbildung} wenn es eine
+Eine Funktion $f:[a,b] \rightarrow [a,b]$ ist eine \blue{kontrahierende Abbildung}, wenn es eine
 reelle Zahl $q$ mit $q < 1$ gibt, so dass 
 \\
 \hspace*{2.3cm}
@@ -1194,7 +1194,7 @@ $[0,1]$ monoton fallend ist, denn es gilt
  $\dfo \cos(x) = -\sin(x)$  \quad und für alle $x \in \bigl[0,\pi\bigr]$ gilt $\sin(x) \geq 0$.
 \\[0.2cm]
  Seien nun Zahlen $x,y\in[0,1]$ gegeben. 
-Nach dem Mittelwert-Satz der Differenzial-Rechnung gibt es dann ein $\zeta\in[x,y]$ mit 
+Nach dem Mittelwert-Satz der Differential-Rechnung gibt es dann ein $\zeta\in[x,y]$ mit 
 \\[0.2cm]
 \hspace*{1.3cm} $\bruch{\cos(x) - \cos(y)}{x - y} = \cos'(\zeta) = - \sin(\zeta)$.
 \\[0.2cm]
@@ -1224,12 +1224,12 @@ gilt, dann ist die Abbildung $f$ kontrahierend mit dem Kontraktions-Koeffiziente
 
 \proof
 Es seien $x, y \in [a,b]$.
-Nach dem Mittelwert-Satz der Differenzial-Rechnung gibt es dann ein $\zeta\in[x,y]$ mit 
+Nach dem Mittelwert-Satz der Differential-Rechnung gibt es dann ein $\zeta\in[x,y]$ mit 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds\frac{f(x) - f(y)}{x - y} = f'(\zeta)$.
 \\[0.2cm]
-Nehmen wir auf beiden Seiten dieser Ungleichung den Betrag, so erhalten wir
+Nehmen wir auf beiden Seiten dieser Gleichung den Betrag, so erhalten wir
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds\frac{|f(x) - f(y)|}{|x - y|} = |f'(\zeta)| \leq q$,
@@ -1334,7 +1334,7 @@ Die obige Ungleichungskette zeigt insgesamt die Gültigkeit der Abschätzung
 \hspace*{1.3cm}
 $\ds|\bar{x} - x_n| \leq \frac{q^n}{1 - q} \cdot  |x_1 - x_0|$
 \\[0.2cm]
-und damit ist der Beweis ist abgeschlossen. \hspace*{\fill} $\Box$
+und damit ist der Beweis abgeschlossen. \hspace*{\fill} $\Box$
 \vspace*{0.3cm}
 
 Setzen wir in der eben gezeigten Abschätzung für  $n$ den Wert $1$ ein, so erhalten wir 
@@ -1363,17 +1363,17 @@ berechnen, so müssen wir folglich solange iterieren, bis
 \\[0.2cm]
 und das ist äquivalent zu
 \\[0.2cm]
-\hspace*{1.3cm} $|x_m - x_{m-1}| \leq \bruch{1 - q}{q} \cdot  \varepsilon$,
+\hspace*{1.3cm} $|x_m - x_{m-1}| \leq \bruch{1 - q}{q} \cdot  \varepsilon$.
 \\[0.2cm]
 Setzen wir hier $q= 0.85$ und $\varepsilon = 10^{-6}$, so ist die Abbruchbedingung also 
 \\[0.2cm]
 \hspace*{1.3cm} $|x_m - x_{m-1}| \leq \bruch{1- 0.85}{0.85} \cdot  10^{-6} \approx 1.76\cdot  10^{-7}$.
 \\[0.2cm]
-Wir können auch die Zahl der Iterationen abschätzen, die notwendig sind um den Fixpunkt
+Wir können auch die Zahl der Iterationen abschätzen, die notwendig sind, um den Fixpunkt
 mit einer Genauigkeit von $\varepsilon$ zu berechnen.  Wir gehen dazu von der Ungleichung 
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds |x_n - \bar{x}| \leq \frac{q^n}{1- q} \cdot  |x_1 - x_0|$.
+$\ds |x_n - \bar{x}| \leq \frac{q^n}{1- q} \cdot  |x_1 - x_0|$
 \\[0.2cm]
 aus.  Starten wir die Fixpunkt-Iteration mit $x_0 = 0$, so erhalten wir $x_1 = \cos(0) =
 1$ und damit können wir die Anzahl der Iterationen $n$ abschätzen: 
@@ -1394,14 +1394,14 @@ $
 \end{array} 
 $
 \\[0.2cm]
-Damit benötigen wir also höchstens $97$ Iterationen um die gewünschte Genauigkeit zu erzielen.
+Damit benötigen wir also höchstens $97$ Iterationen, um die gewünschte Genauigkeit zu erzielen.
 Wir haben die einzelnen Werte der Folge, die sich bei der iterativen Lösung der Gleichung
 $x = \cos(x)$ ergibt, in Tabelle \ref{tab:x-cos-x} auf Seite \pageref{tab:x-cos-x}
 angegeben.  Diese Tabelle zeigt, dass bereits nach 36 Iterationen eine Genauigkeit von
 $10^{-6}$ erreicht ist.  Der Grund dafür, dass es deutlich schneller ging, als wir mit der
 obigen Abschätzung berechnet haben, liegt darin, dass der Kontraktions-Koeffizient $q$ den
 Wert von $\sin(x)$ in dem Intervall $[0,1]$ abschätzen muss.  Da die Sinus-Funktion in
-diesem Intervall monoton wächst, haben wir den Kontraktions-Koeffizient als 
+diesem Intervall monoton wächst, haben wir den Kontraktions-Koeffizienten als 
 $\sin(1) \approx 0.85$ berechnet.  Für die  Lösung $\bar{x}$ der Fixpunkt-Gleichung gilt
 aber $\sin(\bar{x}) \approx 0.67$, so dass der Kontraktions-Koeffizient kleiner wird, je
 mehr wir uns der Lösung annähern.
@@ -1435,7 +1435,7 @@ nur sehr langsam.  Als Beispiel betrachten wir die Funktion $x \mapsto \sin(x)$.
 $x = \sin(x)$ bei $\bar{x}=0$ einen Fixpunkt.  Setzen wir $x_1 := 1$ und berechnen wir die Folge
 $x_n$ numerisch, so erhalten wir die in Tabelle \ref{tab:sinXisX} gezeigten Ergebnisse.  Selbst nach
 $10^8$ Iterationen haben wir die Lösung der Gleichung $x = \sin(x)$ erst auf drei Stellen genau
-berechnet.  Der Grund dafür ist, dass die Ableitung der Sinus-Funktion der Cosinus ist, und dieser hat
+berechnet.  Der Grund dafür ist, dass die Ableitung der Sinus-Funktion der Kosinus ist, und dieser hat
 an der Stelle $x = 0$ den Betrag $1$.  Es ist zwar so, dass die Funktion $x \mapsto \sin(x)$
 schwach kontrahierend ist, aber es gibt kein $q < 1$, so dass für alle $x,y \in \mathbb{R}$ die Ungleichung
 \\[0.2cm]
@@ -1508,12 +1508,12 @@ Ableitung gilt
 \hspace*{1.3cm}
 $\ds g'(x) = \frac{f'(x) + \alpha}{1 + \alpha}$
 \\[0.2cm]
-Der Betrag diese Ableitung wird für den Fixpunkt $\bar{x}$ dann am kleinsten, wenn wir 
+Der Betrag dieser Ableitung wird für den Fixpunkt $\bar{x}$ dann am kleinsten, wenn wir 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\alpha = - f'(\bar{x})$ 
 \\[0.2cm]
-wählen.  Wählen wir beispielsweise $\alpha = 0.7$, so finden wir die Lösung der
+wählen.  Wählen wir beispielsweise $\alpha = 0.7$, so erhalten wir bei der Lösung der
 Fixpunkt-Gleichung $x = \cos(x)$ mit dem Programm in Abbildung \ref{fig:cosXisX.stlx}
 die in Tabelle \ref{tab:alpha-x-cos-x} gezeigten Werte.  Wir sehen, dass bereits nach fünf
 Iterations-Schritten eine Genauigkeit von mehr als $10^{-6}$ erreicht ist.
@@ -1582,7 +1582,7 @@ Hier haben wir die ersten 7 Werte mit Gleichung (\ref{eq:fixpunktNewton})
 berechnet, die für den Fall $f(x) = \cos(x)$ die Form
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds x_{n+1} := \frac{cos(x) + \sin(x) \cdot x}{1 + \sin(x)}$
+$\ds x_{n+1} := \frac{\cos(x) + \sin(x) \cdot x}{1 + \sin(x)}$
 \\[0.2cm]
 annimmt.  Da diese Gleichung aber komplexer als die ursprüngliche Gleichung
 $x_{n+1} = \cos(x_n)$ ist, müssen wir damit rechnen, dass die Rundungsfehler höher sind als bei der
@@ -1660,7 +1660,7 @@ die Gleichung
 \\[0.2cm]
 \hspace*{1.3cm}
 $\begin{array}[t]{lcl}
- x_{n+1} & = & \ds\frac{x_n + g(x_n) - \bigl(1 + g'(x_n)) \cdot  x_{n}}{1 - \bigl(1 + g'(x_n)\bigr)} \\[0.5cm]
+ x_{n+1} & = & \ds\frac{x_n + g(x_n) - \bigl(1 + g'(x_n)\bigr) \cdot  x_{n}}{1 - \bigl(1 + g'(x_n)\bigr)} \\[0.5cm]
         & = & \ds\frac{x_n + g(x_n)  - x_{n} - g'(x_n)\cdot x_n}{-g'(x_n)} \\[0.5cm]
         & = & \ds\frac{- g(x_n) + g'(x_n)\cdot x_n}{g'(x_n)} \\[0.5cm]
         & = & \ds x_n - \frac{g(x_n)}{g'(x_n)} \\[0.5cm]
@@ -1673,7 +1673,7 @@ Wir haben also  die Iterations-Vorschrift
   \colorbox{red}{\colorbox{orange}{\framebox{$\ds x_{n+1} = x_n - \frac{g(x_n)}{g'(x_n)}$}}}
 \end{equation}
 gefunden.  Dieses Verfahren wird als  \blue{Newton'sches Verfahren} 
-(\href{https://en.wikipedia.org/wiki/Isaac_Newton}{Sir Isaac Newton}, 1642 -- 1726)
+(\href{https://en.wikipedia.org/wiki/Isaac_Newton}{Sir Isaac Newton}, 1642--1726)
 bezeichnet.
 Die Gleichung  (\ref{eq:NewtonZero}) lässt sich geometrisch interpretieren: Legen wir im Punkt
 $\langle x_n, g(x_n) \rangle$ eine Tangente an die Funktion $g$, so schneidet diese Tangente die
@@ -1714,7 +1714,7 @@ Berechnen wir mit diesem Verfahren die dritte Wurzel aus $2$, so lautet die Iter
 \hspace*{1.3cm}
 $\ds x_{n+1} = \frac{1}{3} \cdot \left( 2\cdot x_n + \frac{2}{x_n^{2}}\right)$
 \\[0.2cm]                                 
-Lassen wir die Folge mit 1 starten so finden wir die Werte 
+Lassen wir die Folge mit 1 starten, so finden wir die Werte 
 \\[0.2cm]
 \hspace*{1.3cm}
 $1.0$, $1.333333333$, $1.263888889$, $1.259933494$, $1.259921050$ 
@@ -1766,7 +1766,7 @@ Einschränkungen nicht zuverlässig ist.
 \subsection{Analyse des Newton'schen Verfahrens}
 Wir wollen in diesem Abschnitt herausfinden, unter welchen Umständen das Newton'sche Verfahren
 konvergiert und wollen außerdem die Geschwindigkeit der Konvergenz des Verfahrens untersuchen.
-Als erstes benötigen wir einen Hilfssatz über konvexe Funktionen.
+Als Erstes benötigen wir einen Hilfssatz über konvexe Funktionen.
 
 \begin{Lemma}
   Die Funktion $f:[a,b] \rightarrow \mathbb{R}$ sei zweimal differenzierbar und konvex.
@@ -1840,7 +1840,7 @@ $f^{(2)}(\varphi) \geq 0$
 \\[0.2cm]
 und das Quadrat $(x-x_0)^{2}$ ist sicher immer größer oder gleich $0$.  \qed
 
-\begin{Satz}[Konvergenz des Newtonschen Verfahrens für monotone und konvexe Funktionen] \lb
+\begin{Satz}[Konvergenz des Newton'schen Verfahrens für monotone und konvexe Funktionen] \lb
   Die Funktion $f:[a,b] \rightarrow \mathbb{R}$ sei zweimal differenzierbar und konvex, es gelte
   $f(a) < 0$, $f(b) > 0$ und 
   \\[0.2cm]
@@ -1900,7 +1900,7 @@ $x_{n+1} \leq x_n$.
 \\[0.2cm]
 Dies zeigt, dass die Folge $\folge{x_n}$ monoton fallend ist.  Da wir andererseits wissen, dass
 $f(x_n) \geq 0$ ist, muss $x_n \geq \xi$ gelten.  Also ist die Folge $x_n$ durch $\xi$ nach unten beschränkt.
-Als monoton fallend und beschränkte Folge hat $\folge{x_n}$ damit einen Grenzwert $\bar{x}$.  
+Als monoton fallende und beschränkte Folge hat $\folge{x_n}$ damit einen Grenzwert $\bar{x}$.  
 Für diesen Grenzwert gilt 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1948,14 +1948,14 @@ Wir sehen, dass $x_2$ auf 2 Stellen hinter dem Komma mit $\sqrt{2\,}$ übereinst
 bei $x_3$ sind bereits 5 Stellen richtig, $x_4$ hat eine Genauigkeit von 11 Stellen,
 $x_5$ stimmt auf 24 Stellen mit $\sqrt{2\,}$ überein, bei $x_6$ sind es 48 Stellen und $x_7$ hat
 bereits eine Genauigkeit von 100 Stellen.  Wir beobachten, dass sich die Zahl der korrekten Stellen mit
-jeder Operation etwa verdoppelt.  Diese Phänomen wollen wir nun genauer untersuchen.
+jeder Iteration etwa verdoppelt.  Dieses Phänomen wollen wir nun genauer untersuchen.
 Dazu entwickeln wir die Funktion $f(x)$ an der Stelle $x_n$  in einer Taylor-Reihe, die wir nach dem
 linearen Glied abbrechen.  Wir erhalten
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds f(x) = f(x_n) + f'(x_n) \cdot (x- x_n) + \frac{1}{2} \cdot f^{(2)}(\varphi) \cdot (x - x_n)^2$
 \\[0.2cm]
-Hier setzen wir für $x$ den Wert $\bar{x}$, also die Nullstelle von $f$ ein und erhalten
+Hier setzen wir für $x$ den Wert $\bar{x}$, also die Nullstelle von $f$, ein und erhalten
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds 0 =  f(x_n) + f'(x_n) \cdot (\bar{x} - x_n) + \frac{1}{2} \cdot f^{(2)}(\varphi) \cdot (\bar{x} - x_n)^2$
@@ -1979,7 +1979,7 @@ An dieser Stelle bemerken wir, dass $\ds x_n - \frac{f(x_n)}{f'(x_n)} = x_{n+1}$
 $\ds x_{n+1} - \bar{x} = \frac{1}{2} \cdot \frac{f^{(2)}(\varphi)}{f'(x_n)} \cdot (\bar{x} - x_n)^2$.
 \\[0.2cm]
 Wir definieren nun $\varepsilon_n := |x_n - \bar{x}|$.  Der Wert $\varepsilon_n$ gibt also den
-Betrag des Approximations-Fehler an, den wir nach der $n$-ten Iteration des Newton'schen Verfahrens
+Betrag des Approximations-Fehlers an, den wir nach der $n$-ten Iteration des Newton'schen Verfahrens
 haben.  Damit schreibt sich die letzte Gleichung als
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -2023,7 +2023,7 @@ gefunden, die in der Tat zeigt, dass sich die Anzahl der korrekten Stellen bei j
 
 \exercise
 Analysieren Sie das Newton'sche Verfahren zur Berechnung der dritten Wurzel aus $2$ und berechnen Sie,
-wie viele Iterationen höchstens notwendig sind um den Wert von $\sqrt[3]{2}$ auf eine Genauigkeit von
+wie viele Iterationen höchstens notwendig sind, um den Wert von $\sqrt[3]{2}$ auf eine Genauigkeit von
 $10^{-101}$ zu berechnen.
 \eox
 
@@ -2039,7 +2039,7 @@ das Glei\-chungs-System
 $\mathbf{A}\, \vec{x} = \vec{b}$
 \\[0.2cm]
 zu lösen, haben Sie im ersten Semester kennengelernt: Es ist das Gauß'sche
-Eliminations-Verfahren (\href{https://de.wikipedia.org/wiki/Carl_Friedrich_Gauss}{Carl Friedrich Gauß}, 1777 -- 1855).  
+Eliminations-Verfahren (\href{https://de.wikipedia.org/wiki/Carl_Friedrich_Gauss}{Carl Friedrich Gauß}, 1777--1855).  
 Es gibt allerdings Situationen, in denen dieses
 Verfahren zu 
 aufwendig ist.  Dies ist beispielsweise dann der Fall, wenn einerseits $n$ groß ist und
@@ -2051,7 +2051,7 @@ der numerischen Lösung von
 \href{http://de.wikipedia.org/wiki/Partielle_Differentialgleichung}{partiellen Differential-Gleichungen} auf.   
 Das Gauß'sche Eliminations-Verfahren besitzt  eine
 Komplexität von $O(n^3)$ und ist damit für große dünn besetzte Matrizen ungeeignet.
-Hier ist der Rechenaufwand bei iterative Verfahren geringer.   
+Hier ist der Rechenaufwand bei iterativen Verfahren geringer.   
 Ein weiteres Problem ist, dass die Rundungsfehler beim Gauß'schen Eliminations-Verfahren
 sehr groß werden können.  Demgegenüber sind iterative Verfahren \blue{selbstkorrigierend}.
 
@@ -2081,12 +2081,12 @@ $x^{(n+1)}_i = \displaystyle \frac{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{
 mit der wir versuchen können, eine Lösung der Fixpunkt-Gleichung zu finden.
 Das Verfahren, das wir auf diese Weise erhalten, wird als \blue{Gesamtschritt-Verfahren}
 oder auch als \href{https://de.wikipedia.org/wiki/Jacobi-Verfahren}{Jacobi-Verfahren} 
-(\href{https://de.wikipedia.org/wiki/Carl_Gustav_Jacob_Jacobi}{Carl Gustav Jacob Jacobi}, 1804 -- 1851) bezeichnet.
+(\href{https://de.wikipedia.org/wiki/Carl_Gustav_Jacob_Jacobi}{Carl Gustav Jacob Jacobi}, 1804--1851) bezeichnet.
 Die Frage lautet jetzt, wann die durch dieses Verfahren definierte Iteration konvergiert.
 Um eine positive Antwort auf diese Frage geben zu können, benötigen wir die folgenden Definitionen.
 
 \begin{Definition}[Starkes Zeilen-Summen-Kriterium]
-  Eine $n\times n$ Matrix $A \in \mathbb{R}^{n\times n}$ erfüllt das \blue{starke Zeilen-Summen-Kriterium} 
+  Eine $n\times n$ Matrix $A \in \mathbb{R}^{n\times n}$ erfüllt das \blue{starke Zeilen-Summen-Kriterium}, 
  falls es eine Zahl $q < 1$ gibt, so dass gilt
   \\[0.2cm]
   \hspace*{1.3cm}
@@ -2103,7 +2103,7 @@ $\displaystyle\frac{1}{\bigl|a_{ii}\bigr|}\cdot\sum\limits_{j=1 \atop j \not= i}
 
 
 \noindent
-Als nächstes führen wir ein Konzept ein, das den Begriff des Betrags auf Vektoren aus
+Als Nächstes führen wir ein Konzept ein, das den Begriff des Betrags auf Vektoren aus
 dem $\mathbb{R}^n$ verallgemeinert.
 \begin{Definition}[Maximums-Norm]
   Ist $\vec{x} \in \mathbb{R}^{n}$, so definieren wir die Maximums-Norm von
@@ -2127,7 +2127,7 @@ $\norm{ \alpha\,\vec{x} } = |\alpha|\cdot  \norm{\vec{x}}$
 Hierbei bezeichnet $\alpha\,\vec{x}$ die komponentenweise Multiplikation des Vektors
 $\vec{x}$ mit der Zahl $\alpha$.
 Schließlich gilt für alle $\vec{x}\in\mathbb{R}^n$ die Ungleichung 
-$0 \leq \norm{\vec{x}}$ wobei Gleichheit nur im Fall $\vec{x} = \vec{0}$ auftritt:
+$0 \leq \norm{\vec{x}}$, wobei Gleichheit nur im Fall $\vec{x} = \vec{0}$ auftritt:
 \\[0.2cm]
 \hspace*{1.3cm}
 $\norm{\vec{x}} = 0 \;\Rightarrow\; \vec{x} = \vec{0}$ \quad für alle $\vec{x}\in\mathbb{R}$.
@@ -2195,13 +2195,13 @@ gezeigt und die Behauptung folgt nun aus dem Banach'schen Fixpunkt-Satz.
 \vspace*{0.3cm}
 
 Abbildung \ref{fig:jacobi-method.stlx} auf Seite \pageref{fig:jacobi-method.stlx} zeigt eine
-einfache Implementierung des Jacobi-Verfahrens.   Die Funktion $\texttt{jakobi}()$ bekommt drei
+einfache Implementierung des Jacobi-Verfahrens.   Die Funktion $\texttt{jacobi}()$ bekommt drei
 Argumente:
 \begin{enumerate}
 \item $a$ ist eine $n \times n$ Matrix, die durch eine Liste dargestellt wird, deren
       Elemente selbst wieder Listen der Länge $n$ sind.  Auf das Matrix-Element
       $a_{ij}$ wird in \textsc{SetlX} dann durch den Ausdruck $a[i][j]$ zugegriffen. 
-\item $b$ ist eine $n$-dimensionaler Vektor, der durch eine Liste der Länge $n$ dargestellt
+\item $b$ ist ein $n$-dimensionaler Vektor, der durch eine Liste der Länge $n$ dargestellt
       wird.
 \item $k$ ist die Anzahl der durchzuführenden Iterationen.
 \end{enumerate}
@@ -2253,7 +2253,7 @@ Argumente:
 \end{figure} %\$
 
 \noindent
-Die Funktion $\mathtt{jacobi}(a,b,x)$ versucht, mit Hilfe des Jacobi-Verfahrens das lineare
+Die Funktion $\mathtt{jacobi}(a,b,k)$ versucht, mit Hilfe des Jacobi-Verfahrens das lineare
 Gleichungs-System 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -2411,7 +2411,7 @@ $x^{(n+1)}_i = \displaystyle \bruch{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_
 Das Verfahren, das auf dieser Formel basiert, wird als \blue{Einzelschritt-Verfahren} oder
 auch 
 \href{https://de.wikipedia.org/wiki/Einzelschrittverfahren}{Gauß-Seidel-Verfahren} 
-(\href{https://de.wikipedia.org/wiki/Philipp_Ludwig_von_Seidel}{Philipp Ludwig von Seidel}, 1821 -- 1896) bezeichnet.
+(\href{https://de.wikipedia.org/wiki/Philipp_Ludwig_von_Seidel}{Philipp Ludwig von Seidel}, 1821--1896) bezeichnet.
 
 Abbildung \ref{fig:seidel.stlx} zeigt, wie wir die Implementierung ändern
 müssen, wenn wir das Gauß-Seidel-Verfahren anwenden wollen.  Die Implementierung des
@@ -2426,7 +2426,7 @@ $\mathbf{A}$ des linearen Gleichungs-Systems
 $\mathbf{A} \vec{x} = \vec{b}$
 \\[0.2cm]
 das starke Zeilen-Summen-Kriterium erfüllt.  Allerdings ist die theoretische Analyse des
-Gauß-Seidel-Verfahren schwieriger als die Untersuchung des Jacobi-Verfahrens, so dass wir von einer
+Gauß-Seidel-Verfahrens schwieriger als die Untersuchung des Jacobi-Verfahrens, so dass wir von einer
 detaillierteren Diskussion aus Zeitgründen absehen müssen.
 
 \begin{figure}[!ht]

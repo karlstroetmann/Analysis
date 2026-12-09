@@ -6,7 +6,7 @@ Quadrats der Seitenlänge 1 nach dem
 \href{http://de.wikipedia.org/wiki/Satz_des_Pythagoras}{Satz des Pythagoras} die Länge $\sqrt{2}$ hat.
 Wir hatten im ersten Semester aber gesehen, dass es keine rationale Zahl $r$ gibt,
 so dass $r^2 = 2$ ist, denn die Zahl $\sqrt{2}$ ist irrational.  Folglich reichen die rationalen Zahlen für die Geometrie
-nicht aus.  Es gibt mehrere Wege, die Menge $\mathbb{R}$ der reellen Zahlen so zu konstruieren, so dass die Gleichung 
+nicht aus.  Es gibt mehrere Wege, die Menge $\mathbb{R}$ der reellen Zahlen so zu konstruieren, dass die Gleichung 
 \\[0.2cm]
 \hspace*{1.3cm}
 $r^2 = 2$
@@ -80,7 +80,7 @@ Eine Struktur $\mathcal{K} = \langle K, 0, 1, +, \cdot \rangle$ ist ein \blue{K�
               bezeichnet und ist, wie wir in der Vorlesung zur linearen Algebra gesehen haben,
               eindeutig bestimmt.  Wir schreiben das additive Inverse des Elements $x$ als $-x$. 
         \end{enumerate}
-\item $\langle K \backslash \{ 0 \}, 1, \cdot \rangle$ ist ebenfalls eine \blue{kommutative Gruppe},
+\item $\langle K \backslash \{ 0 \}, 1, \cdot \rangle$ ist ebenfalls eine \blue{kommutative Gruppe}.
 
       Im Detail sind also die folgenden Axiome erfüllt:
       \begin{enumerate}
@@ -235,7 +235,7 @@ Zusammen mit der Ungleichung $0 \leq z$ zeigt das Axiom (A2) nun, dass
 \hspace*{1.3cm}
 $0 \leq (y - x) \cdot z$
 \\[0.2cm]
-gilt, was wegen dem Distributiv-Gesetz zu
+gilt, was wegen des Distributiv-Gesetzes zu
 \\[0.2cm]
 \hspace*{1.3cm}
 $0 \leq y \cdot z - x \cdot z$
@@ -363,7 +363,7 @@ Es gelte $0 \leq x$.  Aus der Tatsache, dass $x \not= 0$ ist, folgt, dass $x^{-1
 Nach dem letzten Lemma gilt daher
 \\[0.2cm]
 \hspace*{1.3cm}
-$0 \leq x^{-1} \cdot x^{-1}$ 
+$0 \leq x^{-1} \cdot x^{-1}$.
 \\[0.2cm]
 Multiplizieren wir diese Ungleichung mit $x$, so zeigt Lemma \ref{lemma:l6}, dass dann auch
 \\[0.2cm]
@@ -423,14 +423,14 @@ Weisen Sie die folgenden Eigenschaften des Absolut-Betrags nach:
 
 \hint
 Wir haben die Funktion $x \mapsto |x|$ durch eine Fall-Unterscheidung definiert.  Daher können Sie die oben
-angegebenen Behauptungen am Besten mit Hilfe von Fall-Unterscheidungen nachweisen.
+angegebenen Behauptungen am besten mit Hilfe von Fall-Unterscheidungen nachweisen.
 \eox
 \vspace*{0.2cm}
 
 Die Struktur $\langle \mathbb{Q}, 0, 1, +, \cdot, \leq \rangle$ ist  für die Zwecke der Analysis nicht ausreichend,
 da sie in einer noch näher zu spezifizierenden Weise \blue{unvollständig} ist.  Zur Präzisierung dieser Aussage
 benötigen wir den Begriff einer \blue{vollständigen Ordnung}, die ihrerseits
-auf dem Begriff des \blue{Supremums} basiert, welchselben wir jetzt einführen.
+auf dem Begriff des \blue{Supremums} basiert, den wir jetzt einführen.
 
 
 \begin{Definition}[Supremum]
@@ -564,13 +564,13 @@ Wir kommen nun zur zentralen Definition dieses Abschnitts.
   Die Struktur $\langle \mathbb{R}, 0, 1, +, \cdot, \leq \rangle$ der reellen Zahlen ist ein  vollständig geordneter Körper.   \edx
 \end{Theorem}
 
-Einen Beweis diese Behauptung können wir jetzt noch nicht erbringen, denn wir haben bisher gar nicht
+Einen Beweis dieser Behauptung können wir jetzt noch nicht erbringen, denn wir haben bisher gar nicht
 gesagt, wie die Menge $\mathbb{R}$ der reellen Zahlen formal definiert wird.
 Die Definition der reellen Zahlen werden wir im nächsten Abschnitt mit Hilfe der sogenannten
 \blue{Dedekind-Schnitte} liefern.  Für praktische Rechnungen sind Dedekind-Schnitte viel zu schwerfällig.  Wir
 skizzieren  daher zum Abschluss dieses Abschnitts noch eine andere Konstruktion der reellen Zahlen als 
 \blue{unendliche Dezimalbrüche}, die
-auf \href{http://en.wikipedia.org/wiki/Simon_Stevin}{Simon Stevin} (1548--1620) zurück geht.  Um
+auf \href{http://en.wikipedia.org/wiki/Simon_Stevin}{Simon Stevin} (1548--1620) zurückgeht.  Um
 diese Konstruktion verstehen zu können,
 betrachten wir eine positive reelle Zahl $x \in \mathbb{R}$ abstrakt als gegeben und untersuchen, wie wir $x$
 in der Form
@@ -632,7 +632,7 @@ reicht es aus, wenn Sie sich die reellen Zahlen wie oben skizziert als unendlich
 
 
 \section{Die formale Konstruktion der reellen Zahlen$^*$}
-Bis jetzt haben wir so getan, als wüssten wir schon, was reelle Zahlen sind und haben Ihre
+Bis jetzt haben wir so getan, als wüssten wir schon, was reelle Zahlen sind und haben ihre
 Eigenschaften in Form von Axiomen angegeben.  Wir wissen  aber noch gar nicht, ob es tatsächlich
 eine Struktur gibt, die diesen Axiomen genügt.  Diesen Nachweis werden wir jetzt mit Hilfe der
 Mengenlehre erbringen.  Dabei gehen wir von folgendem Beispiel aus:  Wir wissen, dass $\sqrt{2}$
@@ -644,8 +644,8 @@ $M_1 := \{ q \in \mathbb{Q} \mid q \leq 0 \vee q^2 < 2 \}$ \quad und \quad
 $M_2 := \{ q \in \mathbb{Q} \mid q \geq 0 \wedge 2 < q^2 \}$,
 \\[0.2cm]
 definieren, denn dann liegt $\sqrt{2}$ gerade zwischen $M_1$ und $M_2$.  
-Versuchen wir die diesem Beispiel zugrunde liegende Idee zu präzisieren, so kommen wir zur nun
-folgende Definition eines \emph{Dedekind'schen-Schnittes}.
+Versuchen wir die diesem Beispiel zugrunde liegende Idee zu präzisieren, so kommen wir zu der nun
+folgenden Definition eines \emph{Dedekind-Schnittes}.
 
 \begin{Definition}[Dedekind-Schnitt] \lb
 Ein Paar $\pair(M_1,M_2)$ heißt \href{http://de.wikipedia.org/wiki/Dedekindscher_Schnitt}{\emph{Dedekind-Schnitt}}
@@ -681,7 +681,7 @@ Definieren wir
 $M_1 := \{ x \in \mathbb{Q} \mid x \leq 0 \vee x^2 < 2 \}$ \quad und \quad
 $M_2 := \{ x \in \mathbb{Q} \mid x > 0 \wedge x^2 > 2 \}$,
 \\[0.2cm]
-so enthält $M_1$ alle die Zahlen, die kleiner als $\sqrt{2}$ sind, während
+so enthält $M_1$ alle Zahlen, die kleiner als $\sqrt{2}$ sind, während
 $M_2$ alle Zahlen enthält, die größer als $\sqrt{2}$ sind. Das Paar $\pair(M_1,M_2)$ ist dann ein
 Dedekind-Schnitt.  Intuitiv spezifiziert dieser Dedekind-Schnitt die Zahl $\sqrt{2}$.
 \eox
@@ -701,7 +701,7 @@ folgenden Bedingungen erfüllt sind.
 \begin{enumerate}
 \item $M \not= \emptyset$,
 \item $M \not= \mathbb{Q}$,
-\item $\forall x, y \in \mathbb{Q}: \bigl(y < x \wedge x \in M \rightarrow y \in M)$.
+\item $\forall x, y \in \mathbb{Q}: \bigl(y < x \wedge x \in M \rightarrow y \in M\bigr)$.
 
       Die letzte Bedingung besagt, dass $M$ \blue{nach unten abgeschlossen} ist:  Wenn eine
       Zahl $x$ in $M$ liegt, dann liegt auch jede Zahl, die kleiner als $x$ ist, in $M$.
@@ -743,7 +743,7 @@ in zwei Teile.
       zu zeigen.
 \item[``$\Leftarrow$'':] Nun nehmen wir an, dass $\pair(M, \mathbb{Q} \backslash M)$ ein Dedekind-Schnitt ist und
      zeigen, dass dann $M$ eine Dedekind-Menge sein muss.  Von den zu überprüfenden Eigenschaften
-     ist nur Tatsache, dass $M$ nach unten abgeschlossen ist, nicht offensichtlich.  Sei also $x \in M$
+     ist nur die Tatsache, dass $M$ nach unten abgeschlossen ist, nicht offensichtlich.  Sei also $x \in M$
      und $y < x$.  Wir haben zu zeigen, dass dann $y$ ebenfalls ein Element von $M$ ist.  Wir führen
      diesen Nachweis indirekt und nehmen $y \in \mathbb{Q} \backslash M$ an.  Aufgrund der
      Trennungs-Eigenschaft des Dedekind-Schnitts $\pair(M, \mathbb{Q} \backslash M)$ muss dann
@@ -755,7 +755,7 @@ in zwei Teile.
      und das war zu zeigen.  \qed
 \end{enumerate}
 
-Die letzte Aufgabe hat gezeigt, dass Dedekind-Schnitte und Dedekind-Mengen zu einander äquivalent
+Die letzte Aufgabe hat gezeigt, dass Dedekind-Schnitte und Dedekind-Mengen zueinander äquivalent
 sind.  Daher werden wir im Folgenden mit Dedekind-Mengen
 arbeiten,  denn das macht die Notation einfacher.  Wir definieren dazu
 $\mathcal{D}$ als die Menge aller rationalen Dedekind-Mengen, wir setzen also
@@ -836,7 +836,7 @@ $\sup(\mathcal{M}) = \bigcup \mathcal{M} := \{ x \in \mathbb{Q} \mid \exists A \
 \vspace*{0.2cm}
 
 \noindent
-Als nächstes definieren wir eine Addition auf Dedekind-Mengen.
+Als Nächstes definieren wir eine Addition auf Dedekind-Mengen.
 
 
 \begin{Definition}[Addition von Dedekind-Mengen] \hspace*{\fill} \linebreak
@@ -878,7 +878,7 @@ Wir zeigen, dass $A + B$ eine Dedekind-Menge ist.
       \hspace*{1.3cm}
       $a < x$ 
       \\[0.2cm]
-      ist, denn da $A$ eine Dedekind-Menge ist, würde aus $x \leq a$ sofort $x \in A$ folgern.  Weil $B$ eine
+      ist, denn da $A$ eine Dedekind-Menge ist, würde aus $x \leq a$ sofort $x \in A$ folgen.  Weil $B$ eine
       Dedekind-Menge ist, gilt dann auch
       \\[0.2cm]
       \hspace*{1.3cm}
@@ -926,7 +926,7 @@ Wir zeigen, dass $A + B$ eine Dedekind-Menge ist.
 
       Wir führen den Beweis indirekt und nehmen an, dass ein $m \in A + B$ existiert, so dass
       $m = \max(A + B)$ gilt.  Nach Definition der Menge $A + B$ gibt es dann ein $a \in A$ und ein 
-      $b \in B$ so dass $m = a + b$ ist.  Sei nun $u \in A$.  Wir wollen zeigen, dass $u \leq a$
+      $b \in B$, so dass $m = a + b$ ist.  Sei nun $u \in A$.  Wir wollen zeigen, dass $u \leq a$
       ist. Wäre $u > a$, dann würde auch
       \\[0.2cm]
       \hspace*{1.3cm}
@@ -964,7 +964,7 @@ Dedekind-Menge nachweisen.
       \hspace*{1.3cm}
       $\bruch{1}{2} \cdot m \in O$.
       \\[0.2cm]
-      Da $m < 0$ ist gilt andererseits aber
+      Da $m < 0$ ist, gilt andererseits aber
       \\[0.2cm]
       \hspace*{1.3cm}
       $m < \bruch{1}{2} \cdot m$
@@ -1000,7 +1000,7 @@ gilt.  Wir spalten den Nachweis dieser Mengen-Gleichheit in den Nachweis zweier 
 \item ``$\supseteq$'': Sei nun $a \in A$.  Zu zeigen ist $a \in O + A$.
 
       Da die Menge $A$ eine Dedekind-Menge ist, kann $a$ nicht das Maximum der Menge $A$ sein.
-      Folglich gibt es ein $b \in A$, dass größer als $a$ ist, wir haben also
+      Folglich gibt es ein $b \in A$, das größer als $a$ ist, wir haben also
       \\[0.2cm]
       \hspace*{1.3cm}
       $a < b$.
@@ -1023,7 +1023,7 @@ gilt.  Wir spalten den Nachweis dieser Mengen-Gleichheit in den Nachweis zweier 
 Zeigen Sie, dass für die Addition von Dedekind-Mengen sowohl das Kommutativ-Gesetz als auch das
 Assoziativ-Gesetz gilt. \eox
 
-Als nächstes überlegen wir, wie wir für eine Dedekind-Menge $A$ das additive Inverse $-\!A$ 
+Als Nächstes überlegen wir, wie wir für eine Dedekind-Menge $A$ das additive Inverse $-\!A$ 
 definieren können.  Ist $A \in \mathcal{D}$ eine Dedekind-Menge, die wir als die reelle Zahl $x$
 interpretieren wollen, so gilt
 \\[0.2cm]
@@ -1121,7 +1121,7 @@ $-x \not\in A$.
 Aus $y < x$ folgt 
 \\[0.2cm]
 \hspace*{1.3cm}
-$-x < -y$
+$-x < -y$.
 \\[0.2cm]
 Da $A$ nach unten abgeschlossen ist, folgt aus $-y \in A$ und $-x < -y$ 
 \\[0.2cm]
@@ -1194,7 +1194,7 @@ tatsächlich nach unten abgeschlossen ist.
 \end{enumerate}
 
 \begin{Satz}
-  für jede Dedekind-Menge $A$ gilt die Gleichung
+  Für jede Dedekind-Menge $A$ gilt die Gleichung
   \\[0.2cm]
   \hspace*{1.3cm}
   $A + (-A) = O$. \eox
@@ -1211,7 +1211,7 @@ tatsächlich nach unten abgeschlossen ist.
       \hspace*{1.3cm}
       $-y \not \in A$.
       \\[0.2cm]
-      wäre $-y \leq x$, so würde aus der Tatsache, dass $A$ nach unten abgeschlossen und $x \in A$
+      Wäre $-y \leq x$, so würde aus der Tatsache, dass $A$ nach unten abgeschlossen und $x \in A$
       ist, sofort $-y \in A$ folgen, was nicht sein kann.  Also gilt
       \\[0.2cm]
       \hspace*{1.3cm}
@@ -1232,7 +1232,7 @@ tatsächlich nach unten abgeschlossen ist.
       \hspace*{1.3cm}
       $M := \{ n \in \mathbb{Z} \mid n \cdot r \in  A \}$
       \\[0.2cm]
-      Da $A \not= \mathbb{Q}$ ist, gibt es ein $z \in \mathbb{Q}$ so dass $z \not\in A$ ist.
+      Da $A \not= \mathbb{Q}$ ist, gibt es ein $z \in \mathbb{Q}$, so dass $z \not\in A$ ist.
       Für die Zahlen $n \in \mathbb{Z}$, für die $n \cdot r > z$ ist, folgt dann $n \not\in M$.
       Folglich ist die Menge $M$ nach oben beschränkt.
       Da die Menge $A$ nach unten abgeschlossen ist, ist $M$ sicher nicht leer.
@@ -1259,7 +1259,7 @@ tatsächlich nach unten abgeschlossen ist.
       \\[0.2cm]
       so dass $y + r\in B := \{ q \in \mathbb{Q} \mid -q \not\in A \}$ ist.  
       Wegen $-A := B^*$ könnte es sein, dass $y+r \not\in -A$ ist.  Dies wäre dann der Fall,
-      wenn $y+r = \max(B)$ wäre.  Da $B$ nach unten abgeschlossen, gilt aber sicher $y \in B$
+      wenn $y+r = \max(B)$ wäre.  Da $B$ nach unten abgeschlossen ist, gilt aber sicher $y \in B$
       und da $y < y + r$ ist, haben wir $y \not= \max(B)$.  Also gilt  $y \in -A$.  Damit haben wir $x + y \in A + (-A)$.
       Außerdem gilt
       \\[0.2cm]
@@ -1271,7 +1271,7 @@ tatsächlich nach unten abgeschlossen ist.
 \end{enumerate}
 
 Wir überlegen uns nun, wie sich auf der Menge $\mathcal{D}$ eine Multiplikation so definieren lässt,
-so dass $\mathcal{D}$ mit dieser Multiplikation und der oben definierten Addition ein Körper wird.
+dass $\mathcal{D}$ mit dieser Multiplikation und der oben definierten Addition ein Körper wird.
 Dazu nennen wir eine Dedekind-Menge $A$ positiv, wenn $0 \in A$ gilt.  Für zwei positive Dedekind-Mengen $A$
 und $B$ lässt sich die Multiplikation $A \cdot B$ als
 \\[0.2cm]

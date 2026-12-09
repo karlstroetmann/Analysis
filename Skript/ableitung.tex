@@ -21,7 +21,7 @@ $\ds \frac{\mathrm{d}\,f}{\mathrm{d}x}(\widehat{x}) = \lim\limits_{h \rightarrow
 \bruch{f(\widehat{x} + h) - f(\widehat{x})}{h}$.
 \\[0.3cm]
 Wir bezeichnen den Wert $\ds\frac{\mathrm{d}\,f}{\mathrm{d}x}(\widehat{x})$ als die \emph{Ableitung} der
-Funktion $f$ an der Stelle $\widehat{x}$.  Gelegentlich werden \\[0.2cm]
+Funktion $f$ an der Stelle $\widehat{x}$.  Gelegentlich werden
 wir für die Ableitung auch die Schreibweise 
 $f'(\widehat{x})$ verwenden.
 \eod
@@ -192,7 +192,7 @@ Folgern Sie aus diesem Ergebnis die Quotienten-Regel.
 \pagebreak
 
 \begin{Satz}[Ketten-Regel] 
-  Die Funktionen $f:\mathbb{R} \rightarrow \mathbb{R}$ 
+  Die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ 
   sei differenzierbar im Punkt $\widehat{x}\in\mathbb{R}$ und die Funktion
   $g:\mathbb{R} \rightarrow \mathbb{R}$ sei differenzierbar im Punkt 
   $\widehat{y} = f(\widehat{x})$.  Dann ist auch die Funktion
@@ -341,7 +341,7 @@ Weiter definieren wir
 \hspace*{1.3cm}
 $g(x) := f'(x)$.
 \\[0.2cm]
-Wenn wir den Limes $n \rightarrow \infty$ mit dem Prozess des Differenzieren vertauschen dürften, dann
+Wenn wir den Limes $n \rightarrow \infty$ mit dem Prozess des Differenzierens vertauschen dürften, dann
 würden wir erwarten, dass 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -364,7 +364,7 @@ dürfen.
 \eox
 
 \examples
-Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.  
+Wir berechnen als Nächstes die Ableitung einiger wichtiger Funktionen.  
 \begin{enumerate}
 \item Die Exponential-Funktion $\exp(x)$ ist definiert als 
       \\[0.3cm]
@@ -423,7 +423,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       \hspace*{1.3cm}
       $\sin(\varphi) \leq \varphi \leq \tan(\varphi) = \bruch{\sin(\varphi)}{\cos(\varphi)}$
       \\[0.3cm]
-      Division dieser Gleichung durch $\sin(\varphi)$ liefert
+      Division dieser Ungleichung durch $\sin(\varphi)$ liefert
       \\[0.3cm]
       \hspace*{1.3cm}
       $1 \leq \bruch{\varphi}{\sin(\varphi)} \leq \bruch{1}{\cos(\varphi)}$
@@ -495,7 +495,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       einfacher, wenn wir von den Gleichungen
       \\[0.3cm]
       \hspace*{1.3cm}
-      $\cos(x) = \sin\bigl(\frac{\pi}{2}- x\bigr)$ \quad und \quad $\cos(\frac{\pi}{2}- x\bigr) = \sin(x)$
+      $\cos(x) = \sin\bigl(\frac{\pi}{2}- x\bigr)$ \quad und \quad $\cos\bigl(\frac{\pi}{2}- x\bigr) = \sin(x)$
       \\[0.3cm]
       ausgehen und die Ketten-Regel verwenden. Es ergibt sich
       \\[0.3cm]
@@ -522,7 +522,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       $
 \item Die Ableitung der Arcus-Tangens-Funktion kann nun mit demselben Trick berechnet werden,
       den wir schon bei der Berechnung der Ableitung des Logarithmus benutzt haben.
-      Wir gehen diesmal von der Gleichungen 
+      Wir gehen diesmal von der Gleichung 
       \\[0.2cm]
       \hspace*{1.3cm}
       $\arctan\bigl(\tan(x)\bigr) = x$
@@ -608,7 +608,7 @@ $\ds \df{} \csc(x) = -\csc(x) \cdot \cot(x)$.
 \item Es sei $p \in \mathbb{Z}$ und $q \in \mathbb{N}^*$.  Überlegen Sie, was die Ableitung der Funktion
       \\[0.2cm]
       \hspace*{1.3cm}
-      $\ds x \mapsto x^{\normalsize\frac{p}{q}}$
+      $\ds x \mapsto x^{\frac{p}{q}}$
       \\[0.2cm]
       ist und beweisen Sie Ihre Behauptung.
 
@@ -642,7 +642,7 @@ Maximum, wenn
 $\forall x \in D: f(x) \leq f(\bar{x})$
 \\[0.2cm]
 gilt.  Natürlich ist jedes globale Maximum auch ein lokales Maximum, aber die Umkehrung
-gilt im allgemeinen nicht.  Der nächste Satz liefert ein notwendiges Kriterium für das
+gilt im Allgemeinen nicht.  Der nächste Satz liefert ein notwendiges Kriterium für das
 Auftreten eines lokalen Maximums.
 
 \begin{Satz}[\href{http://en.wikipedia.org/wiki/Fermat}{Pierre de Fermat}, 160?--1665] 
@@ -727,7 +727,7 @@ $D$ liegt, es muss also ein $\varepsilon > 0$ geben, so dass $U_\varepsilon(\bar
 Analog zur Definition eines lokalen Maximums kann auch der Begriff eines \emph{lokalen Minimums}
 definiert werden.  Auch in einem lokalen Minimum $\bar{x}$ einer Funktion $f$ hat die Ableitung den Wert 0.  
 Um dies einzusehen, können wir die Funktion
-$g := \bigl(x \mapsto -f(x)\bigr)$ betrachten, denn die Funktion hat genau dann an der Stelle $\bar{x}$ ein
+$g := \bigl(x \mapsto -f(x)\bigr)$ betrachten, denn die Funktion $g$ hat genau dann an der Stelle $\bar{x}$ ein
 lokales Maximum, wenn die Funktion $f$ dort ein lokales Minimum hat. \eox
 
 \begin{Satz}
@@ -747,7 +747,7 @@ Wir müssen darauf verzichten, den Beweis auszuführen, denn dazu müssten wir z
 \href{https://de.wikipedia.org/wiki/Satz_von_Bolzano-Weierstraß}{Bolzano-Weierstraß} beweisen.  Das würde 
 uns zu lange aufhalten.
 
-\begin{Satz}[\href{http://en.wikipedia.org/wiki/Michel_Rolle}{Michel Rolle}, \label{satz:rolle} 1652 -- 1719]
+\begin{Satz}[\href{http://en.wikipedia.org/wiki/Michel_Rolle}{Michel Rolle}, \label{satz:rolle} 1652--1719]
   Ist die Funktion \mbox{$f:[a,b]\rightarrow \mathbb{R}$} differenzierbar und gilt außer\-dem $f(a) = f(b)$, dann gibt es ein
   $\bar{x} \in (a,b)$, so dass gilt 
   \\[0.3cm]
@@ -808,7 +808,7 @@ $h$ die Höhe der Konservendose bezeichnet.  Die Oberfläche der Konservendose i
 $O = 2 \cdot \pi \cdot r^2 + 2 \cdot \pi \cdot r \cdot h$
 \\[0.2cm]
 gegeben.  Nehmen Sie an, dass Sie eine Konservendose so konstruieren sollen, dass die Oberfläche
-dieser Konservendose bei einem fest vorgegebenem Volumen $V_0$  minimal wird.  Berechnen Sie das
+dieser Konservendose bei einem fest vorgegebenen Volumen $V_0$  minimal wird.  Berechnen Sie das
 Verhältnis $\ds\frac{\;h\;}{r}$ der Höhe $h$ zum Radius $r$ für eine solche Dose.  \eox
 
 \exercise
@@ -831,7 +831,7 @@ Berechnen Sie das Maximum und das Minimum der Funktion $x \mapsto x - |x^2 + 2 \
 Da die Funktion $f$ nach Voraussetzung differenzierbar ist, ist auch die Funktion $g$ differenzierbar und es gilt 
 \\[0.3cm]
 \hspace*{1.3cm}
-$g(a) = f(a) - f(a) - \bruch{f(b) - f(a)}{b-a}\cdot (a-a) =0$.
+$g(a) = f(a) - f(a) - \bruch{f(b) - f(a)}{b-a}\cdot (a-a) =0$
 \\[0.0cm]
 und
 \\[0.0cm]
@@ -857,7 +857,7 @@ $
 
 Abbildung \ref{fig:mean-value-theorem} zeigt die geometrische Bedeutung des
 Mittelwert-Satzes:  Es gibt einen Punkt $c$, so dass die Tangente an die Funktion $f$ im Punkt
-$\langle c, f(c)\rangle$ die dieselbe Steigung hat wie die Sekante, die durch die Punkte
+$\langle c, f(c)\rangle$ dieselbe Steigung hat wie die Sekante, die durch die Punkte
 $\langle a,f(a) \rangle$ und $\langle b,f(b) \rangle$  geht. 
       \begin{figure}[!h]
         \centering
@@ -950,7 +950,7 @@ zur Berechnung von Grenzwerten benutzt.
 
 \noindent
 \textbf{Beweis}: 
-Da die Funktion $f$ und $g$ im Punkt $c$ differenzierbar sind, gibt es Funktionen $r_1(h)$
+Da die Funktionen $f$ und $g$ im Punkt $c$ differenzierbar sind, gibt es Funktionen $r_1(h)$
 und $r_2(h)$, so dass gilt:
 \begin{enumerate}
 \item $f(c+h) = f(c) + h\cdot f'(c) + r_1(h)$ \quad mit $\lim\limits_{h \rightarrow 0} \bruch{r_1(h)}{h} = 0$.
@@ -1127,7 +1127,7 @@ den Beweis in zwei Teile auf.
       \\[0.3cm]
       \hspace*{1.3cm} $\bruch{f(x+h) - f(x)}{h} \geq 0$.
       \\[0.3cm]
-      Da die Ableitung $f'(x)$ als Grenzwert des Differenzen-Quotient für $h$ gegen $0$ definiert ist, muss
+      Da die Ableitung $f'(x)$ als Grenzwert des Differenzen-Quotienten für $h$ gegen $0$ definiert ist, muss
       $f'(x) \geq 0$  gelten.
 \item[``$\Leftarrow$'':] Wir nehmen nun an, dass für alle $x\in D$ die Ungleichung $f'(x) \geq 0$ gilt und
       zeigen, dass $f$ dann monoton steigend ist.  Diesen Beweis führen wir indirekt.
@@ -1177,7 +1177,7 @@ Satzes nicht umkehren lässt. \eox
 \end{Definition}
 
 \noindent
-\textbf{Bemerkung}:  Der Begriff des {\blue{strengen lokalen Maximum}} lässt sich
+\textbf{Bemerkung}:  Der Begriff des {\blue{strengen lokalen Maximums}} lässt sich
 analog definieren. 
 \pagebreak
 
@@ -1198,9 +1198,9 @@ setzen und finden dann ein $\delta > 0$, so dass
 \hspace*{1.3cm}
  $\forall x \in \mathbb{R}:\bigl(
     |x - x_0| < \delta \rightarrow |f''(x) - f''(x_0)| < \varepsilon = f''(x_0)\bigr)
-$.
+$
 \\[0.2cm]
-gilt.  Subtrahieren wir $|f''(x) - f''(x_0)|$ auf beiden Seiten dieser Gleichung, so folgt, dass für
+gilt.  Subtrahieren wir $|f''(x) - f''(x_0)|$ auf beiden Seiten dieser Ungleichung, so folgt, dass für
 alle $x \in \mathbb{R}$ mit $|x - x_0| < \delta$ die Ungleichung
 \\[0.2cm]
 \hspace*{1.3cm} $f''(x_0) - |f''(x) - f''(x_0)| > 0$
@@ -1249,7 +1249,7 @@ Minimum im Punkt $x_0$ haben. \qed
 \textbf{Bemerkung}: Falls für die Funktion $f$ die Bedingung
 \\[0.2cm]
 \hspace*{1.3cm}
-$f'(x_0) = 0 \wedge f''(x_0) < 0$.
+$f'(x_0) = 0 \wedge f''(x_0) < 0$
 \\[0.2cm]
 erfüllt ist, dann hat die Funktion an der Stelle $x_0$ ein strenges lokales Maximum. \eox
 
@@ -1265,9 +1265,9 @@ $
 \\[0.2cm]
 gilt.  Geometrisch bedeutet dies, dass die Funktionswerte der Funktion $f$  unterhalb
 der Sekante durch die Punkte 
-$\bigl\langle x_1, f(x_1) \bigl\rangle$ und $\bigl\langle x_2, f(x_2) \bigl\rangle$
+$\bigl\langle x_1, f(x_1) \bigr\rangle$ und $\bigl\langle x_2, f(x_2) \bigr\rangle$
 liegen.  Abbildung \ref{fig:convex.eps} auf Seite \pageref{fig:convex.eps} zeigt dies anschaulich: 
-In dem Intervall $(x_1,x_2)$ liegen die Werte der Funktion $f$ unterhalb der Gerade $g$, die durch die beiden Punkte 
+In dem Intervall $(x_1,x_2)$ liegen die Werte der Funktion $f$ unterhalb der Geraden $g$, die durch die beiden Punkte 
 $\langle x_1, f(x_1)\rangle$ und $\langle x_2, f(x_2)\rangle$ geht.  Die Gleichung dieser Geraden
 ist 
 \\[0.2cm]
@@ -1321,7 +1321,7 @@ $
 \\[0.2cm]
 gilt.  Hier liegen die Funktionswerte der Funktion $f$ also oberhalb 
 der Sekante durch die Punkte 
-$\bigl\langle x_1, f(x_1) \bigl\rangle$ und $\bigl\langle x_2, f(x_2) \bigl\rangle$.
+$\bigl\langle x_1, f(x_1) \bigr\rangle$ und $\bigl\langle x_2, f(x_2) \bigr\rangle$.
 \\[0.2cm]
 Abbildung \ref{fig:concav.eps} auf Seite \pageref{fig:concav.eps} zeigt eine konkave Funktion $f$
 zusammen mit einer Sekante $g$.  
@@ -1428,10 +1428,10 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
   \hspace*{1.3cm}
   $g(x_1) < g(x_0)$ \quad und \quad  $g(x_2) < g(x_0)$
   \\[0.2cm]
-  gilt. Multiplizieren wir diese beiden Gleichungen mit $\frac{1}{2}$ und addieren sie, so ergibt sich
+  gilt. Multiplizieren wir diese beiden Ungleichungen mit $\frac{1}{2}$ und addieren sie, so ergibt sich
   \\[0.2cm]
   \hspace*{1.3cm}
-  $\frac{1}{2} \cdot g(x_1) + \frac{1}{2} \cdot g(x_2) < g(x_0)$ .
+  $\frac{1}{2} \cdot g(x_1) + \frac{1}{2} \cdot g(x_2) < g(x_0)$.
   \\[0.2cm]
   Diese Ungleichung steht aber im Widerspruch zur Ungleichung (\ref{eq:konvex2}).
 \item[``$\Leftarrow$'':]  Es seien $x_1$, $x_2$ und $t \in [0,1]$ gegeben.  O.B.d.A. sei weiter
@@ -1469,7 +1469,7 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
   \hspace*{1.3cm}
   $t \cdot \bigl(f(x_0) - f(x_1)\bigr) \leq (1 - t) \cdot \bigl(f(x_2) - f(x_0)\bigr)$.
   \\[0.2cm]
-  Addieren wir auf beiden Seiten der Gleichung $(1 - t) \cdot f(x_0)$ und $t \cdot f(x_1)$
+  Addieren wir auf beiden Seiten der Ungleichung $(1 - t) \cdot f(x_0)$ und $t \cdot f(x_1)$
   und setzen dann noch für $x_0$ den Wert $t \cdot x_1 + (1-t)\cdot x_2$ ein, so erhalten wir
   die Ungleichung
   \\[0.2cm]
@@ -1510,7 +1510,7 @@ differenzierbar und gilt
 \hspace*{1.3cm}
 $f'(x) = 0$ \quad für alle $x \in \mathbb{R}$
 \\[0.2cm]
-so ist die Funktion $f$ konstant:  Es gibt dann ein $c \in \mathbb{R}$ so dass
+so ist die Funktion $f$ konstant:  Es gibt dann ein $c \in \mathbb{R}$, so dass
 \\[0.2cm]
 \hspace*{1.3cm}
 $f(x) = c$ \quad für alle $x \in \mathbb{R}$ ist.
@@ -1543,7 +1543,7 @@ Multiplikation dieser Gleichung mit $x_2 - x_1$ liefert die Gleichung
 $0 = f(x_2) - f(x_1)$
 \\[0.2cm]
 und daraus folgt sofort $f(x_1) = f(x_2)$.  Damit ist gezeigt, dass die Funktion $f$ für alle
-Argumente den selben Wert liefert und also konstant ist. \qed
+Argumente denselben Wert liefert und also konstant ist. \qed
 
 \exercise
 Zeigen Sie: Ist die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ zweimal differenzierbar und gilt
@@ -1622,7 +1622,7 @@ dann erhalten wir die Gleichung
 \hspace*{1.3cm}
 $f(x) = c \cdot \exp(\lambda \cdot x)$.  \qed
 
-Aus dem letzten Satz können wir nun die Funktional-Gleichung der Exponential-Funktion folgern.
+Aus dem letzten Lemma können wir nun die Funktional-Gleichung der Exponential-Funktion folgern.
 \begin{Satz}[Funktional-Gleichung der Exponential-Funktion]
   Für alle $x,y \in \mathbb{R}$ gilt 
   \\[0.2cm]
@@ -1631,7 +1631,7 @@ Aus dem letzten Satz können wir nun die Funktional-Gleichung der Exponential-Fu
 \end{Satz}
 
 \proof
-Für ein gegebenes, festes $y \in \mathbb{R}$ definieren wir die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$
+Für ein gegebenes, festes $y \in \mathbb{R}$ definieren wir die Funktion $f_y:\mathbb{R} \rightarrow \mathbb{R}$
 durch  
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1689,7 +1689,7 @@ gilt, denn wenn $m = -n$ mit $n \in \mathbb{N}^*$ ist, haben wir
 $\ds \mathrm{e}^m = \mathrm{e}^{-n} = \bruch{1}{\mathrm{e}^n} = \bruch{1}{\exp(n)} = \exp(-n) = \exp(m)$.
 \\[0.2cm]
 Ist nun $\ds\frac{p}{q} \in \mathbb{Q}$, wobei $p \in \mathbb{Z}$ und $q \in \mathbb{N}^*$ gilt, so haben wir 
-nach dem bisher gezeigten
+nach dem bisher Gezeigten
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds \mathrm{e}^p = \exp(p)$.
@@ -1697,7 +1697,7 @@ $\ds \mathrm{e}^p = \exp(p)$.
 Ziehen wir hier die $q$-te Wurzel, so haben wir
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds \mathrm{e}^{\bruchs{p}{q}} = \sqrt[\textstyle q]{\exp(p)} = \exp\left(\bruch{p}{q}\right)$,
+$\ds \mathrm{e}^{\bruchs{p}{q}} = \sqrt[\textstyle q]{\exp(p)} = \exp\left(\bruch{p}{q}\right)$
 \\[0.2cm]
 gezeigt, denn es gilt
 \\[0.2cm]

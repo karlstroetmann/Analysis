@@ -15,7 +15,7 @@ Verfahren ist gemeinsam, dass zwei verschiedene Arten von Fehlern auftreten:
       \\[0.2cm]
       berechnen, so können wir auf dem Rechner diese Summe nicht gegen unendlich laufen
       lassen, sondern müssen die Summe nach endlich vielen Gliedern abbrechen, wir berechnen
-      also als Approximation für $\mathrm{e}$ eine Reihe der Form
+      also als Approximation für $\mathrm{e}$ eine Partial-Summe der Form
       \\[0.2cm]
       \hspace*{1.3cm}
       $\ds s_n := \sum\limits_{k=0}^n \bruch{1}{k!}$ 
@@ -25,7 +25,7 @@ Verfahren ist gemeinsam, dass zwei verschiedene Arten von Fehlern auftreten:
       \hspace*{1.3cm}
       $\ds \mathrm{e} - s_n = \sum\limits_{k=n+1}^\infty \bruch{1}{k!}$ 
       \\[0.2cm]
-      unterhalb einer vorgegeben Schranke bleibt.
+      unterhalb einer vorgegebenen Schranke bleibt.
 \item Zusätzlich zum Approximations-Fehler gibt es noch die \blue{Rundungsfehler}, die im Laufe der Rechnung 
       entstehen.  Diese Rundungsfehler haben ihre Ursache darin, dass Fließkomma-Zahlen auf dem Rechner
       mit einer vorgegebenen Genauigkeit dargestellt werden.  Rechnen wir in der Sprache \textsl{Java}
@@ -101,7 +101,7 @@ $\ds 16.0 + \frac{1}{n}$
 so nahe bei $16$ liegt, dass sie auf den Wert $16$ abgerundet wird.  Um diesen Effekt näher
 zu beschreiben, definiert man für einen vorgegebenen Rechner die sogenannte
 \blue{Maschinen-Konstante} $\mathtt{eps}$ als die kleinste positive Zahl, die, wenn sie auf diesem Rechner zu
-$1$ addiert wird, eine Ergebnis größer als 1 ergibt.  Die formale Definition lautet
+$1$ addiert wird, ein Ergebnis größer als 1 ergibt.  Die formale Definition lautet
 \\[0.2cm]
 \hspace*{1.3cm}
 $\mathtt{eps} := \min\bigl( \{ x \in \mathbb{R} \mid x > 0 \wedge 1 \oplus x > 1 \} \bigr)$.
@@ -160,8 +160,8 @@ Bei modernen Rechnern, die den \textsc{Ieee}-Standard 754 implementieren, könne
 der relative Rundungsfehler bei der Ausführung 
 einer  Grundrechenoperation durch die Maschinen-Konstante $\mathtt{eps}$ beschränkt ist.
 
-Leider muss die Vorlesung aus Zeitgründen an dieser Stelle enden.  Der interessierten Leser sei daher
-auf die Literatur, insbesondere den Artikel von Goldberg \cite{goldberg:91} verwiesen. 
+Leider muss die Vorlesung aus Zeitgründen an dieser Stelle enden.  Der interessierte Leser sei daher
+auf die Literatur, insbesondere den Artikel von Goldberg \cite{goldberg:91}, verwiesen. 
 
 %%% Local Variables: 
 %%% mode: latex

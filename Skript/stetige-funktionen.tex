@@ -128,7 +128,7 @@ vertauschbar ist.  F\"ur eine konvergente Folge $\folge{x_n}$ und eine stetige F
 \item Das letzte Beispiel l\"asst sich verallgemeinern: Die Funktionen
       $f:\mathbb{R} \rightarrow \mathbb{R}$ und $g:\mathbb{R} \rightarrow \mathbb{R}$
       seien im Punkt $\widehat{x}$ stetig.  Dann ist auch die Funktion
-      $h: \mathbb{R} \rightarrow \mathbb{R}$ die durch $h(x) := f(x) \cdot g(x)$
+      $h: \mathbb{R} \rightarrow \mathbb{R}$, die durch $h(x) := f(x) \cdot g(x)$
       definiert ist, stetig.  Denn sei $\folge{x_n}$ eine Folge, die gegen $\widehat{x}$
       konvergiert.  Dann gilt
       \\[0.2cm]
@@ -327,7 +327,7 @@ an der Stelle $\bar{x}$ den Grenzwert $\lambda$ hat, wenn
 \hspace*{1.3cm}
 $\forall \varepsilon\in\mathbb{R}_+^*: \exists\delta\in\mathbb{R}_+^*: \forall x\in D:\bigl(|x-\bar{x}|<\delta \rightarrow |f(x) - \lambda| < \varepsilon\bigr)$
 \\[0.2cm]
-gilt.  Genau wie die $\varepsilon$-$\delta$ Definition der Stetigkeit \"aquivalent ist zu dem
+gilt.  Genau wie die $\varepsilon$-$\delta$-Definition der Stetigkeit \"aquivalent ist zu dem
 Stetigkeits-Begriff, den wir mit Hilfe von Folgen definiert haben, ist auch die
 $\varepsilon$-$\delta$-Definition des Grenzwerts \"aquivalent zu der Definition des
 \href{http://de.wikipedia.org/wiki/Grenzwert_(Funktion)}{Grenzwerts}, die wir 
@@ -371,10 +371,10 @@ $f(b) \geq 0$.  Dann gibt es ein $x_0 \in [a,b]$, so dass $f(x_0) = 0$ ist.
 \noindent
 \textbf{Beweis}: Wir geben ein Verfahren an, mit dem eine Nullstelle berechnet werden kann
 und weisen dann nach, dass der von diesem Verfahren gelieferte Wert tats\"achlich eine
-Nullstelle der Funktion ist.  Das Verfahren, dass wir vorstellen werden, wird in der
+Nullstelle der Funktion ist.  Das Verfahren, das wir vorstellen werden, wird in der
 Literatur als \blue{Verfahren der Intervall-Halbierung} oder auch als
 \href{http://en.wikipedia.org/wiki/Bisection_method}{Bisektions-Verfahren} bezeichnet.  
-Das Verfahren folgt dem Paradigma ``\blue{Teile und Herrsche}''.  Im Englischen werden solche
+Das Verfahren folgt dem Paradigma ``\blue{Teile und herrsche}''.  Im Englischen werden solche
 Verfahren als
 ``\href{http://en.wikipedia.org/wiki/Divide_and_conquer_algorithms}{divide and conquer algorithms}''
 bezeichnet.
@@ -450,7 +450,7 @@ ist am wenigsten offensichtlich.
       \end{enumerate}
       Damit ist die Behauptung in beiden F\"allen bewiesen.
 \end{enumerate}
-Aus den Behauptungen 3., 4., und 5.~folgt, dass die Folge $\folge{b_n}$ durch $a$ nach unten
+Aus den Behauptungen 3., 4.~und 5.~folgt, dass die Folge $\folge{b_n}$ durch $a$ nach unten
 beschr\"ankt ist, denn es gilt
 \\[0.2cm]
 \hspace*{1.3cm} $a = a_1 \leq \cdots \leq a_{n-1} \leq a_n \leq b_n$, \quad
@@ -487,7 +487,7 @@ also gilt $\widehat{b} = \widehat{a}$. Da die Funktion $f$ stetig ist, gilt
 \hspace*{1.3cm}
 $\lim\limits_{n\rightarrow\infty} f(a_n) = f\left(\lim\limits_{n\rightarrow\infty} a_n\right) = f(\widehat{a})$.
 \\[0.31cm]
-Weil $f(a_n) \leq 0$ ist f\"ur alle $n\in\mathbb{N}$ folgt dann sofort
+Weil $f(a_n) \leq 0$ f\"ur alle $n\in\mathbb{N}$ gilt, folgt dann sofort
 \\[0.2cm]
 \hspace*{1.3cm}
 $f(\widehat{a}) \leq 0$.
@@ -536,7 +536,7 @@ definieren.  Dann haben wir
 \hspace*{1.3cm}
 $g(a) = f(a) - c \leq 0$ \quad und \quad $g(b) = f(b) - c \geq 0$
 \\[0.2cm]
-und wir k\"onnen auf die Funktion $g$ den von uns bewiesen Zwischenwert-Satz anwenden.  Damit finden
+und wir k\"onnen auf die Funktion $g$ den von uns bewiesenen Zwischenwert-Satz anwenden.  Damit finden wir
 eine Zahl $\bar{x} \in [a,b]$, f\"ur die $g(\bar{x}) = 0$ gilt.  Also haben wir
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -622,7 +622,7 @@ Folgen zu speichern.  Es reicht, die Werte $a_n$ und $b_n$ in den Variablen \tex
 \texttt{b} abzulegen. 
 
 Wenn wir dieses Verfahren einsetzen
-wollen um in einem vorgegeben Intervall nach einer Nullstelle zu suchen, so k\"onnen wir im
+wollen, um in einem vorgegebenen Intervall nach einer Nullstelle zu suchen, so k\"onnen wir im
 Voraus berechnen, wie viele Iterationen zur Erzielung einer geforderten Genauigkeit
 ben\"otigt werden:  Soll die Nullstelle mit einer Genauigkeit von $\varepsilon$ bestimmt
 werden, so muss die Zahl $n$ der Iterationen so gew\"ahlt werden, dass 
@@ -648,9 +648,9 @@ Wollen wir beispielsweise die Nullstelle der Funktion $x \mapsto x - \cos(x)$ im
 $[0,1]$ auf eine Genauigkeit von $\varepsilon = 10^{-9}$ bestimmen, so finden wir
 \\[0.2cm]
 \hspace*{1.3cm}
-$n \geq \bruch{\ln\bigl(10^{9}\bigr)}{\ln(2)} + 1 = 9 \cdot \bruch{\ln(10)}{\ln(2)} + 1 \approx 30.89735286$,
+$n \geq \bruch{\ln\bigl(10^{9}\bigr)}{\ln(2)} + 1 = 9 \cdot \bruch{\ln(10)}{\ln(2)} + 1 \approx 30.89735286$.
 \\[0.2cm]
-Damit ist klar, dass wir 31 Iterationen des Verfahrens ben\"otigen um die geforderte
+Damit ist klar, dass wir 31 Iterationen des Verfahrens ben\"otigen, um die geforderte
 Genauigkeit zu erreichen.  Tabelle \ref{tab:bisection} zeigt die Werte, die $a_n$ und
 $b_n$ bei der L\"osung der Gleichung $x - \cos(x) = 0$ beim Intervall-Halbierungs-Verfahren
 annehmen. Nach 30 Iterationen weichen die Intervall-Grenzen $a_n$ und $b_n$ um weniger als
@@ -741,14 +741,14 @@ $\ds c = \frac{1}{2} \cdot (a + b)$.
 \\[0.2cm]
 Bei dieser Formel werden die Betr\"age der Funktionswerte von $f$ an den Stellen $a$ und $b$ \"uberhaupt
 nicht ber\"ucksichtigt.  Es liegt nahe, die Betr\"age der Funktionswerte in die Formel mit einflie{\ss}en zu
-lassen, denn wenn beispielsweise $|f(a)|$ wesentlich kleiner $|f(b)|$ ist, dann ist zu
+lassen, denn wenn beispielsweise $|f(a)|$ wesentlich kleiner als $|f(b)|$ ist, dann ist zu
 vermuten, dass die Nullstelle von $f$ n\"aher an $a$ als an $b$ liegt.
 
  Betrachten wir beispielsweise die Tabelle \ref{tab:bisection}, so sehen wir, dass
-in dem 24-ten Iterations-Schritt die Funktion $x \mapsto x - \cos(x)$ an der rechten
+in dem 24.~Iterations-Schritt die Funktion $x \mapsto x - \cos(x)$ an der rechten
 Intervall-Grenze $b_n$ den Wert $\approx 7.7 \cdot 10^{-9}$ hat, w\"ahrend die Funktion an der
 linken Intervall-Grenze $a_n$ den Wert $-9.2 \cdot 10^{-8}$ hat.  Der Betrag dieses Wertes ist
-mehr als 10 mal so gro{\ss} wie der Wert an der rechten Intervall-Grenze.  Folglich liegt es
+mehr als 10-mal so gro{\ss} wie der Wert an der rechten Intervall-Grenze.  Folglich liegt es
 nahe zu vermuten, dass die Nullstelle n\"aher an der rechten Intervall-Grenze liegt als an
 der linken.  Die weitere Berechnung best\"atigt diese Vermutung auch, denn die rechte
 Intervall-Grenze \"andert sich bei den n\"achsten drei Iterationen nicht.  Wie k\"onnen wir
@@ -779,7 +779,7 @@ die Gleichung
 Analog erhalten wir die Gleichung
 \begin{equation}
   \label{eq:null1}
-  f(b) = \alpha \cdot b + \beta
+  f(b) = \alpha \cdot b + \beta,
 \end{equation}
 wenn wir f\"ur $x$ den Wert $b$ und f\"ur $g(x)$ den Wert $f(b)$ einsetzen.  Somit haben wir zwei
 Gleichungen f\"ur die beiden Unbekannten $\alpha$ und $\beta$.  Um diese Unbekannten zu bestimmen,
@@ -788,7 +788,7 @@ subtrahieren wir die beiden Gleichungen voneinander.  Dann verschwindet die Unbe
 \hspace*{1.3cm}
    $f(b) - f(a) = \alpha \cdot (b-a)$, \quad also \quad $\alpha = \bruch{f(b) - f(a)}{b-a}$.
 \\[0.2cm]
-Setzen wir diesen Wert f\"ur $\alpha$ in die Gleichung \ref{eq:null0} ein, so ergibt sich
+Setzen wir diesen Wert f\"ur $\alpha$ in die Gleichung (\ref{eq:null0}) ein, so ergibt sich
 \\[0.2cm]
 \hspace*{1.3cm}
   $f(a) = \bruch{f(b) - f(a)}{b-a} \cdot a + \beta$.
@@ -826,7 +826,7 @@ als Schnittpunkt der Geraden mit der $x$-Achse.
 \begin{figure}[!h]
   \centering
    \epsfig{file=Figures/regula-falsi.eps,scale=1.0}
-   \caption{Die Regula-Falsi zur Nullstellen-Bestimmung.}
+   \caption{Die Regula Falsi zur Nullstellen-Bestimmung.}
   \label{fig:regula-falsi}
 \end{figure}
 
@@ -921,10 +921,10 @@ Bisektions-Verfahrens.  Es gibt eigentlich nur zwei wesentliche Unterschiede:
 
 Tabelle \ref{tab:regula-falsi} zeigt die ersten 12 Iterations-Schritte, wenn die Regula Falsi
 zur Berechnung der Nullstelle von $x  - \cos(x)$ eingesetzt wird.  Wir sehen,
-dass wir bereits im 9-ten Schritt dieselbe Genauigkeit erreicht haben, f\"ur die wir mit
+dass wir bereits im 9.~Schritt dieselbe Genauigkeit erreicht haben, f\"ur die wir mit
 dem Bisektions-Verfahren 30 Schritte ben\"otigt haben.  Wir sehen auch, dass die rechte
 Intervall-Grenze immer konstant bleibt.  Es sieht so aus, als ob wir mit der Regula Falsi
-ein Verfahren gefunden h\"atten, dass dem Bisektions-Verfahren \"uberlegen w\"are.  Die n\"achste Aufgabe
+ein Verfahren gefunden h\"atten, das dem Bisektions-Verfahren \"uberlegen w\"are.  Die n\"achste Aufgabe
 zeigt Ihnen jedoch, dass dem Verfahren eine ganz wichtige Eigenschaft fehlt, die das
 Bisektions-Verfahren besitzt:  
 \\[0.2cm]
@@ -1015,7 +1015,7 @@ $b_n$ konstant ist, es gilt $b_n = 10$.
       \hspace*{1.3cm}
       $f(a_n) \leq f(n \cdot 10^{-3}) = n^4 \cdot 10^{-12} - 1$
       \\[0.2cm]
-      Wenden wir daher f\"ur $a_n' = n \cdot 10^{-3}$ und $b_n=10$ die Regula Falsi an um eine
+      Wenden wir daher f\"ur $a_n' = n \cdot 10^{-3}$ und $b_n=10$ die Regula Falsi an, um eine
       N\"aherung $c_n'$ f\"ur die Nullstelle von $f$ zu berechnen, so wird
       $c_n'$ gr\"o{\ss}er sein als der wahre Wert von $c_n$, der in dem Algorithmus tats\"achlich auftritt.
       Es gilt:
@@ -1066,17 +1066,17 @@ Bestimmung der Nullstelle der Funktion
 $x \mapsto x - \cos(x)$ 
 \\[0.2cm]
 der Fall.  Eine
-M\"oglichkeit, dieses Problem zu umgehen besteht darin, dass wir anstatt eine Folge von
+M\"oglichkeit, dieses Problem zu umgehen, besteht darin, dass wir anstatt eine Folge von
 Intervallen $\folge{[a_n, b_n]}$ zu bilden, einfach nur eine Folge von Punkten
 $\folge{x_n}$ konstruieren.  Den Punkt $x_{n+1}$ bestimmen wir, indem wir durch die Punkte
 $x_{n}$ und $x_{n-1}$ eine Gerade legen und dann $x_n$ als den Schnittpunkt dieser Geraden
-mit der $x$-Achse bestimmen.  Das f\"uhrt auf dieselbe Formel wie bei der Regula-Falsi, wir
+mit der $x$-Achse bestimmen.  Das f\"uhrt auf dieselbe Formel wie bei der Regula Falsi, wir
 setzen n\"amlich
 \\[0.2cm]
 \hspace*{1.3cm}
 $x_{n+1} := \bruch{f(x_{n}) \cdot x_{n-1} - f(x_{n-1}) \cdot x_n}{f(x_{n}) - f(x_{n-1})}$.
 \\[0.2cm]
-Dann brauchen wir nur noch zwei Startwerte $x_1$ und $x_2$ und die Rechnung kann los gehen.
+Dann brauchen wir nur noch zwei Startwerte $x_1$ und $x_2$ und die Rechnung kann losgehen.
 Abbildung \ref{fig:secant.stlx} zeigt eine Implementierung des Sekanten-Verfahrens in
 \textsc{SetlX}.  Testen wir dieses Programm mit der Funktion $x \mapsto x - \cos(x)$, so
 erhalten wir die in Tabelle \ref{tab:secant-method} gezeigten Werte.
@@ -1188,7 +1188,7 @@ gezeigten Werte.
 
 \subsection{Das Illinois-Verfahren}
 Von den bisher vorgestellten Verfahren ist nur das Bisektions-Verfahren wirklich robust.
-Bei der Regula-Falsi ist das Problem, dass eine Intervall-Grenze stehen bleiben kann. Am
+Bei der Regula Falsi ist das Problem, dass eine Intervall-Grenze stehen bleiben kann. Am
 Beispiel der Funktion
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1212,7 +1212,7 @@ Definition der Folgen $\folge{a_n}$ und $\folge{b_n}$:
 \item[I.A.:] $n=1$.  Wir setzen 
              \\[0.2cm]
              \hspace*{1.3cm}
-             $a_1 := a$, \quad $b_1 := b$, \quad $\alpha_1 := 1$, \quad und \quad $\beta_1 := 1$.
+             $a_1 := a$, \quad $b_1 := b$, \quad $\alpha_1 := 1$ \quad und \quad $\beta_1 := 1$.
              \\[0.2cm]
              Die Werte $\alpha_1$ und $\beta_1$ sind dabei Gewichtungs-Faktoren, die wir sp\"ater ben\"otigen.
 \item[I.S.:] $n \mapsto n+1$.  Wir definieren \"ahnlich wie bei der Regula Falsi den Wert $c_n$ als \\[0.2cm]
