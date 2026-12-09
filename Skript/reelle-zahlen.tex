@@ -4,8 +4,41 @@ Bevor wir mit der eigentlichen Analysis beginnen,  müssen wir klären, was gena
 reicht es nicht, mit den rationalen Zahlen zu arbeiten.  Das liegt daran, dass die Diagonale eines
 Quadrats der Seitenlänge 1 nach dem 
 \href{http://de.wikipedia.org/wiki/Satz_des_Pythagoras}{Satz des Pythagoras} die Länge $\sqrt{2}$ hat.
-Wir hatten im ersten Semester aber gesehen, dass es keine rationale Zahl $r$ gibt,
-so dass $r^2 = 2$ ist, denn die Zahl $\sqrt{2}$ ist irrational.  Folglich reichen die rationalen Zahlen für die Geometrie
+Die Zahl $\sqrt{2}$ ist aber keine rationale Zahl, wie der folgende Satz zeigt.
+
+\begin{Satz} \label{satz:sqrt2}
+  Es gibt keine rationale Zahl $r$, für die $r^2 = 2$ gilt.
+\end{Satz}
+
+\proof
+Wir führen den Beweis indirekt und nehmen an, dass es eine rationale Zahl $r$ mit $r^2 = 2$ gibt.  Wegen
+$(-r)^2 = r^2$ dürfen wir $r > 0$ annehmen.  Dann gibt es natürliche Zahlen $p$ und $q$ mit $q \not= 0$, so dass
+\\[0.2cm]
+\hspace*{1.3cm}
+$r = \bruch{p}{q}$
+\\[0.2cm]
+gilt, wobei wir den Bruch so weit gekürzt haben, dass $p$ und $q$ nicht beide gerade sind.  Aus $r^2 = 2$ folgt
+\\[0.2cm]
+\hspace*{1.3cm}
+$p^2 = 2 \cdot q^2$.
+\\[0.2cm]
+Also ist $p^2$ eine gerade Zahl.  Dann muss auch $p$ gerade sein, denn das Quadrat einer ungeraden Zahl
+$2 \cdot k + 1$ ist wegen
+\\[0.2cm]
+\hspace*{1.3cm}
+$(2 \cdot k + 1)^2 = 2 \cdot (2 \cdot k^2 + 2 \cdot k) + 1$
+\\[0.2cm]
+ungerade.  Folglich gibt es eine natürliche Zahl $k$ mit $p = 2 \cdot k$.  Setzen wir dies in die Gleichung
+$p^2 = 2 \cdot q^2$ ein, so erhalten wir $4 \cdot k^2 = 2 \cdot q^2$, also
+\\[0.2cm]
+\hspace*{1.3cm}
+$q^2 = 2 \cdot k^2$.
+\\[0.2cm]
+Genau wie oben folgt daraus, dass auch $q$ gerade ist.  Damit sind $p$ und $q$ beide gerade, was im
+Widerspruch zur Wahl von $p$ und $q$ steht. \qed
+
+\noindent
+Folglich reichen die rationalen Zahlen für die Geometrie
 nicht aus.  Es gibt mehrere Wege, die Menge $\mathbb{R}$ der reellen Zahlen so zu konstruieren, dass die Gleichung 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -49,14 +82,14 @@ reellen Zahlen ist philosophisch unbefriedigend, denn dabei bleiben zwei Fragen 
 \end{enumerate}
 Wir werden im zweiten Abschnitt zeigen, wie sich die reellen Zahlen aus den rationalen Zahlen mit
 Hilfe von \href{https://de.wikipedia.org/wiki/Dedekindscher_Schnitt}{\emph{Dedekind-Schnitten}}
-erzeugen lassen.  Da diese Konstruktion jedoch technisch aufwendig ist, werden wir diesen Abschnitt
-im Rahmen der Vorlesung aus Zeitgründen nicht in voller Länge diskutieren.  Die dort
-präsentierten Details sind zwar eine gute Übung zur Mengenlehre,  werden aber für den weiteren
-Verlauf der Vorlesung nicht mehr benötigt.
+erzeugen lassen.  Da diese Konstruktion jedoch technisch aufwendig ist, führen wir in diesem
+Abschnitt nicht alle Beweise im Detail aus.  Die dort
+präsentierten Details sind zwar eine gute Übung zur Mengenlehre,  werden aber im weiteren
+Verlauf des Buchs nicht mehr benötigt.
 
 
 \section{Axiomatische Charakterisierung der reellen Zahlen}
-Wir erinnern zunächst an die im ersten Semester gegebene Definition eines Körpers. 
+Wir erinnern zunächst an die aus der linearen Algebra bekannte Definition eines Körpers. 
 \begin{Definition}[Körper]
 Eine Struktur $\mathcal{K} = \langle K, 0, 1, +, \cdot \rangle$ ist ein \blue{Körper}, falls gilt:
 \begin{enumerate}
@@ -76,7 +109,7 @@ Eine Struktur $\mathcal{K} = \langle K, 0, 1, +, \cdot \rangle$ ist ein \blue{K�
         \item $\exists y \in K: y + x = 0$.
 
               Dasjenige $y \in K$, für welches $y + x = 0$ gilt, wird als das \blue{additive Inverse} von $x$ 
-              bezeichnet und ist, wie wir in der Vorlesung zur linearen Algebra gesehen haben,
+              bezeichnet und ist, wie aus der linearen Algebra bekannt ist,
               eindeutig bestimmt.  Wir schreiben das additive Inverse des Elements $x$ als $-x$. 
         \end{enumerate}
 \item $\langle K \backslash \{ 0 \}, 1, \cdot \rangle$ ist ebenfalls eine \blue{kommutative Gruppe}.
@@ -385,7 +418,7 @@ Beweisen Sie diese Behauptung.  \eox
 
 \example
 Die Struktur $\langle \mathbb{Q}, 0, 1, +, \cdot, \leq \rangle$ ist ein geordneter Körper, wenn wir
-die Operationen $+$ und $\cdot$ und die Relation $\leq$ wie im ersten Semester vorgeführt auf den rationalen Zahlen
+die Operationen $+$ und $\cdot$ und die Relation $\leq$ wie üblich auf den rationalen Zahlen
 definieren.  
 \eox
 
@@ -457,7 +490,7 @@ $s = \sup(A)$.
 \end{Definition}
 
 \remark
-Gelegentlich kommt in der Vorlesung an dieser Stelle die Frage, wie sich das Supremum zu dem Maximum verhält.
+Oft wird an dieser Stelle gefragt, wie sich das Supremum zu dem Maximum verhält.
 Falls eine Menge $M$ ein Maximum hat, dann ist dieses Maximum natürlich auch das Supremum der Menge.
 Umgekehrt gilt:  Ist das Supremum $s$ einer Menge $M$ ein Element von $M$, so ist das Supremum auch das Maximum.
 Allerdings gibt es sehr wohl Mengen, die zwar nach oben beschränkt sind, aber trotzdem kein Maximum haben.
@@ -501,8 +534,8 @@ $A := \{ r \in \mathbb{Q} \mid r^2 \leq 2 \}$
 \\[0.2cm]
 definieren, so ist die Menge $A$ nach oben beschränkt, weil die Zahl $2$ eine obere
 Schranke von $A$ ist.  Die Menge $A$ hat aber keine kleinste obere Schranke.  Anschaulich liegt das
-daran, dass die kleinste obere Schranke  der Menge $A$ die Zahl $\sqrt{2}$ ist, aber aus dem ersten
-Semester wissen wir, dass $\sqrt{2}$ keine rationale Zahl ist.  \eox
+daran, dass die kleinste obere Schranke  der Menge $A$ die Zahl $\sqrt{2}$ ist, aber nach Satz
+\ref{satz:sqrt2} ist $\sqrt{2}$ keine rationale Zahl.  \eox
 \vspace*{0.2cm}
 
 \noindent
@@ -625,7 +658,7 @@ gilt, denn die Menge
 $\ds \Bigl\{ m + \sum\limits_{i=1}^{k} b_i \cdot \frac{1}{10^{i}} \Bigm| k \in \mathbb{N} \Bigr\}$
 \\[0.2cm]
 ist offenbar durch $x$ nach oben beschränkt und es lässt sich zeigen, dass es keine 
-obere Schranke $y$ für diese Menge gibt, die  kleiner als $x$ ist.  Für den Rest der Vorlesung
+obere Schranke $y$ für diese Menge gibt, die  kleiner als $x$ ist.  Für den Rest des Buchs
 reicht es aus, wenn Sie sich die reellen Zahlen wie oben skizziert als unendliche Dezimalbrüche vorstellen.
 
 
@@ -1369,7 +1402,7 @@ solchen Fall ist $-\!A$ positiv.  Falls $A$ oder $B$ negativ ist, lautet die Def
 \end{enumerate}
 Nun müssten wir noch nachweisen, dass für die so definierte Multiplikation zusammen mit der oben definierten
 Addition die Körper-Axiome gelten.  Bei diesen Beweisen tauchen keine Ideen auf, die wir nicht schon gesehen haben.
-Daher verzichten wir aus Zeitgründen darauf, diese Beweise im Detail auszuführen und verweisen stattdessen
+Daher verzichten wir darauf, diese Beweise im Detail auszuführen und verweisen stattdessen
 auf die unten angegebene Literatur.
 \vspace*{0.3cm}
 
@@ -1379,8 +1412,8 @@ In dem Buch
 \href{http://www.fernuni-hagen.de/imperia/md/content/ausstellung/juedischemathematiker/landau.pdf}{Grundlagen der Analysis} 
 von Edmund Landau \cite{landau:1930} wird die oben skizzierte Konstruktion der reellen Zahlen im Detail beschrieben.   
 Auch das Buch ``\emph{Principles of  Mathematical Analysis}'' von Walter Rudin \cite{rudin:1976}
-diskutiert die Konstruktion der reellen Zahlen mit Hilfe von Dedekind-Mengen ausführlicher als dies in
-dem zeitlichen Rahmen meiner Vorlesung möglich ist.
+diskutiert die Konstruktion der reellen Zahlen mit Hilfe von Dedekind-Mengen ausführlicher, als dies im
+Rahmen dieses Buchs möglich ist.
 
 
 \section{Geschichte}

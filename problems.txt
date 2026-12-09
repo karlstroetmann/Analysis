@@ -4,7 +4,8 @@ Problems found while proofreading the lecture notes for the paperback
 Spelling and grammar errors have been corrected directly in the .tex files.  The files were converted
 from Latin-1 to UTF-8 (analysis.tex now uses \usepackage[utf8]{inputenc}; cs.bib was converted, too).
 The list below contains everything else: mathematical errors, inconsistencies, outdated statements and
-things that matter for a printed book.  Line numbers refer to the current (corrected) files.
+things that matter for a printed book.  Line numbers refer to the files of commit 659c10d (git show 659c10d:Skript/<file>);
+later fixes shift some lines.
 
 
 General (layout and preamble)
@@ -41,6 +42,10 @@ G8. The font shape T1/inconsolatag/m/it is missing, so italic text inside \textt
 G9. The notes are addressed to students of one course ("Ihnen", "in unserer Bibliothek", "per Discord",
     "aus Zeitgründen", "Leider muss die Vorlesung ... enden").  Decide how much of this to keep for a
     book.
+    STATUS: fixed.  Policy (agreed 2026-12-09): the text is called "Buch"; "aus Zeitgründen" etc. was
+    replaced by "in diesem Buch verzichten wir ..." or "über den Rahmen dieses Buchs hinaus"; facts from
+    the first semester are "aus der linearen Algebra bekannt"; the irrationality of √2 is now proved in
+    chapter 2 (Satz satz:sqrt2).  The first sentence says that the book grew out of the lecture.
 
 G10. The program listings are written in SetlX (and Java in chapter 10).  SetlX is not widely known.
      Python versions of all listings are now in Python/Chapter-i.  Decide whether the paperback should
@@ -135,6 +140,7 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
     1373 "aus Zeitgründen", line 629 "Für den Rest der Vorlesung", line 1384 "in dem zeitlichen Rahmen
     meiner Vorlesung".  (See G9.)  In a book, the facts from the first semester (√2 irrational,
     construction of ℚ) need a reference.
+    STATUS: course references removed (see G9).
 
 10. reelle-zahlen.tex:769: The text announces that addition, subtraction, multiplication *and
     division* will be defined on 𝒟.  The multiplicative inverse (division) is never defined, and the
@@ -279,6 +285,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 43. folgen-und-reihen.tex:2647: "Wir hatten bereits im ersten Semester eine explizite Formel ...
     hergeleitet.  Damals hatten wir die Berechnung der Fibonacci-Zahlen auf die Bestimmung von
     Eigenwerten zurückgeführt." — reference to the linear algebra course (G9).
+    STATUS: course references removed (see G9).
 
 
 Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
@@ -370,6 +377,7 @@ Chapter 5: Differenzierbare Funktionen (ableitung.tex)
 
 64. ableitung.tex:933-936: "Wir haben diesen Satz bereits mehrfach in der Vorlesung 'Algorithmen und
     Komplexität' ... benutzt" (G9).
+    STATUS: course references removed (see G9).
 
 65. ableitung.tex:1056: lim_{x→0} x·ln(x) — ln is only defined for x > 0, so it should be x → 0+ (or
     x ↓ 0).  One-sided limits have not been defined.
@@ -497,6 +505,7 @@ Chapter 6: Anwendungen (anwendungen.tex)
 99. Course references in this chapter (G9): 541 "Wir gehen in der Vorlesung einen anderen Weg", 561 "Das
     würde uns jetzt allerdings zu viel Zeit kosten", 2041 "haben Sie im ersten Semester kennengelernt",
     2430 "aus Zeitgründen".
+    STATUS: course references removed (see G9).
 
 
 Chapter 7: Integral-Rechnung (integration.tex)
@@ -514,6 +523,7 @@ Chapter 7: Integral-Rechnung (integration.tex)
      (line 346) assumes that the integrand is continuous, so f must be continuously differentiable.
 
 102. integration.tex:340: "Gleichzeitig ist dieser Satz das zentrale Ergebnis dieser Vorlesung." (G9)
+     STATUS: course references removed (see G9).
 
 103. integration.tex:727: "Lösen wir diese Gleichung nach x auf, so wird der Kreis durch die beiden
      Funktionen x ↦ √(1−x²) und x ↦ −√(1−x²) ... beschrieben." — the equation is solved for y.
@@ -566,6 +576,8 @@ Chapter 8: π und e sind irrational (irrational.tex)
      www.mathematik.uni-muenchen.de/~fritsch/... that should be checked (personal pages of retired
      professors often disappear).  A reference to a book (e.g. Aigner/Ziegler, "Das BUCH der Beweise")
      would be more stable.
+     STATUS: course references removed (see G9).  The links to www.mathematik.uni-muenchen.de remain to
+     be checked.
 
 115. irrational.tex:102, 491: "Eulersche Zahl", while the chapter title and the section title say
      "Euler'sche Zahl" (see item 6).
@@ -593,6 +605,7 @@ Chapter 9: Fourier-Analyse (fourier.tex)
 120. fourier.tex:10-11, 80, 377: "Im Rahmen dieser Vorlesung ... reicht die Zeit nicht aus", "geht über den
      Rahmen dieser Vorlesung hinaus", "im Rahmen der Vorlesung aus Zeitgründen" (G9).  The convergence
      theorem is stated without proof; a reference would help.
+     STATUS: course references removed (see G9).  A reference for the convergence theorem is still missing.
 
 121. fourier.tex:288-294: H_{n,k} = 0 is justified with (eq:intSin), which was only shown for k ≥ 1; for
      k − n ≤ 0 one also needs sin(0·x) = 0 and sin(−m·x) = −sin(m·x).
@@ -624,3 +637,4 @@ Chapter 10: Rundungsfehler (rundungsfehler.tex)
 126. rundungsfehler.tex:42: Link to www.devtopics.com (should be checked), and line 163 "Leider muss die
      Vorlesung aus Zeitgründen an dieser Stelle enden." (G9).  For a book, the chapter is very short and
      ends abruptly.
+     STATUS: course references removed (see G9).  The devtopics link and the abrupt end of the chapter remain.
