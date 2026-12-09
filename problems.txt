@@ -119,6 +119,8 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
     definition is called "Vollständig angeordneter Körper" but the theorem right after it (line 564)
     says "vollständig geordneter Körper".  One term should be used throughout (also in chapter 1,
     einleitung.tex:24).
+    STATUS: fixed.  The four occurrences of "vollständig angeordnet" (lines 23, 554, 556, 772) now read
+    "vollständig geordnet", in line with the definition of "geordneter Körper".
 
 8.  reelle-zahlen.tex:23-36: "isomorph" is explained as the existence of a map φ that is compatible
     with +, · and <.  For an isomorphism φ must also be bijective (the order condition gives
