@@ -1595,7 +1595,7 @@ Die Folge $\folgez{a_n}$ ist eine \blue{Null-Folge}, wenn gilt:
 $ \lim\limits_{n\rightarrow\infty} a_n = 0. $ \eod
 \end{Definition}
 
-\exercise
+\exercise \label{aufgabe:nullfolge}
 Die Folge $\folgez{a_n}$ sei eine monoton fallende \blue{Null-Folge}.  Zeigen Sie, dass dann
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1642,7 +1642,7 @@ $
 \end{array}
 $
 \\[0.2cm]
-Die letzte Ungleichung ist aber nichts anderes als die Monotonie der Folge $\folge{a_n}$.
+Die letzte Ungleichung ist aber nichts anderes als die Monotonie der Folge $\folgez{a_n}$.
 
 Als Nächstes zeigen wir durch vollständige Induktion, dass die Folge der Partial-Summen
 nach unten beschränkt ist, genauer gilt
@@ -1650,7 +1650,8 @@ nach unten beschränkt ist, genauer gilt
 \hspace*{1.3cm}
 $s_{n} \geq - a_1$ \quad für alle $n \in \mathbb{N}$.
 \\[0.2cm]
-Um diese Ungleichung nachzuweisen, zeigen wir zunächst durch vollständige Induktion, dass für alle
+Dabei benutzen wir, dass nach Aufgabe \ref{aufgabe:nullfolge} alle Folgenglieder $a_n$ nicht negativ sind.
+Um die obige Ungleichung nachzuweisen, zeigen wir zunächst durch vollständige Induktion, dass für alle
 $n\in\mathbb{N}$ gilt:
       \\[0.2cm]
       \hspace*{1.3cm}      
@@ -1658,7 +1659,7 @@ $n\in\mathbb{N}$ gilt:
 \begin{enumerate}
 \item[I.A.:] $n=0$.
       \\[0.2cm]
-      \hspace*{1.3cm} $s_{2\cdot 0+1} = s_1 = -a_1 \geq -a_1$.
+      \hspace*{1.3cm} $s_{2\cdot 0+1} = s_1 = a_0 - a_1 \geq -a_1$, \quad denn $a_0 \geq 0$.
 \item[I.S.:] $n \mapsto n+1$ 
              \\[0.2cm]
 \hspace*{1.3cm}
@@ -1672,10 +1673,13 @@ $
              $
 \\[0.2cm]
 \end{enumerate}
-Nun gilt für $n \in \mathbb{N}$
+Nun gilt für alle $n \in \mathbb{N}$ mit $n \geq 1$
       \\[0.2cm]
       \hspace*{1.3cm}      
-      $s_{2 \cdot n} = s_{2 \cdot n-1} + a_{2 \cdot n} \geq s_{2 \cdot n-1} \geq - a_1$.
+      $s_{2 \cdot n} = s_{2 \cdot n-1} + a_{2 \cdot n} \geq s_{2 \cdot n-1} \geq - a_1$
+      \\[0.2cm]
+und für $n = 0$ gilt $s_0 = a_0 \geq 0 \geq -a_1$.  Damit ist $s_n \geq -a_1$ für alle $n \in \mathbb{N}$
+gezeigt.
       \\[0.2cm]
 Da wir nun gezeigt haben, dass die Folge $\folgez{s_{2 \cdot n}}$ sowohl monoton fallend als auch
 nach unten beschränkt ist, folgt aus Satz \ref{satz:monoton}, dass diese Folge konvergent ist.

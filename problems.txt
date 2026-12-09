@@ -346,6 +346,12 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     "s_1 = −a_1 ≥ −a_1", but s_1 = a_0 − a_1 (the sum starts at i = 0).  The bound s_n ≥ −a_1 is still
     true because a_0 ≥ 0, but the justification is wrong.  Line 1677 "s_{2n} = s_{2n−1} + a_{2n}" is
     meaningless for n = 0 (s_{−1}); n = 0 needs a separate remark (s_0 = a_0 ≥ 0 ≥ −a_1).
+    STATUS: fixed.  The base case now reads s_1 = a_0 - a_1 ≥ -a_1 because a_0 ≥ 0; a new sentence says
+    that all a_n are nonnegative by the exercise just before the theorem (new label aufgabe:nullfolge;
+    \exercise, \exerciseStar and \exercises now use \refstepcounter so that exercises can be referenced,
+    no other label changed); the step
+    s_{2n} = s_{2n-1} + a_{2n} is stated for n ≥ 1 and s_0 = a_0 ≥ 0 ≥ -a_1 is added for n = 0.  Also
+    \folge{a_n} -> \folgez{a_n} in the remark on monotonicity.
 
 33. folgen-und-reihen.tex:1768: The partial sums are defined as s_n = Σ_{i=0}^n a_i (line 1751), but the
     computation uses Σ_{i=1}^{n+l} a_i − Σ_{i=1}^n a_i.  The lower index should be 0 (the result is the
