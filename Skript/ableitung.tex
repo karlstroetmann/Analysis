@@ -206,58 +206,77 @@ Folgern Sie aus diesem Ergebnis die Quotienten-Regel.
 
 \noindent
 \textbf{Beweis}: 
-Aus der Differenzierbarkeit von $f$ und $g$ folgt, dass es Funktionen $r_1(h)$ und
-$r_2(h)$ gibt, so dass gilt:
-\begin{enumerate}
-\item $f(\widehat{x}+h) = f(\widehat{x}) + h\cdot f'(\widehat{x}) + r_1(h)$ \quad mit $\lim\limits_{h \rightarrow 0} \bruch{r_1(h)}{h} = 0$,
-\item $g(\widehat{y}+h) = g(\widehat{y}) + h\cdot g'(\widehat{y}) + r_2(h)$ \quad mit $\lim\limits_{h \rightarrow 0} \bruch{r_2(h)}{h} = 0$.
-\end{enumerate}
-Damit finden wir für die Differenzen-Quotienten der Funktion $g \circ f$ im Punkt
-$\widehat{x}$: \\[0.3cm]
+Aus der Differenzierbarkeit von $f$ im Punkt $\widehat{x}$ folgt, dass es eine Funktion $r_1$ gibt, so
+dass
+\\[0.2cm]
 \hspace*{1.3cm}
-$
-\begin{array}[t]{lcl}
-& & \bruch{(g\circ f)(\widehat{x} + h) - (g\circ f)(\widehat{x})}{h} \\[0.3cm]
-&=& \bruch{g\bigl(f(\widehat{x} + h)\bigr) - g\bigl(f(\widehat{x})\bigr)}{h} \\[0.3cm]
-&=& \bruch{g\bigl(f(\widehat{x}) + h\cdot f'(\widehat{x}) + r_1(h)\bigr) - g\bigl(f(\widehat{x})\bigr)}{h} \\[0.3cm]
-&=& \bruch{g\bigl(\widehat{y} + h\cdot f'(\widehat{x}) + r_1(h)\bigr) - g\bigl(\widehat{y}\bigr)}{h} \\[0.3cm]
-&=& \bruch{g(\widehat{y}) + \bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr)\cdot g'(\widehat{y}) + r_2\bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr) - g(\widehat{y})}{h} \\[0.3cm]
-&=& f'(\widehat{x})\cdot g'(\widehat{y}) + \bruch{r_1(h)}{h}\cdot g'(\widehat{y}) + \bruch{r_2\bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr)}{h} \\[0.3cm]
-\end{array}
-$
-\\[0.3cm]
-Wenn wir jetzt den Grenzwert $h \rightarrow 0$ berechnen, dann müssen wir uns den letzten
-Term genauer ansehen. Es gilt 
-\\[0.3cm] 
+$f(\widehat{x}+h) = f(\widehat{x}) + h\cdot f'(\widehat{x}) + r_1(h)$ \quad mit \quad
+$\lim\limits_{h \rightarrow 0} \bruch{r_1(h)}{h} = 0$
+\\[0.2cm]
+gilt.  Für die Funktion $g$ definieren wir eine Funktion $\rho:\mathbb{R} \rightarrow \mathbb{R}$
+durch
+\\[0.2cm]
 \hspace*{1.3cm}
- $
- \begin{array}[t]{lcl}
- \lim\limits_{h \rightarrow 0}\bruch{r_2\bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr)}{h} &=&
- \lim\limits_{h \rightarrow 0}\bruch{r_2\bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr)}{h\cdot f'(\widehat{x}) + r_1(h)} \cdot \bruch{h\cdot f'(\widehat{x}) + r_1(h)}{h} \\[0.5cm]
-& = & \lim\limits_{h \rightarrow 0}\bruch{r_2\bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr)}{h\cdot f'(\widehat{x}) + r_1(h)} \cdot 
-      \lim\limits_{h \rightarrow 0} \bruch{h\cdot f'(\widehat{x}) + r_1(h)}{h} \\[0.5cm]
-& = & \lim\limits_{h \rightarrow 0}\bruch{r_2\bigl(h\bigr)}{h} \cdot 
-      \left(\lim\limits_{h \rightarrow 0} f'(\widehat{x}) + \bruch{r_1(h)}{h}\right) \\[0.5cm]
-& = & 0 \cdot \bigl(f'(\widehat{x}) + 0\bigr) \\[0.2cm]
-& = & 0
+$\rho(k) := \left\{
+\begin{array}{ll}
+  \ds\bruch{g(\widehat{y}+k) - g(\widehat{y})}{k} - g'(\widehat{y}) & \mbox{falls $k \not= 0$,} \\[0.4cm]
+  0                                                                  & \mbox{falls $k = 0$.}
 \end{array}
+\right.
 $
-\\[0.3cm]
-Damit sehen wir:
+\\[0.2cm]
+Dann gilt für alle $k \in \mathbb{R}$ die Gleichung
+\begin{equation}
+  \label{eq:kettenregel-rho}
+  g(\widehat{y}+k) = g(\widehat{y}) + k\cdot \bigl(g'(\widehat{y}) + \rho(k)\bigr),
+\end{equation}
+denn für $k \not= 0$ folgt sie durch Multiplikation der Definition von $\rho(k)$ mit $k$ und für
+$k = 0$ haben beide Seiten den Wert $g(\widehat{y})$.  Nach Definition der Ableitung gilt
+$\lim\limits_{n\rightarrow\infty} \rho(k_n) = 0$ für jede Nullfolge $\folge{k_n}$ mit $k_n \not= 0$.
+Wegen $\rho(0) = 0$ gilt das sogar für jede Nullfolge $\folge{k_n}$, denn für die Folgenglieder mit
+$k_n = 0$ ist $\rho(k_n) = 0$.
+
+Wir setzen nun $k(h) := f(\widehat{x}+h) - f(\widehat{x}) = h\cdot f'(\widehat{x}) + r_1(h)$.  Dann ist
+$f(\widehat{x}+h) = \widehat{y} + k(h)$ und aus der Gleichung (\ref{eq:kettenregel-rho}) folgt für
+den Differenzen-Quotienten der Funktion $g \circ f$ im Punkt $\widehat{x}$
 \\[0.3cm]
 \hspace*{1.3cm}
 $
 \begin{array}[t]{lcl}
- & & \lim\limits_{h \rightarrow 0} \bruch{(g\circ f)(\widehat{x} + h) - (g\circ f)(\widehat{x})}{h} \\[0.5cm]
- & = & \lim\limits_{h \rightarrow 0} f'(\widehat{x})\cdot g'(\widehat{y}) + \bruch{r_1(h)}{h}\cdot g'(\widehat{y}) + \bruch{r_2\bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr)}{h} \\[0.5cm]
- &=& f'(\widehat{x})\cdot g'(\widehat{y}) + \lim\limits_{h \rightarrow 0} \bruch{r_1(h)}{h}\cdot g'(\widehat{y}) + \lim\limits_{h \rightarrow 0} \bruch{r_2\bigl(h\cdot f'(\widehat{x}) + r_1(h)\bigr)}{h} \\[0.5cm]
- &=& f'(\widehat{x})\cdot g'(\widehat{y}) + 0 + 0 \\[0.3cm]
- &=& f'(\widehat{x})\cdot g'(\widehat{y}).
+\bruch{(g\circ f)(\widehat{x} + h) - (g\circ f)(\widehat{x})}{h}
+&=& \bruch{g\bigl(\widehat{y} + k(h)\bigr) - g(\widehat{y})}{h} \\[0.5cm]
+&=& \bruch{k(h)}{h} \cdot \Bigl(g'(\widehat{y}) + \rho\bigl(k(h)\bigr)\Bigr) \\[0.5cm]
+&=& \left(f'(\widehat{x}) + \bruch{r_1(h)}{h}\right) \cdot \Bigl(g'(\widehat{y}) + \rho\bigl(k(h)\bigr)\Bigr).
 \end{array}
 $
 \\[0.3cm]
-Der obige exakte Beweis ist recht umständlich.  Wir geben daher zusätzlich eine
-Plausibilitätsbetrachtung.  Nach Definition der Ableitung gilt 
+Dabei haben wir nicht durch $k(h)$ dividiert.  Das ist wichtig, denn $k(h)$ kann für beliebig kleine
+Werte von $h$ den Wert $0$ annehmen, beispielsweise wenn die Funktion $f$ in der Nähe von $\widehat{x}$
+konstant ist.  Es sei nun $\folge{h_n}$ eine Nullfolge mit $h_n \not= 0$.  Dann gilt
+\\[0.2cm]
+\hspace*{1.3cm}
+$\ds\lim\limits_{n\rightarrow\infty} \left(f'(\widehat{x}) + \bruch{r_1(h_n)}{h_n}\right) = f'(\widehat{x})$
+\\[0.2cm]
+und daher
+\\[0.2cm]
+\hspace*{1.3cm}
+$\ds\lim\limits_{n\rightarrow\infty} k(h_n) =
+ \lim\limits_{n\rightarrow\infty} h_n \cdot \left(f'(\widehat{x}) + \bruch{r_1(h_n)}{h_n}\right) = 0$.
+\\[0.2cm]
+Also ist $\folge{k(h_n)}$ eine Nullfolge und nach dem oben Gesagten folgt
+$\lim\limits_{n\rightarrow\infty} \rho\bigl(k(h_n)\bigr) = 0$.  Damit erhalten wir
+\\[0.2cm]
+\hspace*{1.3cm}
+$\ds\lim\limits_{n\rightarrow\infty} \bruch{(g\circ f)(\widehat{x} + h_n) - (g\circ f)(\widehat{x})}{h_n}
+ = f'(\widehat{x}) \cdot \bigl(g'(\widehat{y}) + 0\bigr) = g'\bigl(f(\widehat{x})\bigr) \cdot f'(\widehat{x})$.
+\\[0.2cm]
+Da die Nullfolge $\folge{h_n}$ beliebig war, ist die Funktion $g \circ f$ im Punkt $\widehat{x}$
+differenzierbar und es gilt $(g\circ f)'(\widehat{x}) = g'\bigl(f(\widehat{x})\bigr) \cdot f'(\widehat{x})$.
+\qed
+
+\remark
+Die Idee des obigen Beweises wird durch die folgende Plausibilitätsbetrachtung
+deutlicher.  Nach Definition der Ableitung gilt 
 \\[0.3cm]
 \hspace*{1.3cm}
 $g'(\widehat{y}) = \lim\limits_{h \rightarrow 0} \bruch{g(\widehat{y} + h) - g(\widehat{y})}{h}$
@@ -287,8 +306,8 @@ $
 $
 \\[0.3cm]
 Die linke Seite der Gleichung stellt den Differenzen-Quotienten der Funktion $g\circ f$
-dar und muss daher für $h \rightarrow 0$ gegen die Ableitung $(g \circ f)(\widehat{x})$
-konvergieren. \hspace*{\fill} $\Box$
+dar und muss daher für $h \rightarrow 0$ gegen die Ableitung $(g \circ f)'(\widehat{x})$
+konvergieren. \eox
 
 
 \exercise
@@ -299,9 +318,9 @@ $\ds\frac{d\,x^n}{dx} = n \cdot x^{n-1}$.
 \eox
 
 \begin{Satz}[Ableitung von Potenzreihen]
-Ist die Funktion $f$ als Potenzreihe definiert, 
+Ist die Funktion $f$ durch eine Potenzreihe definiert, gilt also
 \\[0.3cm]
-\hspace*{1.3cm} $\ds\sum\limits_{n=0}^\infty a_n \cdot  x^n$ 
+\hspace*{1.3cm} $\ds f(x) = \sum\limits_{n=0}^\infty a_n \cdot  x^n$, 
 \\[0.3cm]
 und ist $R$ der Konvergenz-Radius dieser Potenzreihe, so ist $f$ für alle $x\in\mathbb{R}$
 mit $|x| < R$ differenzierbar und es gilt 
@@ -377,7 +396,9 @@ Wir berechnen als Nächstes die Ableitung einiger wichtiger Funktionen.
                              = \sum\limits_{n=0}^\infty \bruch{1}{n!} \cdot x^{n} = \exp(x)$,
       \\[0.3cm]
       die Ableitung der Exponential-Funktion ergibt also wieder die Exponential-Funktion!
-\item Um den natürlichen Logarithmus ableiten zu können, betrachten wir die Gleichung 
+\item Der natürliche Logarithmus $x \mapsto \ln(x)$ ist als die Umkehrfunktion der
+      Exponential-Funktion definiert.  Da die Exponential-Funktion nur positive Werte annimmt, ist er
+      nur für $x > 0$ definiert.  Um ihn ableiten zu können, betrachten wir die Gleichung 
       \\[0.3cm]
       \hspace*{1.3cm}
       $\ln\bigl(\exp(x)\bigr) = x$.
@@ -415,12 +436,14 @@ Wir berechnen als Nächstes die Ableitung einiger wichtiger Funktionen.
       \end{figure}
 \item Um die Ableitung der Funktion $x \mapsto \sin(x)$ berechnen zu können, 
       betrachten wir in Abbildung \ref{fig:circle} auf Seite \pageref{fig:circle} die Definition von
-      Sinus und Tangens am Einheitskreis.  Aus der Definition von Sinus und Tangens folgt die Ungleichung 
+      Sinus und Tangens am Einheitskreis.  Aus der Definition von Sinus und Tangens folgt für
+      $0 < \varphi < \frac{\pi}{2}$ die Ungleichung 
       \\[0.3cm]
       \hspace*{1.3cm}
-      $\sin(\varphi) \leq \varphi \leq \tan(\varphi) = \bruch{\sin(\varphi)}{\cos(\varphi)}$
+      $\sin(\varphi) \leq \varphi \leq \tan(\varphi) = \bruch{\sin(\varphi)}{\cos(\varphi)}$.
       \\[0.3cm]
-      Division dieser Ungleichung durch $\sin(\varphi)$ liefert
+      Da in diesem Bereich $\sin(\varphi) > 0$ und $\cos(\varphi) > 0$ gilt, liefert die Division
+      dieser Ungleichung durch $\sin(\varphi)$
       \\[0.3cm]
       \hspace*{1.3cm}
       $1 \leq \bruch{\varphi}{\sin(\varphi)} \leq \bruch{1}{\cos(\varphi)}$
@@ -428,9 +451,11 @@ Wir berechnen als Nächstes die Ableitung einiger wichtiger Funktionen.
       Wir bilden den Kehrwert und erhalten
       \\[0.3cm]
       \hspace*{1.3cm}
-      $1 \geq \bruch{\sin(\varphi)}{\varphi} \geq \cos(\varphi)$
+      $1 \geq \bruch{\sin(\varphi)}{\varphi} \geq \cos(\varphi)$.
       \\[0.3cm]
-      Nun bilden wir den Grenzwert für $\varphi \rightarrow 0$:
+      Wegen $\sin(-\varphi) = -\sin(\varphi)$ und $\cos(-\varphi) = \cos(\varphi)$ ist
+      $\frac{\sin(-\varphi)}{-\varphi} = \frac{\sin(\varphi)}{\varphi}$, so dass diese Ungleichung auch
+      für $-\frac{\pi}{2} < \varphi < 0$ gilt.  Nun bilden wir den Grenzwert für $\varphi \rightarrow 0$:
       \\[0.3cm]
       \hspace*{1.3cm}
       $1 \geq \lim\limits_{\varphi \rightarrow 0} \bruch{\sin(\varphi)}{\varphi} \geq \lim\limits_{\varphi \rightarrow 0}\cos(\varphi)$
@@ -532,12 +557,12 @@ Wir berechnen als Nächstes die Ableitung einiger wichtiger Funktionen.
       Setzen wir hier die Ableitung für die Tangens-Funktion ein, so haben wir
       \\[0.3cm]
       \hspace*{1.3cm}
-      $\ds \df{} \arctan\bigl(\tan(x)\bigr) \cdot \bruch{1}{\cos^2(x)} = 1$.
+      $\ds \arctan'\bigl(\tan(x)\bigr) \cdot \bruch{1}{\cos^2(x)} = 1$.
       \\[0.3cm]
       Multiplikation mit $\cos^2(x)$ ergibt
       \\[0.3cm]
       \hspace*{1.3cm}
-      $\ds \df{} \arctan\bigl(\tan(x)\bigr) = \cos^2(x)$.
+      $\ds \arctan'\bigl(\tan(x)\bigr) = \cos^2(x)$.
       \\[0.3cm]
       Den in dieser  Gleichung auftretenden Term $\cos^2(x)$ müssen wir durch einen Term ausdrücken, in dem
       nur $\tan(x)$ auftritt.  Dazu betrachten wir die Definition der Tangens-Funktion:      
@@ -627,7 +652,7 @@ $\ds \df{} \csc(x) = -\csc(x) \cdot \cot(x)$.
 
 Die in der obigen Definition auftretende Menge von Zahlen, deren Abstand von $\bar{x}$
 kleiner ist als $\varepsilon$, bezeichnen wir auch als $\varepsilon$-Umgebung des Punktes
-$\bar{x}$, die $\varepsilon$-Umgebung des Punktes $x$ ist also die Menge 
+$\bar{x}$, die $\varepsilon$-Umgebung des Punktes $\bar{x}$ ist also die Menge 
 \\[0.2cm]
 \hspace*{1.3cm} $U_\varepsilon(\bar{x}) := \bigl\{ x \in \mathbb{R} \;\big|\; |x - \bar{x}| < \varepsilon \bigr\}$.
 \\[0.2cm]
@@ -642,7 +667,7 @@ gilt.  Natürlich ist jedes globale Maximum auch ein lokales Maximum, aber die U
 gilt im Allgemeinen nicht.  Der nächste Satz liefert ein notwendiges Kriterium für das
 Auftreten eines lokalen Maximums.
 
-\begin{Satz}[\href{http://en.wikipedia.org/wiki/Fermat}{Pierre de Fermat}, 160?--1665] 
+\begin{Satz}[\href{http://en.wikipedia.org/wiki/Fermat}{Pierre de Fermat}, 1607(?)--1665] 
 Falls
 \begin{enumerate}
 \item die Funktion $f: \mathbb{R} \rightarrow \mathbb{R}$ im Punkt $\bar{x}$ ein lokales Maximum besitzt und 
@@ -811,7 +836,7 @@ Verhältnis $\ds\frac{\;h\;}{r}$ der Höhe $h$ zum Radius $r$ für eine solche D
 \exercise
 Berechnen Sie das Maximum und das Minimum der Funktion $x \mapsto x - |x^2 + 2 \cdot x - 3|$ in dem Intervall $[-4,2]$.  \eox
 
-\begin{Satz}[\href{https://de.wikipedia.org/wiki/Mittelwertsatz_der_Differentialrechnung}{Mittelwert-Satz der Differential-Rechnung}, \href{http://de.wikipedia.org/wiki/Augustin-Louis_Cauchy}{Augustin-Louis Cauchy}, 1789--1857]
+\begin{Satz}[\href{https://de.wikipedia.org/wiki/Mittelwertsatz_der_Differentialrechnung}{Mittelwert-Satz der Differential-Rechnung}, \href{https://de.wikipedia.org/wiki/Joseph-Louis_Lagrange}{Joseph-Louis Lagrange}, 1736--1813]
   \hspace*{\fill} \\
   Ist die Funktion $f:[a,b] \rightarrow \mathbb{R}$ für alle $x\in[a,b]$ differenzierbar, 
   so gilt: 
@@ -864,7 +889,8 @@ $\langle a,f(a) \rangle$ und $\langle b,f(b) \rangle$  geht.
       \end{figure}
 
 
-\begin{Satz}[Erweiterter Mittelwert-Satz]
+\begin{Satz}[Erweiterter Mittelwert-Satz, \href{http://de.wikipedia.org/wiki/Augustin-Louis_Cauchy}{Augustin-Louis Cauchy}, 1789--1857]
+  \hspace*{\fill} \\
   Sind die Funktionen $f,g:[a,b] \rightarrow \mathbb{R}$ für alle $x\in[a,b]$
   differenzierbar und gilt $g'(x) \not= 0$ für alle $x \in [a,b]$,
   so gilt: 
@@ -1048,7 +1074,8 @@ Damit sehen wir, dass die Exponential-Funktion schneller wächst als jede Potenz
 \exercise
 Berechnen Sie die folgenden Grenzwerte:
 \begin{enumerate}[(a)]
-\item $\ds\lim\limits_{x \rightarrow 0} x \cdot \ln(x)$,
+\item $\ds\lim\limits_{x \rightarrow 0} x \cdot \ln(x)$, \quad wobei die Funktion $x \mapsto x \cdot \ln(x)$ nur für
+      $x > 0$ definiert ist,
 \item $\ds\lim\limits_{x \rightarrow \infty} \sqrt{x + \sqrt{x\;}\;} - \sqrt{x\;}$.  \eox
 \end{enumerate}
 
@@ -1117,8 +1144,14 @@ den Beweis in zwei Teile auf.
       \\[0.3cm]
       \hspace*{1.3cm} $\bruch{f(x+h) - f(x)}{h}$
       \\[0.3cm]
-      für alle $h > 0$ größer oder gleich 0 ist. Aus $h > 0$ folgt $x + h > x$.  Aus der Monotonie von $f$
-      folgt dann,  dass $f(x+h) \geq f(x)$ ist.  Also gilt $f(x+h)-f(x) \geq 0$ und daraus folgt
+      für alle $h \not= 0$ mit $x + h \in D$ größer oder gleich 0 ist.
+      \begin{itemize}
+      \item Ist $h > 0$, so folgt $x + h > x$ und aus der Monotonie von $f$ folgt $f(x+h) \geq f(x)$.
+            Zähler und Nenner des Differenzen-Quotienten sind dann größer oder gleich 0.
+      \item Ist $h < 0$, so folgt $x + h < x$ und aus der Monotonie von $f$ folgt $f(x+h) \leq f(x)$.
+            Zähler und Nenner des Differenzen-Quotienten sind dann kleiner oder gleich 0.
+      \end{itemize}
+      In beiden Fällen gilt also
       \\[0.3cm]
       \hspace*{1.3cm} $\bruch{f(x+h) - f(x)}{h} \geq 0$.
       \\[0.3cm]
@@ -1146,6 +1179,7 @@ $f:D \rightarrow \mathbb{R}$ genau dann monoton
 fallend ist, wenn für alle $x\in D$ die Ungleichung $f'(x) \leq 0$ gilt.
 
 \exercise
+\label{aufgabe:streng-monoton}
 Die Funktion $f:D \rightarrow \mathbb{R}$ sei differenzierbar und es gelte
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1225,8 +1259,9 @@ Größe von $f''(x)$ und $f''(x_0)$ durch.
       In diesem Fall folgt die Behauptung sofort aus der Voraussetzung
       $f''(x_0) > 0$ und der Transitivität der Relation $>$.
 \end{enumerate}
-Zusammen mit dem Satz \ref{satz:monoton-diff} zeigt die Ungleichung (\ref{eq:minimum}), dass die Funktion
-$x \mapsto f'(x)$ in der $\delta$-Umgebung von $x_0$ streng monoton steigend ist.  Da außerdem
+Nach Aufgabe \ref{aufgabe:streng-monoton}, angewendet auf die Funktion $f'$, zeigt die Ungleichung
+(\ref{eq:minimum}), dass die Funktion $x \mapsto f'(x)$ in der $\delta$-Umgebung von $x_0$ streng
+monoton steigend ist.  Da außerdem
 $f'(x_0) = 0$ gilt, folgt insgesamt 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1234,9 +1269,15 @@ $f'(x) < 0$ \quad für alle $x\in U_\delta(x_0)$ mit $x < x_0$ \quad und \quad \
 \hspace*{1.3cm}
 $f'(x) > 0$ \quad für alle $x\in U_\delta(x_0)$ mit $x > x_0$.
 \\[0.2cm]
-Damit ist die Funktion $f$ innerhalb der $\delta$-Umgebung $U_\delta(x_0)$ für $x < x_0$
-streng monoton fallend und für $x > x_0$ streng monoton steigend.  Dann muss $f$ aber ein strenges lokales
-Minimum im Punkt $x_0$ haben. \qed
+Es sei nun $x \in U_\delta(x_0)$ mit $x \not= x_0$.  Nach dem Mittelwert-Satz gibt es ein $c$ zwischen
+$x$ und $x_0$, so dass
+\\[0.2cm]
+\hspace*{1.3cm}
+$f(x) - f(x_0) = f'(c) \cdot (x - x_0)$
+\\[0.2cm]
+gilt.  Ist $x < x_0$, so ist auch $c < x_0$ und damit sind $f'(c)$ und $x - x_0$ beide negativ.  Ist
+$x > x_0$, so ist auch $c > x_0$ und damit sind $f'(c)$ und $x - x_0$ beide positiv.  In beiden Fällen
+folgt $f(x) > f(x_0)$, die Funktion $f$ hat also im Punkt $x_0$ ein strenges lokales Minimum. \qed
 
 
 \noindent
@@ -1388,7 +1429,7 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
   $x_0$, so dass
   \\[0.2cm]
   \hspace*{1.3cm}
-  $g(x) < g(x_0)$ \quad für alle $x \in U_{\delta_2}(x_0)$
+  $g(x) < g(x_0)$ \quad für alle $x \in U_{\delta_2}(x_0)$ mit $x \not= x_0$
   \\[0.2cm]
   gilt.  O.B.d.A. können wir voraussetzen, dass $\delta_2 \leq \delta_1$ gilt.  
   Nach dem Lemma \ref{lemma:konvex_invarianz} wissen wir, dass die Funktion $g$ ebenfalls konvex ist.
@@ -1416,8 +1457,8 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
     \label{eq:konvex2}    
   \frac{1}{2} \cdot g(x_1) + \frac{1}{2} \cdot g(x_2) \geq g(x_0).
   \end{equation} 
-  Andererseits folgt aus der Tatsache, dass sowohl $x_1$ als auch $x_2$ in der $\delta_1$-Umgebung von $x_0$
-  liegen, dass
+  Andererseits folgt aus der Tatsache, dass sowohl $x_1$ als auch $x_2$ in der $\delta_2$-Umgebung von
+  $x_0$ liegen und von $x_0$ verschieden sind, dass
   \\[0.2cm]
   \hspace*{1.3cm}
   $g(x_1) < g(x_0)$ \quad und \quad  $g(x_2) < g(x_0)$
@@ -1428,8 +1469,10 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
   $\frac{1}{2} \cdot g(x_1) + \frac{1}{2} \cdot g(x_2) < g(x_0)$.
   \\[0.2cm]
   Diese Ungleichung steht aber im Widerspruch zur Ungleichung (\ref{eq:konvex2}).
-\item[``$\Leftarrow$'':]  Es seien $x_1$, $x_2$ und $t \in [0,1]$ gegeben.  O.B.d.A. sei weiter
-  $x_1 < x_2$. Wir definieren zunächst
+\item[``$\Leftarrow$'':]  Es seien $x_1$, $x_2$ und $t \in [0,1]$ gegeben.  Im Fall $t = 0$, $t = 1$
+  oder $x_1 = x_2$ sind beide Seiten der zu zeigenden Ungleichung gleich.  Wir können daher
+  $0 < t < 1$ und, nachdem wir gegebenenfalls $x_1$ und $x_2$ vertauschen und $t$ durch $1 - t$
+  ersetzen, auch $x_1 < x_2$ voraussetzen.  Wir definieren zunächst
   \\[0.2cm]
   \hspace*{1.3cm}
   $x_0 := t \cdot x_1 + (1 - t) \cdot x_2$
@@ -1571,7 +1614,9 @@ Die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ sei für alle $x \in \mathbb{
 gelte
 \\[0.2cm]
 \hspace*{1.3cm}
-$f'(x) = \lambda \cdot f(x)$ \quad für ein $\lambda \in \mathbb{R}$.
+$f'(x) = \lambda \cdot f(x)$ \quad für alle $x \in \mathbb{R}$,
+\\[0.2cm]
+wobei $\lambda \in \mathbb{R}$ eine Konstante ist.
 \\[0.2cm]
 Dann gibt es ein $c \in \mathbb{R}$, so dass
 \\[0.2cm]
@@ -1658,7 +1703,7 @@ so erhalten wir
 $\exp(x+y) = \exp(y) \cdot \exp(x)$. \qed
 
 \remark
-Mit Hilfe der Funktional-Gleichung der Exponential-Funktion können wir nun für beliebige $\lambda \in \mathbb{R}_0^*$
+Mit Hilfe der Funktional-Gleichung der Exponential-Funktion können wir nun für beliebige $\lambda \in \mathbb{R}_+^*$
 und $x \in \mathbb{R}$ den Ausdruck $\lambda^x$ definieren.  Wir betrachten zunächst den Spezialfall
 $\lambda = \mathrm{e}$:
 Ist $n \in \mathbb{N}$, so können wir mit Hilfe der Funktional-Gleichung durch eine leichte Induktion

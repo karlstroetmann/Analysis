@@ -520,27 +520,41 @@ Chapter 5: Differenzierbare Funktionen (ableitung.tex)
     constant near x̂).  Line 241 then replaces lim r_2(k(h))/k(h) by lim r_2(h)/h, which needs k(h) ≠ 0
     and k(h) → 0.  This is the well-known gap in this proof; it can be closed by defining
     ρ(k) := r_2(k)/k for k ≠ 0 and ρ(0) := 0 and writing r_2(k) = k·ρ(k).
+    STATUS: fixed. The proof now uses ρ(k) := (g(ŷ+k) - g(ŷ))/k - g'(ŷ) for k ≠ 0 and ρ(0) := 0, so that
+    g(ŷ+k) = g(ŷ) + k·(g'(ŷ) + ρ(k)) holds for all k; the difference quotient becomes (f'(x̂) +
+    r_1(h)/h)·(g'(ŷ) + ρ(k(h))) without dividing by k(h), and the limit is computed with null sequences. The
+    text says why the division must be avoided. The plausibility argument is now a remark.
 
 57. ableitung.tex:292: "gegen die Ableitung (g∘f)(x̂)" — the prime is missing: (g∘f)'(x̂).
+    STATUS: fixed.
 
 58. ableitung.tex:304-306: "Ist die Funktion f als Potenzreihe definiert, Σ a_n x^n" — "f(x) =" is
     missing in front of the series.  The theorem is used without proof (as the remark says); the remark
     also says "wir nicht die Zeit haben" (G9).
+    STATUS: fixed ("durch eine Potenzreihe definiert, gilt also f(x) = Σ ..."); the G9 wording was already
+    gone.
 
 59. ableitung.tex:421-444: The inequality sin φ ≤ φ ≤ tan φ only holds for 0 < φ < π/2, and the limit is
     then only computed for φ → 0 from the right.  The case φ < 0 (symmetry of sin(φ)/φ) should be
     mentioned.
+    STATUS: fixed. The inequality is stated for 0 < φ < π/2, positivity of sin and cos justifies the
+    division, and the symmetry sin(-φ)/(-φ) = sin(φ)/φ extends it to -π/2 < φ < 0.
 
 60. ableitung.tex:538 and 543: "d/dx arctan(tan(x)) · 1/cos²(x) = 1" and "d/dx arctan(tan(x)) =
     cos²(x)" — what is meant is arctan'(tan(x)) (as in line 533 and 563).  d/dx arctan(tan(x)) is 1.
+    STATUS: fixed (arctan'(tan(x)) in both lines).
 
 61. ableitung.tex:633: "die ε-Umgebung des Punktes x" — should be x̄.
+    STATUS: fixed.
 
 62. ableitung.tex:648: "Pierre de Fermat, 160?--1665" — the question mark looks like a typo in print.
     Fermat was born 1601 or 1607 (the year is uncertain); write e.g. "1607(?)--1665".
+    STATUS: fixed ("1607(?)--1665").
 
 63. ableitung.tex:817: The mean value theorem is attributed to Cauchy.  It is usually attributed to
     Lagrange (1797); Cauchy's name is attached to the extended mean value theorem (line 870).
+    STATUS: fixed. The mean value theorem names Joseph-Louis Lagrange (1736--1813); Cauchy's name moved to
+    the extended mean value theorem.
 
 64. ableitung.tex:933-936: "Wir haben diesen Satz bereits mehrfach in der Vorlesung 'Algorithmen und
     Komplexität' ... benutzt" (G9).
@@ -548,26 +562,41 @@ Chapter 5: Differenzierbare Funktionen (ableitung.tex)
 
 65. ableitung.tex:1056: lim_{x→0} x·ln(x) — ln is only defined for x > 0, so it should be x → 0+ (or
     x ↓ 0).  One-sided limits have not been defined.
+    STATUS: fixed. With the book's definition of a limit (sequences in the domain D) the limit only uses x >
+    0; the exercise now says that x ↦ x·ln(x) is only defined for x > 0.
 
 66. ableitung.tex:1125: In the proof of "⇒" only h > 0 is considered.  That is fine because the limit
     exists, but it should be said; at the right end point of D there is no h > 0 at all.
+    STATUS: fixed. The proof shows that the difference quotient is ≥ 0 for every h ≠ 0 with x + h ∈ D (cases
+    h > 0 and h < 0), which also covers the right end point of D.
 
 67. ableitung.tex:1234-1235: Satz satz:monoton-diff only gives "monoton steigend" for f'' ≥ 0; for
     "streng monoton steigend" the exercise after it (f' > 0 ⇒ streng monoton) is needed.  Line 1244 uses
     "streng monoton wachsend" (elsewhere "steigend").
+    STATUS: fixed. The exercise "f' > 0 ⇒ streng monoton steigend" is labelled aufgabe:streng-monoton and
+    cited for the strict monotonicity of f'; the end of the proof now uses the mean value theorem directly
+    to get f(x) > f(x_0) for x ≠ x_0. "wachsend" was already replaced with item 42.
 
 68. ableitung.tex:1393-1429 (proof of "f konvex ⇒ f'' ≥ 0"): g has a strict local maximum, so g(x) <
     g(x_0) holds for x ≠ x_0 in U_{δ2}(x_0) (line 1397 omits x ≠ x_0).  Line 1425 should say that x_1 and
     x_2 lie in the δ_2-neighbourhood (not δ_1), because the strict maximum was established there.
+    STATUS: fixed (x ≠ x_0 added; δ_2-neighbourhood and x_1, x_2 ≠ x_0 in line 1425).
 
 69. ableitung.tex:1437-1443: "x_1 < x_0 < x_2" holds only for t ∈ (0,1); the trivial cases t = 0 and
     t = 1 should be excluded first.
+    STATUS: fixed. The cases t = 0, t = 1 and x_1 = x_2 are trivial; otherwise 0 < t < 1 and, after swapping
+    x_1, x_2 and replacing t by 1 - t, x_1 < x_2.
 
 70. ableitung.tex:1580: "f'(x) = λ·f(x) für ein λ ∈ ℝ" — the quantifier "für alle x ∈ ℝ" is missing.
+    STATUS: fixed ("für alle x ∈ ℝ, wobei λ ∈ ℝ eine Konstante ist").
 
 71. ableitung.tex:1667: "für beliebige λ ∈ ℝ_0^*" — this notation is not defined; line 1720 correctly uses
     ℝ_+^*.  Also, ln is used (lines 383ff, 1723) before it is defined as the inverse of exp in
     chapter 6 (anwendungen.tex:284); stetige-funktionen.tex:633 even uses it in chapter 4.
+    STATUS: fixed. ℝ_0^* replaced by ℝ_+^*. At its first use (chapter 4, bisection) ln is introduced as the
+    natural logarithm known from school, the inverse of exp, with a pointer to chapter 6 and the remark that
+    ln is strictly increasing; in chapter 5 the derivative of ln starts with the definition as inverse of
+    exp and the domain x > 0.
 
 
 Chapter 6: Anwendungen (anwendungen.tex)
