@@ -1,8 +1,8 @@
 \chapter{Differenzierbare Funktionen}
-In diesem Kapitel kommen wir zum Kern der Analysis und führen den Begriff der 
+In diesem Kapitel kommen wir zum Kern der Analysis und fÃ¼hren den Begriff der 
 \href{http://de.wikipedia.org/wiki/Differentialrechnung}{\emph{Ableitung}} einer Funktion ein. 
 Dies ist der wichtigste Begriff in der Analysis.  Die folgende formale Definition der Ableitung geht auf 
-\href{http://de.wikipedia.org/wiki/Augustin-Louis_Cauchy}{Augustin-Louis Cauchy} zurück.
+\href{http://de.wikipedia.org/wiki/Augustin-Louis_Cauchy}{Augustin-Louis Cauchy} zurÃ¼ck.
 
 
 \section{Der Begriff der Ableitung}
@@ -22,7 +22,7 @@ $\ds \frac{\mathrm{d}\,f}{\mathrm{d}x}(\widehat{x}) = \lim\limits_{h \rightarrow
 \\[0.3cm]
 Wir bezeichnen den Wert $\ds\frac{\mathrm{d}\,f}{\mathrm{d}x}(\widehat{x})$ als die \emph{Ableitung} der
 Funktion $f$ an der Stelle $\widehat{x}$.  Gelegentlich werden \\[0.2cm]
-wir für die Ableitung auch die Schreibweise 
+wir fÃ¼r die Ableitung auch die Schreibweise 
 $f'(\widehat{x})$ verwenden.
 \eod
 \end{Definition}
@@ -79,17 +79,17 @@ $
 \end{array}
 $
 \\[0.3cm]
-und $\lim\limits_{h \rightarrow 0} f(\widehat{x}+h) = f(\widehat{x})$ heißt gerade, dass $f$
+und $\lim\limits_{h \rightarrow 0} f(\widehat{x}+h) = f(\widehat{x})$ heiÃŸt gerade, dass $f$
 im Punkt $\widehat{x}$ stetig ist. \qed
 \vspace*{0.3cm}
 
 \examples
 \begin{enumerate}
-\item Die konstante Funktion $f := (x \mapsto c)$ hat überall die Ableitung
+\item Die konstante Funktion $f := (x \mapsto c)$ hat Ã¼berall die Ableitung
       $0$, denn es gilt \\[0.3cm]
       \hspace*{1.3cm}$\lim\limits_{h \rightarrow 0} \bruch{f(\widehat{x} + h) - f(\widehat{x})}{h} =
 \lim\limits_{h \rightarrow 0} \bruch{c - c}{h} = \lim\limits_{h \rightarrow 0} 0 = 0$.
-\item Die identische Funktion $\textsl{id} := (x \mapsto x)$ hat überall die Ableitung 1,
+\item Die identische Funktion $\textsl{id} := (x \mapsto x)$ hat Ã¼berall die Ableitung 1,
       denn es gilt: 
       \\[0.3cm]
       \hspace*{1.3cm}
@@ -102,19 +102,19 @@ im Punkt $\widehat{x}$ stetig ist. \qed
       \hspace*{1.3cm}
             $\lim\limits_{h \rightarrow 0} \bruch{\textsl{abs}(h) - \textsl{abs}(0)}{h}$
       \\[0.3cm]
-      nicht existiert.  Dazu betrachten wir zunächst die Folge $\folge{\frac{1}{n}}$.
+      nicht existiert.  Dazu betrachten wir zunÃ¤chst die Folge $\folge{\frac{1}{n}}$.
       Nehmen wir an, dass dieser Grenzwert existiert und den Wert $a$ hat.  
       Da \\[0.3cm]
       \hspace*{1.3cm}
       $\lim\limits_{n\rightarrow\infty} \frac{1}{n} = 0$ 
       \\[0.3cm]
-      ist, müsste nach Definition des Grenzwerts dann gelten: \\[0.3cm]
+      ist, mÃ¼sste nach Definition des Grenzwerts dann gelten: \\[0.3cm]
       \hspace*{1.3cm}
       $a = \ds \lim\limits_{h \rightarrow 0} \bruch{\textsl{abs}(h) - \textsl{abs}(0)}{h} = 
        \lim\limits_{n\rightarrow\infty} \frac{\textsl{abs}(\frac{1}{n})}{\frac{1}{n}} = 
        \lim\limits_{n\rightarrow\infty} \frac{\;\frac{1}{n}\;}{\frac{1}{n}} = 1 $.
       \\[0.3cm]
-      Betrachten wir andererseits die Folge $\folge{-\frac{1}{n}}$ und berücksichtigen,
+      Betrachten wir andererseits die Folge $\folge{-\frac{1}{n}}$ und berÃ¼cksichtigen,
       dass diese Folge ebenfalls gegen 0 konvergiert, so erhalten wir
       \\[0.3cm]
       \hspace*{1.3cm}
@@ -122,7 +122,7 @@ im Punkt $\widehat{x}$ stetig ist. \qed
        \lim\limits_{n\rightarrow\infty} \frac{\textsl{abs}(-\frac{1}{n})}{-\frac{1}{n}} = 
        \lim\limits_{n\rightarrow\infty} \frac{\;\frac{1}{n}\;}{-\frac{1}{n}} = -1$.
       \\[0.3cm]
-      Da $a$ nicht gleichzeitig die Werte $+1$ und $-1$ annehmen kann, müssen wir folgern,
+      Da $a$ nicht gleichzeitig die Werte $+1$ und $-1$ annehmen kann, mÃ¼ssen wir folgern,
       dass die Funktion $\textsl{abs}$ an der Stelle $\widehat{x} = 0$ nicht
       differenzierbar ist.  \eox
 \end{enumerate}
@@ -214,7 +214,7 @@ $r_2(h)$ gibt, so dass gilt:
 \item $f(\widehat{x}+h) = f(\widehat{x}) + h\cdot f'(\widehat{x}) + r_1(h)$ \quad mit $\lim\limits_{h \rightarrow 0} \bruch{r_1(h)}{h} = 0$,
 \item $g(\widehat{y}+h) = g(\widehat{y}) + h\cdot g'(\widehat{y}) + r_2(h)$ \quad mit $\lim\limits_{h \rightarrow 0} \bruch{r_2(h)}{h} = 0$.
 \end{enumerate}
-Damit finden wir für die Differenzen-Quotienten der Funktion $g \circ f$ im Punkt
+Damit finden wir fÃ¼r die Differenzen-Quotienten der Funktion $g \circ f$ im Punkt
 $\widehat{x}$: \\[0.3cm]
 \hspace*{1.3cm}
 $
@@ -228,7 +228,7 @@ $
 \end{array}
 $
 \\[0.3cm]
-Wenn wir jetzt den Grenzwert $h \rightarrow 0$ berechnen, dann müssen wir uns den letzten
+Wenn wir jetzt den Grenzwert $h \rightarrow 0$ berechnen, dann mÃ¼ssen wir uns den letzten
 Term genauer ansehen. Es gilt 
 \\[0.3cm] 
 \hspace*{1.3cm}
@@ -258,23 +258,23 @@ $
 \end{array}
 $
 \\[0.3cm]
-Der obige exakte Beweis ist recht umständlich.  Wir geben daher zusätzlich eine
-Plausibilitätsbetrachtung.  Nach Definition der Ableitung gilt 
+Der obige exakte Beweis ist recht umstÃ¤ndlich.  Wir geben daher zusÃ¤tzlich eine
+PlausibilitÃ¤tsbetrachtung.  Nach Definition der Ableitung gilt 
 \\[0.3cm]
 \hspace*{1.3cm}
 $g'(\widehat{y}) = \lim\limits_{h \rightarrow 0} \bruch{g(\widehat{y} + h) - g(\widehat{y})}{h}$
 \\[0.3cm]
-Für kleine Werte von $h$ gilt daher ungefähr 
+FÃ¼r kleine Werte von $h$ gilt daher ungefÃ¤hr 
 \\[0.2cm]
 \hspace*{1.3cm}
 $g(\widehat{y} + h) \approx g(\widehat{y}) + g'(\widehat{y})\cdot h$.
 \\[0.2cm]
-Analog finden wir für die Funktion $f$
+Analog finden wir fÃ¼r die Funktion $f$
 \\[0.2cm]
 \hspace*{1.3cm}
 $f(\widehat{x} + h) \approx f(\widehat{x}) + f'(\widehat{x})\cdot h$.
 \\[0.2cm]
-Damit finden wir für die Differenzen-Quotienten der Funktion $g \circ f$ im Punkt
+Damit finden wir fÃ¼r die Differenzen-Quotienten der Funktion $g \circ f$ im Punkt
 $\widehat{x}$: \\[0.3cm]
 \hspace*{1.3cm}
 $
@@ -289,12 +289,12 @@ $
 $
 \\[0.3cm]
 Die linke Seite der Gleichung stellt den Differenzen-Quotienten der Funktion $g\circ f$
-dar und muss daher für $h \rightarrow 0$ gegen die Ableitung $(g \circ f)(\widehat{x})$
+dar und muss daher fÃ¼r $h \rightarrow 0$ gegen die Ableitung $(g \circ f)(\widehat{x})$
 konvergieren. \hspace*{\fill} $\Box$
 
 
 \exercise
- Zeigen Sie, dass für alle natürlichen Zahlen $n$ gilt: 
+ Zeigen Sie, dass fÃ¼r alle natÃ¼rlichen Zahlen $n$ gilt: 
 \\[0.3cm]
 \hspace*{1.3cm}
 $\ds\frac{d\,x^n}{dx} = n \cdot x^{n-1}$.
@@ -305,7 +305,7 @@ Ist die Funktion $f$ als Potenzreihe definiert,
 \\[0.3cm]
 \hspace*{1.3cm} $\ds\sum\limits_{n=0}^\infty a_n \cdot  x^n$ 
 \\[0.3cm]
-und ist $R$ der Konvergenz-Radius dieser Potenzreihe, so ist $f$ für alle $x\in\mathbb{R}$
+und ist $R$ der Konvergenz-Radius dieser Potenzreihe, so ist $f$ fÃ¼r alle $x\in\mathbb{R}$
 mit $|x| < R$ differenzierbar und es gilt 
 \\[0.3cm]
 \hspace*{1.3cm} $\ds f'(x) = \sum\limits_{n=1}^\infty n \cdot a_n \cdot x^{n-1}$.
@@ -314,24 +314,24 @@ mit $|x| < R$ differenzierbar und es gilt
 
 \remark
 Der letzte Satz besagt, dass Potenzreihen innerhalb ihres Konvergenz-Radius gliedweise
-differenziert werden können.   Ein Beweis dieses Satzes ist mit den uns zur Verfügung
-stehenden Hilfsmitteln nicht möglich, da uns der Begriff der
-\href{https://en.wikipedia.org/wiki/Uniform_convergence}{\emph{gleichmäßigen Konvergenz}}
-einer Funktionen-Folge fehlt und wir nicht die Zeit haben, diesen Begriff einzuführen.  Um  Ihnen
-zu zeigen, dass es an dieser Stelle durchaus Probleme geben könnte, präsentiere ich ein
+differenziert werden kÃ¶nnen.   Ein Beweis dieses Satzes ist mit den uns zur VerfÃ¼gung
+stehenden Hilfsmitteln nicht mÃ¶glich, da uns der Begriff der
+\href{https://en.wikipedia.org/wiki/Uniform_convergence}{\emph{gleichmÃ¤ÃŸigen Konvergenz}}
+einer Funktionen-Folge fehlt und wir nicht die Zeit haben, diesen Begriff einzufÃ¼hren.  Um  Ihnen
+zu zeigen, dass es an dieser Stelle durchaus Probleme geben kÃ¶nnte, prÃ¤sentiere ich ein
 Beispiel, welches zeigt, dass  
-Grenzwertprozesse im Allgemeinen nicht ohne weitere Voraussetzungen vertauscht werden dürfen.
-Dazu definieren wir für alle $n \in \mathbb{N}^*$ die Funktion $f_n:\mathbb{R} \rightarrow \mathbb{R}$ als
+Grenzwertprozesse im Allgemeinen nicht ohne weitere Voraussetzungen vertauscht werden dÃ¼rfen.
+Dazu definieren wir fÃ¼r alle $n \in \mathbb{N}^*$ die Funktion $f_n:\mathbb{R} \rightarrow \mathbb{R}$ als
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds f_n(x) := \frac{\;\sin(n \cdot x)\;}{n}$.
 \\[0.2cm]
-Aus der Tatsache, dass für alle $x\in \mathbb{R}$ die Ungleichung $|\sin(x)| \leq 1$ gilt,  folgt
+Aus der Tatsache, dass fÃ¼r alle $x\in \mathbb{R}$ die Ungleichung $|\sin(x)| \leq 1$ gilt,  folgt
 \\[0.2cm]
 \hspace*{1.3cm}
 $f(x) := \ds\lim\limits_{n\rightarrow\infty} f_n(x) = \lim\limits_{n\rightarrow\infty} \frac{\;\sin(n \cdot x)\;}{n} = 0$. 
 \\[0.2cm]
-Wir definieren für alle $n\in\mathbb{N}^*$ die Funktion $g_n(x)$ als die Ableitung der Funktion $f_n(x)$:
+Wir definieren fÃ¼r alle $n\in\mathbb{N}^*$ die Funktion $g_n(x)$ als die Ableitung der Funktion $f_n(x)$:
 \\[0.2cm]
 \hspace*{1.3cm}
 $g_n(x) := f_n'(x) = \cos(n \cdot x)$.
@@ -341,8 +341,8 @@ Weiter definieren wir
 \hspace*{1.3cm}
 $g(x) := f'(x)$.
 \\[0.2cm]
-Wenn wir den Limes $n \rightarrow \infty$ mit dem Prozess des Differenzieren vertauschen dürften, dann
-würden wir erwarten, dass 
+Wenn wir den Limes $n \rightarrow \infty$ mit dem Prozess des Differenzieren vertauschen dÃ¼rften, dann
+wÃ¼rden wir erwarten, dass 
 \\[0.2cm]
 \hspace*{1.3cm}
 $
@@ -353,25 +353,25 @@ g(x) & = & \ds \df{} \lim\limits_{n\rightarrow\infty} \frac{\;\sin(n \cdot x)\;}
 \end{array}
 $
 \\[0.2cm]
-gelten würde.  
-Für $x = 0$ gilt aber
+gelten wÃ¼rde.  
+FÃ¼r $x = 0$ gilt aber
 \\[0.2cm]
 \hspace*{1.3cm}
 $\lim\limits_{n\rightarrow\infty} \;\cos(n \cdot 0) = \cos(0) = 1 \not= 0 = g(0)$.
 \\[0.2cm]
 Dieses Beispiel zeigt, dass Grenzwertprozesse im Allgemeinen \underline{nicht} vertauscht werden
-dürfen. 
+dÃ¼rfen. 
 \eox
 
 \examples
-Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.  
+Wir berechnen als nÃ¤chstes die Ableitung einiger wichtiger Funktionen.  
 \begin{enumerate}
 \item Die Exponential-Funktion $\exp(x)$ ist definiert als 
       \\[0.3cm]
       \hspace*{1.3cm}
       $\ds\exp(x) = \sum\limits_{n=0}^\infty \bruch{x^n}{n!}$.
       \\[0.3cm]
-      Nach dem letzten Satz gilt für die Ableitung der Exponential-Funktion 
+      Nach dem letzten Satz gilt fÃ¼r die Ableitung der Exponential-Funktion 
       \\[0.3cm]
       \hspace*{1.3cm}
       $\ds
@@ -380,7 +380,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
                              = \sum\limits_{n=0}^\infty \bruch{1}{n!} \cdot x^{n} = \exp(x)$,
       \\[0.3cm]
       die Ableitung der Exponential-Funktion ergibt also wieder die Exponential-Funktion!
-\item Um den natürlichen Logarithmus ableiten zu können, betrachten wir die Gleichung 
+\item Um den natÃ¼rlichen Logarithmus ableiten zu kÃ¶nnen, betrachten wir die Gleichung 
       \\[0.3cm]
       \hspace*{1.3cm}
       $\ln\bigl(\exp(x)\bigr) = x$.
@@ -398,8 +398,8 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       $\ds\frac{\mathrm{d}\;}{\mathrm{d}y}\ln(y) = \frac{1}{y}$.
 
       \remark
-      An dieser Stelle haben wir nicht gezeigt, dass der natürliche Logarithmus differenzierbar
-      ist.  Wir haben lediglich gezeigt, dass unter der Annahme, dass der natürliche Logarithmus
+      An dieser Stelle haben wir nicht gezeigt, dass der natÃ¼rliche Logarithmus differenzierbar
+      ist.  Wir haben lediglich gezeigt, dass unter der Annahme, dass der natÃ¼rliche Logarithmus
       differenzierbar ist, die Gleichung 
       \\[0.2cm]
       \hspace*{1.3cm}
@@ -416,7 +416,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
         \caption{Die Winkel-Funktionen am Einheitskreis.}
         \label{fig:circle}
       \end{figure}
-\item Um die Ableitung der Funktion $x \mapsto \sin(x)$ berechnen zu können, 
+\item Um die Ableitung der Funktion $x \mapsto \sin(x)$ berechnen zu kÃ¶nnen, 
       betrachten wir in Abbildung \ref{fig:circle} auf Seite \pageref{fig:circle} die Definition von
       Sinus und Tangens am Einheitskreis.  Aus der Definition von Sinus und Tangens folgt die Ungleichung 
       \\[0.3cm]
@@ -433,7 +433,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       \hspace*{1.3cm}
       $1 \geq \bruch{\sin(\varphi)}{\varphi} \geq \cos(\varphi)$
       \\[0.3cm]
-      Nun bilden wir den Grenzwert für $\varphi \rightarrow 0$:
+      Nun bilden wir den Grenzwert fÃ¼r $\varphi \rightarrow 0$:
       \\[0.3cm]
       \hspace*{1.3cm}
       $1 \geq \lim\limits_{\varphi \rightarrow 0} \bruch{\sin(\varphi)}{\varphi} \geq \lim\limits_{\varphi \rightarrow 0}\cos(\varphi)$
@@ -443,7 +443,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       \hspace*{1.3cm}
       $\lim\limits_{\varphi \rightarrow 0} \bruch{\sin(\varphi)}{\varphi} = 1$.
       \\[0.3cm]
-       Aus dem Geometrie-Unterricht ist das Additionstheorem für den Sinus 
+       Aus dem Geometrie-Unterricht ist das Additionstheorem fÃ¼r den Sinus 
        bekannt: 
        \\[0.3cm]
        \hspace*{1.3cm} $\sin(x+y) = \sin(x) \cdot \cos(y) + \cos(x) \cdot \sin(y)$.
@@ -473,7 +473,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
        \hspace*{1.3cm}
        $\sin(x) - \sin(y) = 2 \cdot \cos\left(\frac{x + y}{2}\right)\cdot \sin\left(\frac{x - y}{2}\right)$.
        \\[0.3cm]
-       Damit können wir die Ableitung des Sinus ausrechnen:
+       Damit kÃ¶nnen wir die Ableitung des Sinus ausrechnen:
        \\[0.3cm]
        \hspace*{1.3cm}
        $
@@ -491,7 +491,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       \\[0.3cm]
       \hspace*{1.3cm}
       $\ds\df{}\sin(x) = \cos(x)$.
-\item Die Ableitung des Kosinus könnte in analoger Weise berechnet werden, es ist aber 
+\item Die Ableitung des Kosinus kÃ¶nnte in analoger Weise berechnet werden, es ist aber 
       einfacher, wenn wir von den Gleichungen
       \\[0.3cm]
       \hspace*{1.3cm}
@@ -507,7 +507,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
                  & = & \sin(x) \cdot (-1) \\[0.3cm]
                  & = & -\,\sin(x). \\[0.3cm]
       \end{array}$
-\item Jetzt kann die Ableitung der Tangens-Funktion über die Quotienten-Regel berechnet 
+\item Jetzt kann die Ableitung der Tangens-Funktion Ã¼ber die Quotienten-Regel berechnet 
       werden: 
       \\[0.3cm]
       \hspace*{1.3cm}
@@ -532,7 +532,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       \hspace*{1.3cm}
       $\arctan'\bigl(\tan(x)\bigr) \cdot \df{} \tan(x) = 1$.
       \\[0.3cm]
-      Setzen wir hier die Ableitung für die Tangens-Funktion ein, so haben wir
+      Setzen wir hier die Ableitung fÃ¼r die Tangens-Funktion ein, so haben wir
       \\[0.3cm]
       \hspace*{1.3cm}
       $\ds \df{} \arctan\bigl(\tan(x)\bigr) \cdot \bruch{1}{\cos^2(x)} = 1$.
@@ -542,7 +542,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       \hspace*{1.3cm}
       $\ds \df{} \arctan\bigl(\tan(x)\bigr) = \cos^2(x)$.
       \\[0.3cm]
-      Den in dieser  Gleichung auftretenden Term $\cos^2(x)$ müssen wir durch einen Term ausdrücken, in dem
+      Den in dieser  Gleichung auftretenden Term $\cos^2(x)$ mÃ¼ssen wir durch einen Term ausdrÃ¼cken, in dem
       nur $\tan(x)$ auftritt.  Dazu betrachten wir die Definition der Tangens-Funktion:      
       \\[0.3cm]
       \hspace*{1.3cm}
@@ -557,7 +557,7 @@ Wir berechnen als nächstes die Ableitung einiger wichtiger Funktionen.
       \end{array}
       $
       \\[0.3cm]
-      Damit können wir also schreiben 
+      Damit kÃ¶nnen wir also schreiben 
       \\[0.3cm]
       \hspace*{1.3cm}
       $\arctan'\bigl(\tan(x)\bigr) = \bruch{1}{\tan^2(x) + 1}$.
@@ -605,17 +605,17 @@ $\ds \df{} \csc(x) = -\csc(x) \cdot \cot(x)$.
 \item Berechnen Sie die Ableitung der Funktion $x \mapsto \sqrt{x}$.  
 
       \textbf{Hinweis}: Verwenden Sie die Produkt-Regel oder die Ketten-Regel. 
-\item Es sei $p \in \mathbb{Z}$ und $q \in \mathbb{N}^*$.  Überlegen Sie, was die Ableitung der Funktion
+\item Es sei $p \in \mathbb{Z}$ und $q \in \mathbb{N}^*$.  Ãœberlegen Sie, was die Ableitung der Funktion
       \\[0.2cm]
       \hspace*{1.3cm}
       $\ds x \mapsto x^{\normalsize\frac{p}{q}}$
       \\[0.2cm]
       ist und beweisen Sie Ihre Behauptung.
 
-      \textbf{Hinweis}: Betrachten Sie zunächst den Fall $p = 1$.  \eox
+      \textbf{Hinweis}: Betrachten Sie zunÃ¤chst den Fall $p = 1$.  \eox
 \end{enumerate}
 
-\section{Mittelwert-Sätze}
+\section{Mittelwert-SÃ¤tze}
 \begin{Definition}[lokales Maximum] \lb
   Eine Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ hat im Punkt $\bar{x}\in \mathbb{R}$ genau dann ein \emph{lokales Maximum}, wenn 
   \\[0.2cm]
@@ -641,8 +641,8 @@ Maximum, wenn
 \hspace*{1.3cm}
 $\forall x \in D: f(x) \leq f(\bar{x})$
 \\[0.2cm]
-gilt.  Natürlich ist jedes globale Maximum auch ein lokales Maximum, aber die Umkehrung
-gilt im allgemeinen nicht.  Der nächste Satz liefert ein notwendiges Kriterium für das
+gilt.  NatÃ¼rlich ist jedes globale Maximum auch ein lokales Maximum, aber die Umkehrung
+gilt im allgemeinen nicht.  Der nÃ¤chste Satz liefert ein notwendiges Kriterium fÃ¼r das
 Auftreten eines lokalen Maximums.
 
 \begin{Satz}[\href{http://en.wikipedia.org/wiki/Fermat}{Pierre de Fermat}, 160?--1665] 
@@ -658,19 +658,19 @@ $\df{f}(\bar{x}) = 0$.
 \end{Satz}
 
 \proof
-Wir betrachten zunächst die Folge $\folge{\bar{x} + \frac{1}{n}}$.
+Wir betrachten zunÃ¤chst die Folge $\folge{\bar{x} + \frac{1}{n}}$.
 Da $f$ im Punkt $\bar{x}$  ein lokales Maximum besitzt, finden wir ein $\varepsilon$, so dass 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\forall x \in \mathbb{R}:\bigl( |x - \bar{x}| < \varepsilon \rightarrow f(x) \leq f(\bar{x})\bigr)$
 \\[0.2cm]
-gilt.  Falls $n$ eine natürliche Zahl ist, für die $n>\frac{1}{\varepsilon}$ gilt, so liegt  $\bar{x} + \frac{1}{n}$ in der 
-$\varepsilon$-Umgebung von $\bar{x}$.  Daher gilt für alle $n > \frac{1}{\varepsilon}$
+gilt.  Falls $n$ eine natÃ¼rliche Zahl ist, fÃ¼r die $n>\frac{1}{\varepsilon}$ gilt, so liegt  $\bar{x} + \frac{1}{n}$ in der 
+$\varepsilon$-Umgebung von $\bar{x}$.  Daher gilt fÃ¼r alle $n > \frac{1}{\varepsilon}$
 \\[0.3cm]
 \hspace*{1.3cm}
  $f\bigl(\bar{x} + \frac{1}{n}\bigr) \leq f(\bar{x})$. 
 \\[0.3cm]
-Damit gilt für den Differenzen-Quotienten
+Damit gilt fÃ¼r den Differenzen-Quotienten
 \\[0.3cm]
 \hspace*{1.3cm}
 $\bruch{f\Bigl(\bar{x} + \frac{1}{n}\Bigr) - f(\bar{x})}{\bar{x} + \frac{1}{n} - \bar{x}} \;=\;
@@ -683,17 +683,17 @@ gilt
 $\df{f}(\bar{x}) = \lim\limits_{n \rightarrow \infty} \bruch{f\Bigl(\bar{x} + \frac{1}{n}\Bigr) - f(\bar{x})}{\bar{x} + \frac{1}{n} - \bar{x}} \leq 0$.
 \\[0.3cm]
 Wir betrachten nun die Folge $\folge{\bar{x} - \frac{1}{n}}$.
-Wieder sei $\varepsilon$ so gewählt, dass 
+Wieder sei $\varepsilon$ so gewÃ¤hlt, dass 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\forall x \in \mathbb{R}:\bigl(|x - \bar{x}| < \varepsilon \rightarrow f(x) \leq f(\bar{x})\bigr)$
 \\[0.2cm]
 gilt.  Wenn $n\in \mathbb{N}^*$ ist und $n>\frac{1}{\varepsilon}$ gilt, liegt daher  $\bar{x} - \frac{1}{n}$ in der
-$\varepsilon$-Umgebung von $\bar{x}$.  Daher gilt für alle natürlichen Zahlen $n$ mit $n > \frac{1}{\varepsilon}$
+$\varepsilon$-Umgebung von $\bar{x}$.  Daher gilt fÃ¼r alle natÃ¼rlichen Zahlen $n$ mit $n > \frac{1}{\varepsilon}$
 \\[0.3cm]
 \hspace*{1.3cm} $f\bigl(\bar{x} - \frac{1}{n}\bigr) \leq f(\bar{x})$. 
 \\[0.3cm]
-Damit gilt für den Differenzen-Quotienten
+Damit gilt fÃ¼r den Differenzen-Quotienten
 \\[0.3cm]
 \hspace*{1.3cm}
 $\bruch{f\Bigl(\bar{x} - \frac{1}{n}\Bigr) - f(\bar{x})}{\bar{x} - \frac{1}{n} - \bar{x}} \;=\;
@@ -714,19 +714,19 @@ gezeigt.  Daraus folgt sofort $\df{f}(\bar{x}) = 0$. \qed
 
 \remark
 Der Satz bleibt richtig, wenn die Voraussetzung $f:\mathbb{R} \rightarrow \mathbb{R}$ zu 
-$f:D \rightarrow \mathbb{R}$ abgeschwächt wird, wenn also $f$ nicht mehr auf ganz $\mathbb{R}$
-definiert ist.  Dann muss allerdings zusätzlich sichergestellt werden,  
-dass es eine $\varepsilon$-Umgebung von $\bar{x}$ gibt, die vollständig in dem Definitions-Bereich
+$f:D \rightarrow \mathbb{R}$ abgeschwÃ¤cht wird, wenn also $f$ nicht mehr auf ganz $\mathbb{R}$
+definiert ist.  Dann muss allerdings zusÃ¤tzlich sichergestellt werden,  
+dass es eine $\varepsilon$-Umgebung von $\bar{x}$ gibt, die vollstÃ¤ndig in dem Definitions-Bereich
 $D$ liegt, es muss also ein $\varepsilon > 0$ geben, so dass $U_\varepsilon(\bar{x}) \subseteq D$ gilt.
 \eox
 
 \exercise
-Überlegen Sie, warum diese zusätzliche Bedingung notwendig ist. \eox
+Ãœberlegen Sie, warum diese zusÃ¤tzliche Bedingung notwendig ist. \eox
 
 \remark
 Analog zur Definition eines lokalen Maximums kann auch der Begriff eines \emph{lokalen Minimums}
 definiert werden.  Auch in einem lokalen Minimum $\bar{x}$ einer Funktion $f$ hat die Ableitung den Wert 0.  
-Um dies einzusehen, können wir die Funktion
+Um dies einzusehen, kÃ¶nnen wir die Funktion
 $g := \bigl(x \mapsto -f(x)\bigr)$ betrachten, denn die Funktion hat genau dann an der Stelle $\bar{x}$ ein
 lokales Maximum, wenn die Funktion $f$ dort ein lokales Minimum hat. \eox
 
@@ -741,14 +741,14 @@ lokales Maximum, wenn die Funktion $f$ dort ein lokales Minimum hat. \eox
 \end{Satz}
 
 Die wesentliche Idee des Beweises besteht darin zu zeigen, dass die Menge $\{f(x) \mid x \in [a,b]\}$ ein Supremum hat.
-Im nächsten Schritt wird dann gezeigt, dass dieses Supremum auch tatsächlich als Funktionswert auftritt.
-Wir müssen darauf verzichten, den Beweis auszuführen, denn dazu müssten wir zunächst den Begriff einer
-\blue{Teilfolge} einführen und dann den Satz von
-\href{https://de.wikipedia.org/wiki/Satz_von_Bolzano-Weierstraß}{Bolzano-Weierstraß} beweisen.  Das würde 
+Im nÃ¤chsten Schritt wird dann gezeigt, dass dieses Supremum auch tatsÃ¤chlich als Funktionswert auftritt.
+Wir mÃ¼ssen darauf verzichten, den Beweis auszufÃ¼hren, denn dazu mÃ¼ssten wir zunÃ¤chst den Begriff einer
+\blue{Teilfolge} einfÃ¼hren und dann den Satz von
+\href{https://de.wikipedia.org/wiki/Satz_von_Bolzano-WeierstraÃŸ}{Bolzano-WeierstraÃŸ} beweisen.  Das wÃ¼rde 
 uns zu lange aufhalten.
 
 \begin{Satz}[\href{http://en.wikipedia.org/wiki/Michel_Rolle}{Michel Rolle}, \label{satz:rolle} 1652 -- 1719]
-  Ist die Funktion \mbox{$f:[a,b]\rightarrow \mathbb{R}$} differenzierbar und gilt außer\-dem $f(a) = f(b)$, dann gibt es ein
+  Ist die Funktion \mbox{$f:[a,b]\rightarrow \mathbb{R}$} differenzierbar und gilt auÃŸer\-dem $f(a) = f(b)$, dann gibt es ein
   $\bar{x} \in (a,b)$, so dass gilt 
   \\[0.3cm]
   \hspace*{1.3cm}
@@ -757,10 +757,10 @@ uns zu lange aufhalten.
 
 \noindent
 \textbf{Beweis}: Es gibt zwei
-Fälle:
+FÃ¤lle:
 \begin{enumerate}
-\item Die Funktion $f$ ist konstant, für alle $x\in[a,b]$ gilt also $f(x) = f(a)$.
-      Da die Ableitung einer konstanten Funktion den Wert $0$ hat, gilt dann offenbar sogar für alle $x\in[a,b]$ 
+\item Die Funktion $f$ ist konstant, fÃ¼r alle $x\in[a,b]$ gilt also $f(x) = f(a)$.
+      Da die Ableitung einer konstanten Funktion den Wert $0$ hat, gilt dann offenbar sogar fÃ¼r alle $x\in[a,b]$ 
       \\[0.3cm]
       \hspace*{1.3cm} $\df{f}(x) = 0$.
 \item Da die Funktion $f$ differenzierbar ist, ist sie auch stetig und nimmt
@@ -771,7 +771,7 @@ Fälle:
       \hspace*{1.3cm}
       $\forall x \in [a,b]: f(x) \leq f(x_{\textsl{\footnotesize max}})$ \quad und \quad $\forall x \in [a,b]: f(x) \geq f(x_{\textsl{\footnotesize min}})$.
       \\[0.2cm]
-      Da wir jetzt voraussetzen können, dass die Funktion nicht konstant ist, und da
+      Da wir jetzt voraussetzen kÃ¶nnen, dass die Funktion nicht konstant ist, und da
       weiterhin $f(a) = f(b)$ gilt, muss 
       \\[0.2cm]
       \hspace*{1.3cm}
@@ -791,7 +791,7 @@ Fälle:
       $\df{f}\bigl(x_{\textsl{\footnotesize min}}\bigr) = 0$ \quad  oder \quad $\df{f}\bigl(x_{\textsl{\footnotesize max}}\bigr) = 0$.
       \hspace*{\fill} $\Box$
 \end{enumerate}
-Aus dem Satz von Rolle folgern wir später zwei wichtige Mittelwert-Sätze und den Satz von 
+Aus dem Satz von Rolle folgern wir spÃ¤ter zwei wichtige Mittelwert-SÃ¤tze und den Satz von 
 \textsl{L'H\^opital}.
 
 
@@ -801,22 +801,22 @@ Eine Konservendose ist ein Zylinder, dessen Volumen $V$ durch die Formel
 \hspace*{1.3cm}
 $V = \pi \cdot r^2 \cdot h$
 \\[0.2cm]
-gegeben ist.  Hier bezeichnet $r$ den Radius des Kreises der Grundfläche der Konservendose, während
-$h$ die Höhe der Konservendose bezeichnet.  Die Oberfläche der Konservendose ist durch die Formel
+gegeben ist.  Hier bezeichnet $r$ den Radius des Kreises der GrundflÃ¤che der Konservendose, wÃ¤hrend
+$h$ die HÃ¶he der Konservendose bezeichnet.  Die OberflÃ¤che der Konservendose ist durch die Formel
 \\[0.2cm]
 \hspace*{1.3cm}
 $O = 2 \cdot \pi \cdot r^2 + 2 \cdot \pi \cdot r \cdot h$
 \\[0.2cm]
-gegeben.  Nehmen Sie an, dass Sie eine Konservendose so konstruieren sollen, dass die Oberfläche
+gegeben.  Nehmen Sie an, dass Sie eine Konservendose so konstruieren sollen, dass die OberflÃ¤che
 dieser Konservendose bei einem fest vorgegebenem Volumen $V_0$  minimal wird.  Berechnen Sie das
-Verhältnis $\ds\frac{\;h\;}{r}$ der Höhe $h$ zum Radius $r$ für eine solche Dose.  \eox
+VerhÃ¤ltnis $\ds\frac{\;h\;}{r}$ der HÃ¶he $h$ zum Radius $r$ fÃ¼r eine solche Dose.  \eox
 
 \exercise
 Berechnen Sie das Maximum und das Minimum der Funktion $x \mapsto x - |x^2 + 2 \cdot x - 3|$ in dem Intervall $[-4,2]$.  \eox
 
 \begin{Satz}[\href{https://de.wikipedia.org/wiki/Mittelwertsatz_der_Differentialrechnung}{Mittelwert-Satz der Differential-Rechnung}, \href{http://de.wikipedia.org/wiki/Augustin-Louis_Cauchy}{Augustin-Louis Cauchy}, 1789--1857]
   \hspace*{\fill} \\
-  Ist die Funktion $f:[a,b] \rightarrow \mathbb{R}$ für alle $x\in[a,b]$ differenzierbar, 
+  Ist die Funktion $f:[a,b] \rightarrow \mathbb{R}$ fÃ¼r alle $x\in[a,b]$ differenzierbar, 
   so gilt: 
   \\[0.3cm]
   \hspace*{1.3cm}
@@ -837,7 +837,7 @@ und
 \\[0.0cm]
 \hspace*{1.3cm} $g(b) = f(b) - f(a) - \bruch{f(b) - f(a)}{b-a}\cdot (b-a) = f(b) - f(a) - \bigl(f(b) - f(a)\bigr) = 0$.
 \\[0.3cm]
-Damit gilt $g(a) = g(b)$ und folglich erfüllt die Funktion $g$ die Voraussetzung des Satzes von Rolle.  Also gibt es ein
+Damit gilt $g(a) = g(b)$ und folglich erfÃ¼llt die Funktion $g$ die Voraussetzung des Satzes von Rolle.  Also gibt es ein
 $c \in (a,b)$, so dass 
 \\[0.3cm]
 \hspace*{1.3cm}
@@ -868,8 +868,8 @@ $\langle a,f(a) \rangle$ und $\langle b,f(b) \rangle$  geht.
 
 
 \begin{Satz}[Erweiterter Mittelwert-Satz]
-  Sind die Funktionen $f,g:[a,b] \rightarrow \mathbb{R}$ für alle $x\in[a,b]$
-  differenzierbar und gilt $g'(x) \not= 0$ für alle $x \in [a,b]$,
+  Sind die Funktionen $f,g:[a,b] \rightarrow \mathbb{R}$ fÃ¼r alle $x\in[a,b]$
+  differenzierbar und gilt $g'(x) \not= 0$ fÃ¼r alle $x \in [a,b]$,
   so gilt: 
   \\[0.3cm]
   \hspace*{1.3cm}
@@ -889,7 +889,7 @@ Beweisen Sie den erweiterten Mittelwert-Satz.  Betrachten Sie dazu die Funktion
 \hspace*{1.3cm}
 $h(x) := \alpha \cdot f(x) - \beta \cdot g(x)$
 \\[0.2cm]
-und bestimmen Sie $\alpha$ und $\beta$ so, dass Sie auf die Funktion $h$ den Satz von Rolle anwenden können. \eox
+und bestimmen Sie $\alpha$ und $\beta$ so, dass Sie auf die Funktion $h$ den Satz von Rolle anwenden kÃ¶nnen. \eox
 \vspace*{0.3cm}
 
 % \solution
@@ -917,7 +917,7 @@ und bestimmen Sie $\alpha$ und $\beta$ so, dass Sie auf die Funktion $h$ den Sat
 % $
 % \\[0.2cm]
 % Nach dem Satz von Rolle finden wir also ein $c \in [a,b]$, so dass $\df{h}(c) = 0$ ist.  Setzen wir
-% $c$ in die Formel für $\df{h}(x)$ ein, so erhalten wir
+% $c$ in die Formel fÃ¼r $\df{h}(x)$ ein, so erhalten wir
 % \\[0.2cm]
 % \hspace*{1.3cm}
 % $0 = \bigl(g(b) - g(a) \bigr) \cdot \df{f}(c) - \bigl(f(b) - f(a)\bigr) \cdot \df{g}(c)$
@@ -930,9 +930,9 @@ und bestimmen Sie $\alpha$ und $\beta$ so, dass Sie auf die Funktion $h$ den Sat
 % und das ist die Behauptung.
 % \qed
 
-Der folgende Satz ist für die praktische Berechnung von Grenzwerten unentbehrlich.  Wir haben
+Der folgende Satz ist fÃ¼r die praktische Berechnung von Grenzwerten unentbehrlich.  Wir haben
 diesen Satz bereits mehrfach in der Vorlesung
-``\href{https://github.com/karlstroetmann/Algorithms/blob/master/Lecture-Notes/algorithms.pdf}{Algorithmen und Komplexität}''
+``\href{https://github.com/karlstroetmann/Algorithms/blob/master/Lecture-Notes/algorithms.pdf}{Algorithmen und KomplexitÃ¤t}''
 zur Berechnung von Grenzwerten benutzt.
 
 \begin{Satz}[Guillaume Fran\c{c}ois Antoine, Marquis de L'H\^opital, 1661--1704] \lb 
@@ -973,7 +973,7 @@ $
 
 
 \example
-Mit dem Satz von L'H\^opital können wir nun den Grenzwert
+Mit dem Satz von L'H\^opital kÃ¶nnen wir nun den Grenzwert
 $\ds\lim\limits_{x \rightarrow 0} \frac{\sin(x)}{x}$ noch einmal berechnen: 
 \\[0.1cm]
 \hspace*{1.3cm} $\ds\lim\limits_{x \rightarrow 0} \frac{\sin(x)}{x} = \lim\limits_{x \rightarrow 0}
@@ -993,7 +993,7 @@ ist.
 \eox
 
 \remark
-Der Satz von L'H\^opital behält seine Gültigkeit, wenn $x$ gegen Unendlich strebt.  Sind 
+Der Satz von L'H\^opital behÃ¤lt seine GÃ¼ltigkeit, wenn $x$ gegen Unendlich strebt.  Sind 
 $f,g:\mathbb{R} \rightarrow \mathbb{R}$ differenzierbare Funktionen, so dass der Grenzwert
 \\[0.3cm]
 \hspace*{1.3cm}
@@ -1016,7 +1016,7 @@ Wir geben ein Beispiel.  Es gilt
 $\ds\lim\limits_{x \rightarrow \infty} \frac{x}{\exp(x)} = \lim\limits_{x \rightarrow \infty} \frac{1}{\exp(x)} = 0$.
 \\[0.3cm]
 Wir haben es zwar nicht bewiesen, aber es kann gezeigt werden, dass der Satz von L'H\^opital  sich
-auch iteriert anwenden lässt.  Beispielsweise gilt
+auch iteriert anwenden lÃ¤sst.  Beispielsweise gilt
 \\[0.3cm]
 \hspace*{1.3cm}
 $\ds\lim\limits_{x \rightarrow \infty} \frac{x^2}{\exp(x)} = \lim\limits_{x \rightarrow \infty}
@@ -1027,26 +1027,26 @@ Berechnen Sie den Grenzwert \quad $\ds\lim\limits_{x \rightarrow 0} \frac{\cos(x
 
 
 \begin{Definition}[Schnelleres Wachstum] \lb
-  Wir sagen, dass die Funktion $x \mapsto f(x)$ für $x \rightarrow \infty$ \emph{schneller als} die
-  Funktion $x \mapsto g(x)$ \emph{wächst}, falls 
+  Wir sagen, dass die Funktion $x \mapsto f(x)$ fÃ¼r $x \rightarrow \infty$ \emph{schneller als} die
+  Funktion $x \mapsto g(x)$ \emph{wÃ¤chst}, falls 
   \\[0.2cm]
   \hspace*{1.3cm}
   $\ds \lim\limits_{x \rightarrow \infty} \frac{g(x)}{f(x)} = 0$ \quad gilt. \eox
 \end{Definition}
 
 \exercise
-Zeigen Sie, dass für alle natürlichen Zahlen $n$ gilt: 
+Zeigen Sie, dass fÃ¼r alle natÃ¼rlichen Zahlen $n$ gilt: 
 \\[0.3cm]
 \hspace*{1.3cm} $\lim\limits_{x \rightarrow \infty} \bruch{x^n}{\exp(x)} = 0$.
 \\[0.3cm]
-Damit sehen wir, dass die Exponential-Funktion schneller wächst als jede Potenz.  
+Damit sehen wir, dass die Exponential-Funktion schneller wÃ¤chst als jede Potenz.  
 \eox
 
 \exercise
 \begin{enumerate}[(a)]
-\item Zeigen Sie, dass die Funktion $\ds x \mapsto \exp\bigl(\ln(x) \cdot \ln(x)\bigr)$ für alle $n \in \mathbb{N}$ schneller
-      als die Funktion $x \mapsto x^n$ wächst.
-\item Zeigen Sie, dass die Funktion $\ds x \mapsto \exp(x)$ schneller wächst als die Funktion
+\item Zeigen Sie, dass die Funktion $\ds x \mapsto \exp\bigl(\ln(x) \cdot \ln(x)\bigr)$ fÃ¼r alle $n \in \mathbb{N}$ schneller
+      als die Funktion $x \mapsto x^n$ wÃ¤chst.
+\item Zeigen Sie, dass die Funktion $\ds x \mapsto \exp(x)$ schneller wÃ¤chst als die Funktion
       $\ds x \mapsto \exp\bigl(\ln(x) \cdot \ln(x)\bigr)$. \eox
 \end{enumerate} 
 
@@ -1057,7 +1057,7 @@ Berechnen Sie die folgenden Grenzwerte:
 \item $\ds\lim\limits_{x \rightarrow \infty} \sqrt{x + \sqrt{x\;}\;} - \sqrt{x\;}$.  \eox
 \end{enumerate}
 
-\section{Monotonie und Konvexität}
+\section{Monotonie und KonvexitÃ¤t}
 Im Folgenden bezeichnet $D$ entweder ein
 \href{http://de.wikipedia.org/wiki/Intervall_(Mathematik)}{Intervall} der Form
 \\[0.2cm]
@@ -1067,7 +1067,7 @@ $(a, b]$, \quad
 $[a, b)$, \quad    
 $(a, b)$,
 \\[0.2cm]
-ein unbeschränktes Intervall der Form
+ein unbeschrÃ¤nktes Intervall der Form
 \\[0.2cm]
 \hspace*{1.3cm}
 $[a, \infty)$, \quad      
@@ -1083,12 +1083,12 @@ oder die Menge $\mathbb{R}$ der reellen Zahlen.
   \hspace*{1.3cm}
   $\forall x,y \in D:\bigl(x < y \rightarrow f(x) \leq f(y)\bigr)$
   \\[0.2cm]
-  gilt.  Die Funktion $f$ ist {\blue{streng monoton steigend}}, wenn die schärfere Bedingung
+  gilt.  Die Funktion $f$ ist {\blue{streng monoton steigend}}, wenn die schÃ¤rfere Bedingung
   \\[0.2cm]
   \hspace*{1.3cm}
   $\forall x,y \in D:\bigl(x < y \rightarrow f(x) < f(y)\bigr)$
   \\[0.2cm]
-  erfüllt ist.  Weiter heißt  $f$ {\blue{monoton fallend}}, wenn
+  erfÃ¼llt ist.  Weiter heiÃŸt  $f$ {\blue{monoton fallend}}, wenn
   \\[0.2cm]
   \hspace*{1.3cm}
   $\forall x,y \in D:\bigl(x < y \rightarrow f(x) \geq f(y)\bigr)$
@@ -1113,7 +1113,7 @@ oder die Menge $\mathbb{R}$ der reellen Zahlen.
 \textbf{Beweis}: Da es sich bei diesem Beweis um eine ``genau-dann-wenn''-Aussage handelt, spalten wir
 den Beweis in zwei Teile auf.
 \begin{enumerate}
-\item[``$\Rightarrow$'':]  Wir nehmen zunächst an, dass $f$ monoton steigend ist und zeigen, dass
+\item[``$\Rightarrow$'':]  Wir nehmen zunÃ¤chst an, dass $f$ monoton steigend ist und zeigen, dass
       dann $f'(x) \geq 0$ gilt.  Die Ableitung ist definiert als der Grenzwert 
       \\[0.3cm]
       \hspace*{1.3cm} $f'(x) = \lim\limits_{h \rightarrow 0} \bruch{f(x+h) - f(x)}{h}$.
@@ -1122,16 +1122,16 @@ den Beweis in zwei Teile auf.
       \\[0.3cm]
       \hspace*{1.3cm} $\bruch{f(x+h) - f(x)}{h}$
       \\[0.3cm]
-      für alle $h > 0$ größer oder gleich 0 ist. Aus $h > 0$ folgt $x + h > x$.  Aus der Monotonie von $f$
+      fÃ¼r alle $h > 0$ grÃ¶ÃŸer oder gleich 0 ist. Aus $h > 0$ folgt $x + h > x$.  Aus der Monotonie von $f$
       folgt dann,  dass $f(x+h) \geq f(x)$ ist.  Also gilt $f(x+h)-f(x) \geq 0$ und daraus folgt
       \\[0.3cm]
       \hspace*{1.3cm} $\bruch{f(x+h) - f(x)}{h} \geq 0$.
       \\[0.3cm]
-      Da die Ableitung $f'(x)$ als Grenzwert des Differenzen-Quotient für $h$ gegen $0$ definiert ist, muss
+      Da die Ableitung $f'(x)$ als Grenzwert des Differenzen-Quotient fÃ¼r $h$ gegen $0$ definiert ist, muss
       $f'(x) \geq 0$  gelten.
-\item[``$\Leftarrow$'':] Wir nehmen nun an, dass für alle $x\in D$ die Ungleichung $f'(x) \geq 0$ gilt und
-      zeigen, dass $f$ dann monoton steigend ist.  Diesen Beweis führen wir indirekt.
-      Wir nehmen an, es gäbe $x,y\in D$ mit 
+\item[``$\Leftarrow$'':] Wir nehmen nun an, dass fÃ¼r alle $x\in D$ die Ungleichung $f'(x) \geq 0$ gilt und
+      zeigen, dass $f$ dann monoton steigend ist.  Diesen Beweis fÃ¼hren wir indirekt.
+      Wir nehmen an, es gÃ¤be $x,y\in D$ mit 
       \\[0.2cm]
       \hspace*{1.3cm} $x < y$ \quad aber \quad $f(x) > f(y)$.
       \\[0.2cm]
@@ -1140,7 +1140,7 @@ den Beweis in zwei Teile auf.
       \hspace*{1.3cm} $f'(z) = \bruch{f(y) - f(x)}{y - x}$
       \\[0.3cm]
       gilt.  Aus $x < y$ folgt  $y - x > 0$ und aus $f(x) > f(y)$ folgt $f(y) - f(x) <0$.
-      Damit hätten wir dann aber $f'(z) < 0$ im Widerspruch zur Voraussetzung.
+      Damit hÃ¤tten wir dann aber $f'(z) < 0$ im Widerspruch zur Voraussetzung.
       \qed
 \end{enumerate} 
 \vspace*{0.1cm}
@@ -1148,7 +1148,7 @@ den Beweis in zwei Teile auf.
 \noindent
 In Analogie zum letzten Satz kann gezeigt werden, dass eine differenzierbare Funktion 
 $f:D \rightarrow \mathbb{R}$ genau dann monoton
-fallend ist, wenn für alle $x\in D$ die Ungleichung $f'(x) \leq 0$ gilt.
+fallend ist, wenn fÃ¼r alle $x\in D$ die Ungleichung $f'(x) \leq 0$ gilt.
 
 \exercise
 Die Funktion $f:D \rightarrow \mathbb{R}$ sei differenzierbar und es gelte
@@ -1163,7 +1163,7 @@ Zeigen Sie, dass die Funktion $f$ dann \underline{stren}g monoton steigend ist.
 \textbf{Bemerkung:}
 Die Funktion $x \mapsto x^3$ ist streng monoton steigend, aber an der Stelle $x=0$
 verschwindet die Ableitung dieser Funktion.  Dies zeigt, dass sich die Aussage des letzten
-Satzes nicht umkehren lässt. \eox
+Satzes nicht umkehren lÃ¤sst. \eox
 
 
 \begin{Definition}[strenges lokales Minimum] \lb
@@ -1177,13 +1177,13 @@ Satzes nicht umkehren lässt. \eox
 \end{Definition}
 
 \noindent
-\textbf{Bemerkung}:  Der Begriff des {\blue{strengen lokalen Maximum}} lässt sich
+\textbf{Bemerkung}:  Der Begriff des {\blue{strengen lokalen Maximum}} lÃ¤sst sich
 analog definieren. 
 \pagebreak
 
 \begin{Satz} \label{satz:minimum}
   Die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ sei zweimal differenzierbar, die
-  zweite Ableitung $f''(x)$ sei stetig und für
+  zweite Ableitung $f''(x)$ sei stetig und fÃ¼r
   ein $x_0 \in \mathbb{R}$ gelte
   \\[0.2cm]
   \hspace*{1.3cm}
@@ -1192,7 +1192,7 @@ analog definieren.
   Dann hat die Funktion $f$ im Punkt $x_0$ ein strenges lokales Minimum.
 \end{Satz}
 
-\proof Da die zweite Ableitung $f''(x)$ stetig ist, können wir $\varepsilon := f''(x_0) > 0$
+\proof Da die zweite Ableitung $f''(x)$ stetig ist, kÃ¶nnen wir $\varepsilon := f''(x_0) > 0$
 setzen und finden dann ein $\delta > 0$, so dass
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1200,7 +1200,7 @@ setzen und finden dann ein $\delta > 0$, so dass
     |x - x_0| < \delta \rightarrow |f''(x) - f''(x_0)| < \varepsilon = f''(x_0)\bigr)
 $.
 \\[0.2cm]
-gilt.  Subtrahieren wir $|f''(x) - f''(x_0)|$ auf beiden Seiten dieser Gleichung, so folgt, dass für
+gilt.  Subtrahieren wir $|f''(x) - f''(x_0)|$ auf beiden Seiten dieser Gleichung, so folgt, dass fÃ¼r
 alle $x \in \mathbb{R}$ mit $|x - x_0| < \delta$ die Ungleichung
 \\[0.2cm]
 \hspace*{1.3cm} $f''(x_0) - |f''(x) - f''(x_0)| > 0$
@@ -1208,11 +1208,11 @@ alle $x \in \mathbb{R}$ mit $|x - x_0| < \delta$ die Ungleichung
 gilt.  Wir behaupten, dass dann
 \begin{equation}
   \label{eq:minimum}
- f''(x) > 0 \quad \mbox{für alle $x \in \mathbb{R}$ mit $|x - x_0| < \delta$} 
+ f''(x) > 0 \quad \mbox{fÃ¼r alle $x \in \mathbb{R}$ mit $|x - x_0| < \delta$} 
 \end{equation}
 gilt.
-Zum Nachweis dieser Behauptung führen wir eine Fallunterscheidung bezüglich der relativen
-Größe von $f''(x)$ und $f''(x_0)$ durch.
+Zum Nachweis dieser Behauptung fÃ¼hren wir eine Fallunterscheidung bezÃ¼glich der relativen
+GrÃ¶ÃŸe von $f''(x)$ und $f''(x_0)$ durch.
 \begin{enumerate}
 \item Fall: $f''(x) < f''(x_0)$.  Dann gilt 
       \\[0.2cm]
@@ -1229,33 +1229,33 @@ Größe von $f''(x)$ und $f''(x_0)$ durch.
 \item Fall: $f''(x) \geq f''(x_0)$.  
 
       In diesem Fall folgt die Behauptung sofort aus der Voraussetzung
-      $f''(x_0) > 0$ und der Transitivität der Relation $>$.
+      $f''(x_0) > 0$ und der TransitivitÃ¤t der Relation $>$.
 \end{enumerate}
 Zusammen mit dem Satz \ref{satz:monoton-diff} zeigt die Ungleichung (\ref{eq:minimum}), dass die Funktion
-$x \mapsto f'(x)$ in der $\delta$-Umgebung von $x_0$ streng monoton steigend ist.  Da außerdem
+$x \mapsto f'(x)$ in der $\delta$-Umgebung von $x_0$ streng monoton steigend ist.  Da auÃŸerdem
 $f'(x_0) = 0$ gilt, folgt insgesamt 
 \\[0.2cm]
 \hspace*{1.3cm}
-$f'(x) < 0$ \quad für alle $x\in U_\delta(x_0)$ mit $x < x_0$ \quad und \quad \\[0.2cm]
+$f'(x) < 0$ \quad fÃ¼r alle $x\in U_\delta(x_0)$ mit $x < x_0$ \quad und \quad \\[0.2cm]
 \hspace*{1.3cm}
-$f'(x) > 0$ \quad für alle $x\in U_\delta(x_0)$ mit $x > x_0$.
+$f'(x) > 0$ \quad fÃ¼r alle $x\in U_\delta(x_0)$ mit $x > x_0$.
 \\[0.2cm]
-Damit ist die Funktion $f$ innerhalb der $\delta$-Umgebung $U_\delta(x_0)$ für $x < x_0$
-streng monoton fallend und für $x > x_0$ streng monoton wachsend.  Dann muss $f$ aber ein strenges lokales
+Damit ist die Funktion $f$ innerhalb der $\delta$-Umgebung $U_\delta(x_0)$ fÃ¼r $x < x_0$
+streng monoton fallend und fÃ¼r $x > x_0$ streng monoton wachsend.  Dann muss $f$ aber ein strenges lokales
 Minimum im Punkt $x_0$ haben. \qed
 
 
 \noindent
-\textbf{Bemerkung}: Falls für die Funktion $f$ die Bedingung
+\textbf{Bemerkung}: Falls fÃ¼r die Funktion $f$ die Bedingung
 \\[0.2cm]
 \hspace*{1.3cm}
 $f'(x_0) = 0 \wedge f''(x_0) < 0$.
 \\[0.2cm]
-erfüllt ist, dann hat die Funktion an der Stelle $x_0$ ein strenges lokales Maximum. \eox
+erfÃ¼llt ist, dann hat die Funktion an der Stelle $x_0$ ein strenges lokales Maximum. \eox
 
 
 \begin{Definition}[konvex, konkav]
-Eine Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ heißt {\blue{konvex}} genau dann, wenn 
+Eine Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ heiÃŸt {\blue{konvex}} genau dann, wenn 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\forall x_1,x_2 \in \mathbb{R}:\forall t\in [0,1]: \Bigl(
@@ -1274,19 +1274,19 @@ ist
 \hspace*{1.3cm}
 $\ds g(x) = \frac{x-x_1}{x_2-x_1}\cdot f(x_2) + \frac{x-x_2}{x_1-x_2}\cdot f(x_1)$.
 \\[0.2cm]
-Sie können dies sofort verifizieren, denn offenbar ist der Ausdruck $g(x)$  linear in der Variablen $x$ und
+Sie kÃ¶nnen dies sofort verifizieren, denn offenbar ist der Ausdruck $g(x)$  linear in der Variablen $x$ und
 andererseits gilt
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds g(x_1) = \frac{x_1-x_1}{x_2-x_1}\cdot f(x_2)+\frac{x_1-x_2}{x_1-x_2}\cdot f(x_1) = f(x_1)$
 \\[0.2cm]
-und analog sehen wir, dass auch $g(x_2) = f(x_2)$ ist.  Die Tatsache, dass $f(x)$ für $x \in [x_1,x_2]$
+und analog sehen wir, dass auch $g(x_2) = f(x_2)$ ist.  Die Tatsache, dass $f(x)$ fÃ¼r $x \in [x_1,x_2]$
 unterhalb der Geraden $g(x)$ liegt, bedeutet, dass
 \\[0.2cm]
 \hspace*{1.3cm}
-$f(x) \leq g(x)$  \quad für alle $x \in [x_1,x_2]$
+$f(x) \leq g(x)$  \quad fÃ¼r alle $x \in [x_1,x_2]$
 \\[0.2cm]
-gilt.  Jedes $x \in [x_1,x_2]$ lässt sich in der Form
+gilt.  Jedes $x \in [x_1,x_2]$ lÃ¤sst sich in der Form
 \\[0.2cm]
 \hspace*{1.3cm}
 $x = t \cdot x_1 + (1-t) \cdot x_2$
@@ -1309,10 +1309,10 @@ $
 \end{array}
 $
 \\[0.2cm]
-und das ist genau die Definition der Konvexität.
+und das ist genau die Definition der KonvexitÃ¤t.
 \vspace*{0.2cm}
 
-Eine Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ heißt {\blue{konkav}} genau dann, wenn 
+Eine Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ heiÃŸt {\blue{konkav}} genau dann, wenn 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\forall x_1,x_2 \in \mathbb{R}:\forall t\in [0,1]: \Bigl(
@@ -1344,7 +1344,7 @@ zusammen mit einer Sekante $g$.
 
 
 
-\begin{Lemma}[Invarianz der Konvexität unter linearen Transformationen]
+\begin{Lemma}[Invarianz der KonvexitÃ¤t unter linearen Transformationen]
   \label{lemma:konvex_invarianz} \lb
   Die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ sei konvex und es seien $\alpha, \beta \in \mathbb{R}$.
   Definieren wir die Funktion $g:\mathbb{R} \rightarrow \mathbb{R}$ als
@@ -1352,7 +1352,7 @@ zusammen mit einer Sekante $g$.
   \hspace*{1.3cm}
   $g(x) := f(x) + \alpha \cdot x + \beta$,
   \\[0.2cm]
-  so ist auch die Funktion $g$ konvex.  Eine entsprechende Aussage gilt auch für konkave Funktionen.
+  so ist auch die Funktion $g$ konvex.  Eine entsprechende Aussage gilt auch fÃ¼r konkave Funktionen.
 \end{Lemma}
 
 \exercise
@@ -1369,11 +1369,11 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
 \noindent
 \textbf{Beweis}: Wir spalten den Beweis in zwei Teile auf.
 \begin{enumerate}
-\item[``$\Rightarrow$'':] Wir führen den Nachweis indirekt und nehmen an, dass es ein $x_0 \in \mathbb{R}$
-  gibt, so dass $f''(x_0) < 0$ ist.  Ähnlich wie im Beweis von Satz \ref{satz:minimum} folgt daraus, dass
+\item[``$\Rightarrow$'':] Wir fÃ¼hren den Nachweis indirekt und nehmen an, dass es ein $x_0 \in \mathbb{R}$
+  gibt, so dass $f''(x_0) < 0$ ist.  Ã„hnlich wie im Beweis von Satz \ref{satz:minimum} folgt daraus, dass
   es eine $\delta_1$-Umgebung $U_{\delta_1}(x_0)$ gibt, so dass
   \\[0.2cm]
-  \hspace*{1.3cm} $f''(x) < 0$ \quad für alle $x \in U_{\delta_1}(x_0)$ 
+  \hspace*{1.3cm} $f''(x) < 0$ \quad fÃ¼r alle $x \in U_{\delta_1}(x_0)$ 
   \\[0.2cm]
   gilt.  Wir definieren eine Funktion $g:\mathbb{R} \rightarrow \mathbb{R}$ durch
   \\[0.2cm]
@@ -1394,9 +1394,9 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
   $x_0$, so dass
   \\[0.2cm]
   \hspace*{1.3cm}
-  $g(x) < g(x_0)$ \quad für alle $x \in U_{\delta_2}(x_0)$
+  $g(x) < g(x_0)$ \quad fÃ¼r alle $x \in U_{\delta_2}(x_0)$
   \\[0.2cm]
-  gilt.  O.B.d.A. können wir voraussetzen, dass $\delta_2 \leq \delta_1$ gilt.  
+  gilt.  O.B.d.A. kÃ¶nnen wir voraussetzen, dass $\delta_2 \leq \delta_1$ gilt.  
   Nach dem Lemma \ref{lemma:konvex_invarianz} wissen wir, dass die Funktion $g$ ebenfalls konvex ist.
   Definieren wir
 \\[0.2cm]
@@ -1435,19 +1435,19 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
   \\[0.2cm]
   Diese Ungleichung steht aber im Widerspruch zur Ungleichung (\ref{eq:konvex2}).
 \item[``$\Leftarrow$'':]  Es seien $x_1$, $x_2$ und $t \in [0,1]$ gegeben.  O.B.d.A. sei weiter
-  $x_1 < x_2$. Wir definieren zunächst
+  $x_1 < x_2$. Wir definieren zunÃ¤chst
   \\[0.2cm]
   \hspace*{1.3cm}
   $x_0 := t \cdot x_1 + (1 - t) \cdot x_2$
   \\[0.2cm]
-  Es lässt sich sofort nachrechnen, dass dann $x_1 < x_0 < x_2$ gilt.  Nach dem Mittelwert-Satz der
+  Es lÃ¤sst sich sofort nachrechnen, dass dann $x_1 < x_0 < x_2$ gilt.  Nach dem Mittelwert-Satz der
   Differential-Rechnung gibt es jeweils ein $c_1 \in (x_1,x_0)$ und ein $c_2 \in (x_0,x_2)$, so dass
   \\[0.2cm]
   \hspace*{1.3cm}
   $f'(c_1) = \bruch{f(x_0) - f(x_1)}{x_0 - x_1}$  \quad und \quad
   $f'(c_2) = \bruch{f(x_2) - f(x_0)}{x_2 - x_0}$  
   \\[0.2cm]
-  gilt.  Da $f''(x) \geq 0$ ist, wissen wir außerdem, dass die Funktion $f'(x)$ monoton steigend ist.
+  gilt.  Da $f''(x) \geq 0$ ist, wissen wir auÃŸerdem, dass die Funktion $f'(x)$ monoton steigend ist.
   Da offenbar $c_1 \leq c_2$ ist, folgt daraus die Ungleichung $f'(c_1) \leq f'(c_2)$ und damit gilt
   \begin{equation}
     \label{eq:konvex3}
@@ -1470,13 +1470,13 @@ $f$  konvex \quad $\Leftrightarrow$ \quad $\forall x \in \mathbb{R}: f''(x) \geq
   $t \cdot \bigl(f(x_0) - f(x_1)\bigr) \leq (1 - t) \cdot \bigl(f(x_2) - f(x_0)\bigr)$.
   \\[0.2cm]
   Addieren wir auf beiden Seiten der Gleichung $(1 - t) \cdot f(x_0)$ und $t \cdot f(x_1)$
-  und setzen dann noch für $x_0$ den Wert $t \cdot x_1 + (1-t)\cdot x_2$ ein, so erhalten wir
+  und setzen dann noch fÃ¼r $x_0$ den Wert $t \cdot x_1 + (1-t)\cdot x_2$ ein, so erhalten wir
   die Ungleichung
   \\[0.2cm]
   \hspace*{1.3cm}
   $f\bigl(t \cdot x_1 + (1-t)\cdot x_2\bigr) \leq t \cdot f(x_1) + (1-t) \cdot f(x_2)$.
   \\[0.2cm]
-  Das ist aber gerade die Konvexität der Funktion $f$. \qed
+  Das ist aber gerade die KonvexitÃ¤t der Funktion $f$. \qed
 \end{enumerate}
 
 
@@ -1486,7 +1486,7 @@ Wir haben die Exponential-Funktion als die Potenzreihe
 \hspace*{1.3cm}
 $\ds\exp(x) := \sum\limits_{n=0}^\infty \bruch{1}{n!} \cdot x^{n}$ 
 \\[0.2cm]
-definiert und gesehen, dass diese Potenzreihe für alle $x \in \mathbb{R}$ konvergiert.
+definiert und gesehen, dass diese Potenzreihe fÃ¼r alle $x \in \mathbb{R}$ konvergiert.
 Wir definieren nun die \href{https://de.wikipedia.org/wiki/Eulersche_Zahl}{Eulersche Zahl}
 $\mathrm{e}$ (\href{http://de.wikipedia.org/wiki/Leonhard_Euler}{Leonhard Euler},
 1707--1783) mit Hilfe der Exponential-Funktion als
@@ -1496,28 +1496,28 @@ $\mathrm{e} := \exp(1) = \sum\limits_{n=0}^\infty \bruch{1}{n!} =
   2.718\,281\,828\,459\,045\,235\,360\,287\,471\,352\,662\,497\,757\,247\,093\,\cdots
 $.
 \\[0.2cm]
-Wir wollen in diesem Abschnitt zeigen, dass für die Exponential-Funktion die Gleichung 
+Wir wollen in diesem Abschnitt zeigen, dass fÃ¼r die Exponential-Funktion die Gleichung 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\exp(x) = \mathrm{e}^x$ \quad 
 \\[0.2cm]
-gilt.  Zum Nachweis der oben behaupteten Gleichung benötigen wir das folgende Lemma.
+gilt.  Zum Nachweis der oben behaupteten Gleichung benÃ¶tigen wir das folgende Lemma.
 
 \begin{Lemma} \label{lemma:0_ableitung}
-Ist die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ für alle $x \in \mathbb{R}$
+Ist die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ fÃ¼r alle $x \in \mathbb{R}$
 differenzierbar und gilt
 \\[0.2cm]
 \hspace*{1.3cm}
-$f'(x) = 0$ \quad für alle $x \in \mathbb{R}$
+$f'(x) = 0$ \quad fÃ¼r alle $x \in \mathbb{R}$
 \\[0.2cm]
 so ist die Funktion $f$ konstant:  Es gibt dann ein $c \in \mathbb{R}$ so dass
 \\[0.2cm]
 \hspace*{1.3cm}
-$f(x) = c$ \quad für alle $x \in \mathbb{R}$ ist.
+$f(x) = c$ \quad fÃ¼r alle $x \in \mathbb{R}$ ist.
 \end{Lemma}
 
 \proof
-Wir betrachten zwei beliebige Zahlen $x_1, x_2\in \mathbb{R}$, für die
+Wir betrachten zwei beliebige Zahlen $x_1, x_2\in \mathbb{R}$, fÃ¼r die
 \\[0.2cm]
 \hspace*{1.3cm}
 $x_1 \not= x_2$ 
@@ -1542,26 +1542,26 @@ Multiplikation dieser Gleichung mit $x_2 - x_1$ liefert die Gleichung
 \hspace*{1.3cm}
 $0 = f(x_2) - f(x_1)$
 \\[0.2cm]
-und daraus folgt sofort $f(x_1) = f(x_2)$.  Damit ist gezeigt, dass die Funktion $f$ für alle
+und daraus folgt sofort $f(x_1) = f(x_2)$.  Damit ist gezeigt, dass die Funktion $f$ fÃ¼r alle
 Argumente den selben Wert liefert und also konstant ist. \qed
 
 \exercise
 Zeigen Sie: Ist die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ zweimal differenzierbar und gilt
-$f''(x) = 0$ für alle $x \in \mathbb{R}$, so gibt es Zahlen $c,d \in \mathbb{R}$, so dass 
+$f''(x) = 0$ fÃ¼r alle $x \in \mathbb{R}$, so gibt es Zahlen $c,d \in \mathbb{R}$, so dass 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\forall x \in \mathbb{R}: f(x) = c \cdot x + d$
 \\[0.2cm]
-gilt.  Überlegen  Sie, wie Sie diese Aussage so verallgemeinern können, dass die verallgemeinerte Aussage
-für beliebige $n$-mal differenzierbare 
-Funktionen $f:\mathbb{R} \rightarrow \mathbb{R}$ gilt, für deren $n$-te Ableitung 
+gilt.  Ãœberlegen  Sie, wie Sie diese Aussage so verallgemeinern kÃ¶nnen, dass die verallgemeinerte Aussage
+fÃ¼r beliebige $n$-mal differenzierbare 
+Funktionen $f:\mathbb{R} \rightarrow \mathbb{R}$ gilt, fÃ¼r deren $n$-te Ableitung 
 \\[0.2cm]
 \hspace*{1.3cm}
-$f^{(n)}(x) = 0$ \quad für alle $x \in \mathbb{R}$ ist.  \eox
+$f^{(n)}(x) = 0$ \quad fÃ¼r alle $x \in \mathbb{R}$ ist.  \eox
 
 
 \exercise
-Zeigen Sie, dass für alle $x\in \mathbb{R}$
+Zeigen Sie, dass fÃ¼r alle $x\in \mathbb{R}$
 \\[0.2cm]
 \hspace*{1.3cm}
 $\exp(x) \cdot \exp(-x) = 1$ 
@@ -1573,16 +1573,16 @@ Folgern Sie aus der von Ihnen gezeigten Gleichung, dass die Exponential-Funktion
 \noindent
 Aus dem letzten Lemma folgt eine wichtige Charakterisierung der Exponential-Funktion.
 \begin{Lemma}
-Die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ sei für alle $x \in \mathbb{R}$ differenzierbar und es
+Die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$ sei fÃ¼r alle $x \in \mathbb{R}$ differenzierbar und es
 gelte
 \\[0.2cm]
 \hspace*{1.3cm}
-$f'(x) = \lambda \cdot f(x)$ \quad für ein $\lambda \in \mathbb{R}$.
+$f'(x) = \lambda \cdot f(x)$ \quad fÃ¼r ein $\lambda \in \mathbb{R}$.
 \\[0.2cm]
 Dann gibt es ein $c \in \mathbb{R}$, so dass
 \\[0.2cm]
 \hspace*{1.3cm}
-$f(x) = c \cdot \exp(\lambda \cdot x)$ \quad für alle $x \in \mathbb{R}$ ist.
+$f(x) = c \cdot \exp(\lambda \cdot x)$ \quad fÃ¼r alle $x \in \mathbb{R}$ ist.
 \end{Lemma}
 
 \proof
@@ -1615,23 +1615,23 @@ haben wir
 \hspace*{1.3cm}
 $f(x) \cdot \exp(-\lambda \cdot x) = c$.
 \\[0.2cm]
-Multiplizieren wir diese Gleichung mit $\exp(\lambda \cdot x)$ und berücksichtigen, dass wir in der
+Multiplizieren wir diese Gleichung mit $\exp(\lambda \cdot x)$ und berÃ¼cksichtigen, dass wir in der
 letzten Aufgabe gezeigt haben, dass $\exp(\lambda \cdot x) \cdot \exp(-\lambda \cdot x) = 1$ ist,
 dann erhalten wir die Gleichung
 \\[0.2cm]
 \hspace*{1.3cm}
 $f(x) = c \cdot \exp(\lambda \cdot x)$.  \qed
 
-Aus dem letzten Satz können wir nun die Funktional-Gleichung der Exponential-Funktion folgern.
+Aus dem letzten Satz kÃ¶nnen wir nun die Funktional-Gleichung der Exponential-Funktion folgern.
 \begin{Satz}[Funktional-Gleichung der Exponential-Funktion]
-  Für alle $x,y \in \mathbb{R}$ gilt 
+  FÃ¼r alle $x,y \in \mathbb{R}$ gilt 
   \\[0.2cm]
   \hspace*{1.3cm}
   \colorbox{red}{\framebox{\colorbox{orange}{$\exp(x + y) = \exp(x) \cdot \exp(y)$.}}}  
 \end{Satz}
 
 \proof
-Für ein gegebenes, festes $y \in \mathbb{R}$ definieren wir die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$
+FÃ¼r ein gegebenes, festes $y \in \mathbb{R}$ definieren wir die Funktion $f:\mathbb{R} \rightarrow \mathbb{R}$
 durch  
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1647,7 +1647,7 @@ Nach dem letzten Lemma gilt also
   \label{eq:funktional_gleichung}
   f_y(x) = c \cdot \exp(x).  
 \end{equation}
-Da diese Gleichung auch für $x=0$ gilt und da $\exp(0) = 1$ ist, haben wir
+Da diese Gleichung auch fÃ¼r $x=0$ gilt und da $\exp(0) = 1$ ist, haben wir
 \\[0.2cm]
 \hspace*{1.3cm}
 $f_y(0) = c$.
@@ -1664,10 +1664,10 @@ so erhalten wir
 $\exp(x+y) = \exp(y) \cdot \exp(x)$. \qed
 
 \remark
-Mit Hilfe der Funktional-Gleichung der Exponential-Funktion können wir nun für beliebige $\lambda \in \mathbb{R}_0^*$
-und $x \in \mathbb{R}$ den Ausdruck $\lambda^x$ definieren.  Wir betrachten zunächst den Spezialfall
+Mit Hilfe der Funktional-Gleichung der Exponential-Funktion kÃ¶nnen wir nun fÃ¼r beliebige $\lambda \in \mathbb{R}_0^*$
+und $x \in \mathbb{R}$ den Ausdruck $\lambda^x$ definieren.  Wir betrachten zunÃ¤chst den Spezialfall
 $\lambda = \mathrm{e}$:
-Ist $n \in \mathbb{N}$, so können wir mit Hilfe der Funktional-Gleichung durch eine leichte Induktion
+Ist $n \in \mathbb{N}$, so kÃ¶nnen wir mit Hilfe der Funktional-Gleichung durch eine leichte Induktion
 nach $n$ zeigen, dass 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1678,7 +1678,7 @@ ist.  Aufgrund der Gleichung
 \hspace*{1.3cm}
 $\exp(x) \cdot \exp(-x) = 1$
 \\[0.2cm]
-folgt daraus, dass auch für negative ganze Zahlen $m \in \mathbb{Z}$ 
+folgt daraus, dass auch fÃ¼r negative ganze Zahlen $m \in \mathbb{Z}$ 
 \\[0.2cm]
 \hspace*{1.3cm}
 $\exp(m) = \mathrm{e}^m$
@@ -1704,26 +1704,26 @@ gezeigt, denn es gilt
 \hspace*{1.3cm}
 $\ds\left(\exp\Bigl(\frac{p}{q}\Bigr)\right)^q = \exp\Bigl(q \cdot \frac{p}{q}\Bigr) = \exp(p) = \mathrm{e}^p$.
 \\[0.2cm]
-Damit haben wir also nun für alle rationalen Zahlen $r \in \mathbb{Q}$ die Gleichung
+Damit haben wir also nun fÃ¼r alle rationalen Zahlen $r \in \mathbb{Q}$ die Gleichung
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds \mathrm{e}^r = \exp(r)$
 \\[0.2cm]
-gezeigt.  Es stellt sich die Frage, wie wir am sinnvollsten den Wert von Ausdrücken wie
-$\mathrm{e}^x$ in den Fällen definieren können, in denen $x$ keine rationale Zahl ist. 
-Es ist naheliegend, für beliebige reelle Zahlen $x \in \mathbb{R}$ den
+gezeigt.  Es stellt sich die Frage, wie wir am sinnvollsten den Wert von AusdrÃ¼cken wie
+$\mathrm{e}^x$ in den FÃ¤llen definieren kÃ¶nnen, in denen $x$ keine rationale Zahl ist. 
+Es ist naheliegend, fÃ¼r beliebige reelle Zahlen $x \in \mathbb{R}$ den
 Wert $\mathrm{e}^x$ als
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds \mathrm{e}^x := \exp(x)$
 \\[0.2cm]
-zu definieren.  Für beliebige $\lambda \in \mathbb{R}_+^*$ setzen wir dann
+zu definieren.  FÃ¼r beliebige $\lambda \in \mathbb{R}_+^*$ setzen wir dann
 \\[0.2cm]
 \hspace*{1.3cm}
 $\lambda^x := \exp\bigl(x \cdot \ln(\lambda) \bigr)$.
 \\[0.2cm]
-Mit Hilfe der Funktional-Gleichung der Exponential-Funktion können Sie nun leicht nachweisen, dass
-für die so definierte Potenz die aus der Schule bekannten Potenz-Gesetze gelten. \eox
+Mit Hilfe der Funktional-Gleichung der Exponential-Funktion kÃ¶nnen Sie nun leicht nachweisen, dass
+fÃ¼r die so definierte Potenz die aus der Schule bekannten Potenz-Gesetze gelten. \eox
 
 \exercise
 Berechnen Sie den Grenzwert
