@@ -71,6 +71,13 @@ G13. Manual layout commands: there are many \pagebreak (folgen-und-reihen.tex al
      must be removed or checked again once the book format is fixed.
      Removed so far: the \pagebreak after "Gegenstand der folgenden Aufgabe." in stetige-funktionen.tex
      (it left a nearly empty page after the change to \setminus).
+     STATUS (2026-12-09): all remaining 18 \pagebreak commands of the ten chapters were removed (8 in
+     folgen-und-reihen.tex plus the blank filler page \pagebreak\vspace*{\fill}\pagebreak after the
+     listing fig:sqrt.py, 4 in ableitung.tex, 2 in integration.tex, 1 each in stetige-funktionen.tex,
+     anwendungen.tex and fourier.tex).  The split of the geometric series (item 31) made them produce
+     nearly empty pages one after another.  Without them the book has 184 pages; the only sparse pages are
+     the title page and chapter ends.  The other manual layout commands (\linebreak, "\\", \vspace*,
+     manual hyphenation) are still to be checked once the book format (G1) is fixed.
 
 G14. Sequences are sometimes indexed from 0 (\folgez, n ∈ ℕ) and sometimes from 1 (\folge, n ∈ ℕ^*).
      Several statements and proofs mix the two (see items 20, 22, 30, 33, 34, 35 below).  It would help
