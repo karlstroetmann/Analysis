@@ -106,6 +106,9 @@ Chapter 1: Einleitung (einleitung.tex)
 6.  einleitung.tex:69: "Eulersche Zahl" here, but the chapter title in irrational.tex says "Euler'sche
     Zahl".  Both spellings are allowed; one should be used consistently.  Similarly "Kepler'sche
     Fassregel" etc.
+    STATUS: fixed.  All adjectives formed from names now use the apostrophe form like the majority of the
+    book: Euler'sche (5x), Dedekind'schen (2x), Bernoulli'sche (3x).  URLs were not changed.  (This also
+    settles item 115.)
 
 
 Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
@@ -562,6 +565,7 @@ Chapter 8: π und e sind irrational (irrational.tex)
 
 115. irrational.tex:102, 491: "Eulersche Zahl", while the chapter title and the section title say
      "Euler'sche Zahl" (see item 6).
+     STATUS: fixed together with item 6.
 
 
 Chapter 9: Fourier-Analyse (fourier.tex)
