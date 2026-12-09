@@ -173,6 +173,12 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
 14. reelle-zahlen.tex:1287: "Nach Definition von A·B gilt 0 = 0·0 ∈ A·B."  The first set in the
     definition only contains products x·y with x > 0 and y > 0, so 0 is in A·B because of the second
     set {z ∈ ℚ | z ≤ 0}, not because 0 = 0·0.
+    STATUS: fixed.  "Wegen 0 ≤ 0 gilt nach Definition von A·B, dass 0 ∈ A·B ist."  Three further gaps of
+    the same proof, which ignored that the first set only contains products of positive factors, were
+    fixed, too: A·B ≠ ℚ now restricts x·y < w·w to x, y > 0 and shows w > 0 (from 0 ∈ A), so w² lies in
+    neither set; "nach unten abgeschlossen" starts from an arbitrary s ∈ A·B, and in the case z > 0 it
+    derives s = x·y with x, y > 0 and notes 0 < α < 1, 0 < u < x; "kein Maximum" first shows c > 0 (A and
+    B contain positive elements), takes a, b > 0, treats u ≤ 0 separately and divides by b > 0.
 
 15. reelle-zahlen.tex:1380: The link to Landau's book points to a file on www.fernuni-hagen.de/imperia/...;
     this kind of URL is probably dead.  (All URLs should be checked before printing, see G4.)

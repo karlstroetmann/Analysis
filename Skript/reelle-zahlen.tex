@@ -1317,7 +1317,8 @@ Dazu weisen wir die einzelnen Eigenschaften getrennt nach.
 \begin{enumerate}
 \item Wir zeigen $A \cdot B \not= \{\}$.
 
-      Nach Definition von $A \cdot B$ gilt $0 = 0 \cdot 0 \in A \cdot B$.   Daraus folgt sofort $A \cdot B \not= \{\}$.
+      Wegen $0 \leq 0$ gilt nach Definition von $A \cdot B$, dass $0 \in A \cdot B$ ist.
+      Daraus folgt sofort $A \cdot B \not= \{\}$.
 \item Wir zeigen $A \cdot B \not= \mathbb{Q}$.
 
       Da $A$ und $B$ als Dedekind-Mengen von der Menge $\mathbb{Q}$ verschieden sind, gibt es 
@@ -1326,26 +1327,31 @@ Dazu weisen wir die einzelnen Eigenschaften getrennt nach.
       \hspace*{1.3cm}
       $(\forall x \in A: x < w) \wedge (\forall y \in B: y < w)$
       \\[0.2cm]
-      Daraus folgt sofort, dass für alle $x \in A$ und $y \in B$ die Ungleichung
+      Insbesondere gilt $0 < w$, denn da $A$ positiv ist, gilt $0 \in A$.
+      Daraus folgt sofort, dass für alle $x \in A$ und $y \in B$ mit $x > 0$ und $y > 0$ die Ungleichung
       \\[0.2cm]
       \hspace*{1.3cm}
       $x \cdot y < w \cdot w$
       \\[0.2cm]
-      gilt.  Das heißt aber $w^2 \not\in A \cdot B$ und damit ist $A \cdot B \not= \mathbb{Q}$.
+      gilt.  Also ist $w^2$ kein Element der ersten Menge in der Definition von $A \cdot B$ und wegen
+      $w^2 > 0$ auch kein Element der zweiten Menge.
+      Das heißt aber $w^2 \not\in A \cdot B$ und damit ist $A \cdot B \not= \mathbb{Q}$.
 \item Wir zeigen, dass $A \cdot B$ nach unten abgeschlossen ist.
 
-      Es sei $x \cdot y \in A \cdot B$ und $z \in \mathbb{Q}$ mit $z < x \cdot y$.  
-      Wir müssen $z \in A \cdot B$ zeigen.  
+      Es sei $s \in A \cdot B$ und $z \in \mathbb{Q}$ mit $z < s$.
+      Wir müssen $z \in A \cdot B$ zeigen.
       Wir führen eine Fall-Unterscheidung danach durch, ob $z > 0$ ist.
       \begin{enumerate}
-      \item Fall: $z > 0$.  Dann definieren wir
+      \item Fall: $z > 0$.  Dann gilt auch $s > 0$, so dass $s$ ein Element der ersten Menge in der
+            Definition von $A \cdot B$ ist.  Es gibt also $x \in A$ und $y \in B$ mit $x > 0$, $y > 0$
+            und $s = x \cdot y$.  Wir definieren
             \\[0.2cm]
             \hspace*{1.3cm}
             $\alpha := \bruch{z}{x \cdot y}$
             \\[0.2cm]
-            Aus $z < x \cdot y$ folgt $\alpha < 1$.  Wir setzen $u := \alpha \cdot x$
-            und folglich gilt $u < x$.  Da $A$ nach unten abgeschlossen ist, folgt $u \in A$.
-            Damit haben wir insgesamt $u \cdot y \in A \cdot B$.  Es gilt aber
+            Aus $0 < z < x \cdot y$ folgt $0 < \alpha < 1$.  Wir setzen $u := \alpha \cdot x$
+            und folglich gilt $0 < u < x$.  Da $A$ nach unten abgeschlossen ist, folgt $u \in A$.
+            Wegen $u > 0$ und $y > 0$ haben wir damit insgesamt $u \cdot y \in A \cdot B$.  Es gilt aber
             \\[0.2cm]
             \hspace*{1.3cm}
             $u \cdot y = \alpha \cdot x \cdot y = \bruch{z}{x \cdot y} \cdot x \cdot y = z$,
@@ -1362,13 +1368,17 @@ Dazu weisen wir die einzelnen Eigenschaften getrennt nach.
       \hspace*{1.3cm}
       $c \in A \cdot B$ \quad und \quad $\forall z \in A \cdot B: z \leq c$.
       \\[0.2cm]
-      Nach Definition von $A \cdot B$ gibt es dann ein $a \in A$ und ein $b \in B$ mit $c = a \cdot b$.
-      Wir zeigen, dass $a$ das Maximum der Menge $A$ ist.  Sei also $u \in A$.  Dann gilt
+      Da $A$ positiv ist, gilt $0 \in A$, und da $A$ kein Maximum hat, gibt es ein $x \in A$ mit $x > 0$.
+      Ebenso gibt es ein $y \in B$ mit $y > 0$.  Dann ist $x \cdot y \in A \cdot B$ und folglich gilt
+      $c \geq x \cdot y > 0$.  Nach Definition von $A \cdot B$ gibt es daher ein $a \in A$ und ein
+      $b \in B$ mit $a > 0$, $b > 0$ und $c = a \cdot b$.
+      Wir zeigen, dass $a$ das Maximum der Menge $A$ ist.  Sei also $u \in A$.  Im Fall $u \leq 0$ gilt
+      $u < a$.  Im Fall $u > 0$ gilt
       \\[0.2cm]
       \hspace*{1.3cm}
       $u \cdot b \in A \cdot B$ \quad und folglich gilt \quad $u \cdot b \leq c = a \cdot b$.
       \\[0.2cm]
-      Teilen wir die letzte Ungleichung durch $b$, so folgt
+      Teilen wir die letzte Ungleichung durch $b > 0$, so folgt auch in diesem Fall
       \\[0.2cm]
       \hspace*{1.3cm}
       $u \leq a$
