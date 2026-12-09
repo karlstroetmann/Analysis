@@ -232,7 +232,7 @@ im Induktions-Schritt zwei partielle Integrationen durchführen.
      \\[0.2cm]
      Das auf der rechten Seite der obigen Gleichung verbleibende Integral berechnen wir durch eine
      weitere partielle Integration.  Diesmal setzen wir $u(x) = f^{(2n+3)}(x)$ und 
-     $v'(x) = \cos(x)$.  Dann haben wir $u'(x) = f^{(2n+3)}(x)$ und $v(x) = \sin(x)$ und für das Integral
+     $v'(x) = \cos(x)$.  Dann haben wir $u'(x) = f^{(2n+4)}(x)$ und $v(x) = \sin(x)$ und für das Integral
      finden wir
      \\[0.2cm]
      \hspace*{1.3cm}
@@ -328,7 +328,7 @@ Dabei reicht es aus, dies für die Summanden der Form $g_n^{(2k)}(0)$ zu zeigen,
 $g_n^{(2k)}(\pi) = (-1)^{2\cdot k} \cdot g_n^{(2k)}(\pi - \pi) = g_n^{(2k)}(0)$.
 \\[0.2cm]
 Wir zeigen mit Hilfe einer Fallunterscheidung, dass    
-$g_n^{(k)}(0) \in \mathbb{N}$ für alle $k \in \mathbb{N}$ gilt.
+$g_n^{(k)}(0) \in \mathbb{Z}$ für alle $k \in \mathbb{N}$ gilt.
 \begin{enumerate}
 \item Fall: $k < n$.
 
@@ -391,7 +391,12 @@ Also muss auch
 $0 < I_n$
 \\[0.2cm]
 gelten.  Die Ungleichung ist echt, denn die beiden Funktionen $\sin(x)$ und $g_n(x)$ haben
-nur bei $x = 0$ und $x = \pi$ eine Nullstelle.
+nur bei $x = 0$ und $x = \pi$ eine Nullstelle:  Der Integrand $h(x) := g_n(x) \cdot \sin(x)$ ist stetig
+und es gilt $c := h\bigl(\frac{\pi}{2}\bigr) > 0$.  Wegen der Stetigkeit gibt es ein $\delta$ mit
+$0 < \delta < \frac{\pi}{2}$, so dass $h(x) \geq \frac{c}{2}$ für alle
+$x \in \bigl[\frac{\pi}{2} - \delta, \frac{\pi}{2} + \delta\bigr]$ gilt.  Da $h$ auf dem restlichen
+Intervall nicht negativ ist, folgt
+$I_n \geq \int_{\pi/2-\delta}^{\pi/2+\delta} h(x)\,\mathrm{d}x \geq 2 \cdot \delta \cdot \frac{c}{2} > 0$.
 Außerdem gilt für alle $x \in [0,\pi]$
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -497,16 +502,11 @@ der Nachweis der Transzendenz einer Zahl in der Regel recht aufwändig.
 
 
 \noindent
-Die Beweise dieser beiden Theoreme gehen über den Rahmen dieses Buchs hinaus.  Unter
-\\[0.2cm]
-\hspace*{1.3cm}
-\href{http://www.mathematik.uni-muenchen.de/~fritsch/euler.pdf}{\texttt{http://www.mathematik.uni-muenchen.de/\symbol{126}fritsch/euler.pdf}}
-\\[0.2cm]
-finden Sie eine Ausarbeitung des Nachweises der Transzendenz von $\mathrm{e}$, einen Nachweis der Transzendenz
-von $\pi$ finden Sie in dem folgenden Artikel von Herrn Prof.~Fritsch:
-\\[0.2cm]
-\hspace*{1.3cm}
-\href{http://www.mathematik.uni-muenchen.de/~fritsch/pi.pdf}{\texttt{http://www.mathematik.uni-muenchen.de/\symbol{126}fritsch/pi.pdf}}.
+Die Beweise dieser beiden Theoreme gehen über den Rahmen dieses Buchs hinaus.  Sie verwenden
+ähnliche Ideen wie die obigen Beweise der Irrationalität von $\mathrm{e}$ und $\pi$, sind aber deutlich
+länger.  Gut lesbare Beweise finden Sie in dem Buch von Ivan Niven \cite{niven:1956}, einen kurzen
+Beweis des allgemeineren Satzes von Lindemann und Weierstraß finden Sie im ersten Kapitel des Buchs von
+Alan Baker \cite{baker:1975}.
 
 \exercises 
 Zeigen Sie, dass für alle natürlichen Zahlen $n \in \mathbb{N}$
@@ -521,7 +521,7 @@ Die letzte Gleichung motiviert die folgende Definition der
 \emph{Gamma-Funktion}.  Wir setzen
 \\[0.2cm]
 \hspace*{1.3cm}
-$\Gamma(x) := \dint{0}{\infty} t^{x-1} \cdot e^{-t} dt$.
+$\Gamma(x) := \dint{0}{\infty} t^{x-1} \cdot e^{-t} dt$ \quad für alle $x > 0$.
 \\[0.2cm]
 Mit dieser Definition gilt
 \\[0.2cm]
@@ -529,7 +529,7 @@ Mit dieser Definition gilt
 $\Gamma(n+1) = n!$
 \\[0.2cm]
 und daher können wir die Gamma-Funktion als eine Erweiterung der Fakultäts-Funktion auf
-die natürlichen Zahlen {auf}fassen.
+die positiven reellen Zahlen {auf}fassen.
 
 %%% Local Variables: 
 %%% mode: latex

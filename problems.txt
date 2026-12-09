@@ -834,18 +834,23 @@ Chapter 8: π und e sind irrational (irrational.tex)
 
 110. irrational.tex:235: "Dann haben wir u'(x) = f^{(2n+3)}(x)" — with u(x) = f^{(2n+3)}(x) it must be
      u'(x) = f^{(2n+4)}(x).
+    STATUS: fixed.
 
 111. irrational.tex:331: "g_n^{(k)}(0) ∈ ℕ für alle k ∈ ℕ" — the coefficients c_i are integers that can be
      negative, and case 2 (line 374) only shows g_n^{(k)}(0) ∈ ℤ.  It should be ℤ (which is all that is
      needed).
+    STATUS: fixed (ℤ).
 
 112. irrational.tex:391-394: That the integral of a continuous non-negative function that is not identically
      0 is positive has not been proved in chapter 7.  Perhaps add a short argument (continuity gives a
      small interval where the integrand is ≥ some c > 0).
+    STATUS: fixed. A short argument was added: h(x) = g_n(x)·sin(x) is continuous with c := h(π/2) > 0, so h
+    ≥ c/2 on [π/2 - δ, π/2 + δ] and I_n ≥ 2δ·c/2 > 0.
 
 113. irrational.tex:531-532: "können wir die Gamma-Funktion als eine Erweiterung der Fakultäts-Funktion auf
      die natürlichen Zahlen auffassen" — the factorial is already defined on ℕ; Γ extends it to the positive
      real numbers.  The definition of Γ (line 524) also does not say for which x it is defined (x > 0).
+    STATUS: fixed (Γ defined for x > 0; extension to the positive real numbers).
 
 114. irrational.tex:500-509: "Leider bleibt in dieser Vorlesung keine Zeit mehr ..." (G9) and two links to
      www.mathematik.uni-muenchen.de/~fritsch/... that should be checked (personal pages of retired
@@ -853,6 +858,9 @@ Chapter 8: π und e sind irrational (irrational.tex)
      would be more stable.
      STATUS: course references removed (see G9).  The links to www.mathematik.uni-muenchen.de remain to
      be checked.
+    STATUS: the links were checked on 2026-12-09: both return 404 (they now redirect to www.math.lmu.de and
+    are gone). They were replaced by references to Niven, Irrational Numbers (1956) and Baker,
+    Transcendental Number Theory (1975), added to cs.bib.
 
 115. irrational.tex:102, 491: "Eulersche Zahl", while the chapter title and the section title say
      "Euler'sche Zahl" (see item 6).
@@ -865,25 +873,33 @@ Chapter 9: Fourier-Analyse (fourier.tex)
 116. fourier.tex:545: "a_{2n+1} = −4/(π·n²)" is wrong; the computation above gives
      a_n = 2/(π n²)·((−1)^n − 1), hence a_{2n+1} = −4/(π·(2n+1)²).  (The final series in line 556 is
      correct.)
+    STATUS: fixed (-4/(π·(2n+1)^2)).
 
 117. fourier.tex:109-110: "Setzen wir die Gleichungen (eq:intCos) und (eq:intSin) in Gleichung
      (eq:fourierEq) ein" — it is equation (eq:fourierEq1) into which they are substituted.  Similarly
      line 316-317: "multiplizieren wir die Gleichung (eq:fourier) mit sin(n·x)" — (eq:fourier) is the
      series without f; (eq:fourierEq) is meant.
+    STATUS: fixed (eq:fourierEq1 at line 110; eq:fourierEq for the b_n).
 
 118. fourier.tex:117: "Um die Koeffizienten a_k für k ≥ 0 zu bestimmen" — a_0 was just computed; k ≥ 1.
+    STATUS: fixed.
 
 119. fourier.tex:481-492: The function s defined here (x on [0,π], 2π − x on [π,2π]) is a triangle wave
      ("Dreieck-Funktion"), not a sawtooth wave.  The usual sawtooth s(x) = x on (−π,π) is discontinuous.
      Renaming would only affect this subsection, the caption and the figure (Figures/saegezahn.eps).
+    STATUS: fixed. The subsection, the caption, the text and the label (now fig:dreieck) say
+    "Dreieck-Funktion"; the figure file Figures/saegezahn.eps keeps its name.
 
 120. fourier.tex:10-11, 80, 377: "Im Rahmen dieser Vorlesung ... reicht die Zeit nicht aus", "geht über den
      Rahmen dieser Vorlesung hinaus", "im Rahmen der Vorlesung aus Zeitgründen" (G9).  The convergence
      theorem is stated without proof; a reference would help.
      STATUS: course references removed (see G9).  A reference for the convergence theorem is still missing.
+    STATUS: a reference was added: the proof can be found in Forster, Analysis I (forster:2011, already in
+    the bibliography).
 
 121. fourier.tex:288-294: H_{n,k} = 0 is justified with (eq:intSin), which was only shown for k ≥ 1; for
      k − n ≤ 0 one also needs sin(0·x) = 0 and sin(−m·x) = −sin(m·x).
+    STATUS: fixed (sin(0·x) = 0 and sin(-m·x) = -sin(m·x) cover k - n ≤ 0).
 
 
 Chapter 10: Rundungsfehler (rundungsfehler.tex)

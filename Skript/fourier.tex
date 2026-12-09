@@ -106,14 +106,14 @@ denn $\cos(k\!\cdot\!2\!\cdot\!\pi) = \cos(0) = 1$. Genauso sehen wir für alle 
 \end{equation}
 denn $\sin(k\!\cdot\!2\!\cdot\!\pi) = \sin(0) = 0$.
 Setzen wir die Gleichungen (\ref{eq:intCos}) und (\ref{eq:intSin}) in Gleichung
-(\ref{eq:fourierEq}) ein, so erhalten wir die Gleichung
+(\ref{eq:fourierEq1}) ein, so erhalten wir die Gleichung
 \begin{equation}
   \label{eq:fourierA0}
   \int_0^{2\cdot\pi}\!\!f(x)\,\dr x \; = \; \pi\cdot a_0 \quad \mbox{bzw.}\quad 
   a_0 = \bruch{1}{\pi} \cdot \int_0^{2\cdot\pi}\!\!f(x)\,\dr x
 \end{equation}
 Damit haben wir  den Koeffizienten $a_0$ bestimmt.  Um die Koeffizienten 
-$a_k$ für $k\geq 0$ zu bestimmen, 
+$a_k$ für $k\geq 1$ zu bestimmen, 
 multiplizieren wir die Gleichung (\ref{eq:fourierEq}) mit $\cos(n\!\cdot\!x)$, wobei
 $n\in\mathbb{N}$ ist.  Anschließend integrieren wir  über das
 Intervall $[0,2\!\cdot\!\pi]$.  Dann haben wir
@@ -290,7 +290,9 @@ $
 \end{array}
 $
 \\[0.3cm]
-nach Gleichung (\ref{eq:intSin}).
+nach Gleichung (\ref{eq:intSin}).  Dabei haben wir für das zweite Integral noch benutzt, dass
+$\sin(0 \cdot x) = 0$ und $\sin(-m \cdot x) = -\sin(m \cdot x)$ gilt, so dass dieses Integral auch im
+Fall $k - n \leq 0$ den Wert $0$ hat.
 Für $n>0$ schreibt sich damit die Formel (\ref{eq:fourierAk1}) wie folgt
 \\[0.3cm]
 \hspace*{1.3cm}
@@ -313,7 +315,7 @@ Damit haben wir für den Fourier-Koeffizienten $a_n$ die Formel
 \end{equation}
 gefunden.  Vergleichen wir diese Formel mit der Formel (\ref{eq:fourierA0}), so sehen wir, dass diese Gleichung
 auch in dem Fall $n=0$ richtig ist.  Um die Koeffizienten $b_n$ zu berechnen, multiplizieren wir die Gleichung
-(\ref{eq:fourier}) mit $\sin(n\!\cdot\!x)$ und integrieren über das Intervall $[0,2\!\cdot\!\pi]$. Dann  erhalten wir
+(\ref{eq:fourierEq}) mit $\sin(n\!\cdot\!x)$ und integrieren über das Intervall $[0,2\!\cdot\!\pi]$. Dann  erhalten wir
 nach einer Rechnung, die ganz analog zur Berechnung der Koeffizienten $a_k$ verläuft, das Ergebnis
 \begin{equation}
   \label{eq:fourierBk}
@@ -356,7 +358,7 @@ Zuvor benötigen wir noch zwei Definitionen.
 \end{Definition}
 
 Ein Beispiel für eine stückweise stetig differenzierbare Funktion sehen Sie in Abbildung
-\ref{fig:saegezahn.eps} auf Seite \pageref{fig:saegezahn.eps}.  Die Funktion selber ist zwar stetig, aber in
+\ref{fig:dreieck} auf Seite \pageref{fig:dreieck}.  Die Funktion selber ist zwar stetig, aber in
 den Punkten $0$, $\pi$ und $-\pi$ ist die Ableitung dieser Funktion nicht definiert.
 
 \begin{Satz} Es gelte
@@ -373,7 +375,8 @@ den Punkten $0$, $\pi$ und $-\pi$ ist die Ableitung dieser Funktion nicht defini
 \end{Satz}
 
 \noindent
-Der Beweis dieses Satzes benötigt Hilfsmittel, die in diesem Buch nicht eingeführt werden.
+Der Beweis dieses Satzes benötigt Hilfsmittel, die in diesem Buch nicht eingeführt werden.  Sie finden
+ihn beispielsweise im Buch von Otto Forster \cite{forster:2011}.
 
 \section{Beispiele}
 Um es gleich bei der Berechnung der Fourier-Koeffizienten einfacher zu haben, definieren
@@ -476,8 +479,8 @@ $\displaystyle \int_{0}^{2\cdot\pi} f(x)\, \dr x = \int_{-\pi}^{\pi} f(x)\, \dr 
 \hspace*{1.3cm}
 $\displaystyle \int_{0}^{2\cdot\pi} f(x)\, \dr x = \int_{-\pi}^{\pi} f(x)\, \dr x = 2 \cdot \int_0^{\pi} f(x)\,\dr x$.
 
-\subsection{Fourier-Analyse der Sägezahn-Funktion}
-Wir berechnen nun die Fourier-Reihe für die \blue{Sägezahn-Funktion} $s:\mathbb{R} \rightarrow \mathbb{R}$,  
+\subsection{Fourier-Analyse der Dreieck-Funktion}
+Wir berechnen nun die Fourier-Reihe für die \blue{Dreieck-Funktion} $s:\mathbb{R} \rightarrow \mathbb{R}$,  
 die im Intervall $[0,2\cdot\pi]$ wie folgt definiert ist:
 \\[0.1cm]
 \hspace*{1.3cm}
@@ -489,13 +492,13 @@ $s(x) = \left\{
 $
 \\[0.1cm]
 Diese Funktion wird periodisch auf ganz $\mathbb{R}$ fortgesetzt.
-Abbildung \ref{fig:saegezahn.eps} zeigt diese Funktion. Wir berechnen nun die Fourier-Koeffizienten
+Abbildung \ref{fig:dreieck} zeigt diese Funktion. Wir berechnen nun die Fourier-Koeffizienten
 dieser Funktion.
 \begin{figure}[!h]
   \centering
    \epsfig{file=Figures/saegezahn.eps,scale=0.5}
-   \caption{Die Sägezahn-Funktion.}
-  \label{fig:saegezahn.eps}
+   \caption{Die Dreieck-Funktion.}
+  \label{fig:dreieck}
 \end{figure}
 \begin{enumerate}
 \item Die Koeffizienten $a_n$ ergeben sich als 
@@ -541,7 +544,7 @@ dieser Funktion.
       denn $\cos(n\cdot \pi) = (-1)^n$. Damit haben wir insgesamt
       \\[0.3cm]
       \hspace*{1.3cm}
-      $a_0 = \pi$, \quad $a_{2\cdot n+1} = \bruch{-4}{\pi\cdot n^2}$ \quad und \quad $a_{2\cdot(n+1)} = 0$ \quad für $n\in \mathbb{N}$.
+      $a_0 = \pi$, \quad $a_{2\cdot n+1} = \bruch{-4}{\pi\cdot (2\cdot n+1)^2}$ \quad und \quad $a_{2\cdot(n+1)} = 0$ \quad für $n\in \mathbb{N}$.
 \item Die Koeffizienten $b_n$ ergeben sich als
       \\[0.3cm]
       \hspace*{1.3cm}
