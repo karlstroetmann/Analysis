@@ -266,6 +266,8 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 21. Inconsistent "n > K" vs. "n ≥ K": line 191 says "für alle n > K" after deriving the inequality for
     n ≥ K; lines 628, 635, 640 use n > K_1, n > K_2, n > K, while the conclusion at line 658 is for
     n ≥ K.  Harmless, but sloppy for a book.
+    STATUS: fixed.  The four places now say n ≥ K (n ≥ K_1, n ≥ K_2); line 393 "Fall: n > K" stays, since
+    it is the complement of the case n ≤ K.
 
 22. folgen-und-reihen.tex:711: "Ein Beispiel für eine monoton fallende Folge ist die Folge
     \Folgez{1/n}" — \Folgez means n ∈ ℕ, but 1/0 is undefined.  Should be \Folge (n ∈ ℕ^*).
