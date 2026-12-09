@@ -271,6 +271,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 
 22. folgen-und-reihen.tex:711: "Ein Beispiel für eine monoton fallende Folge ist die Folge
     \Folgez{1/n}" — \Folgez means n ∈ ℕ, but 1/0 is undefined.  Should be \Folge (n ∈ ℕ^*).
+    STATUS: fixed.  The example now uses \Folge{1/n}.
 
 23. folgen-und-reihen.tex:672-673: In "lim 1 / (lim 1 + 1/n)" the parentheses are missing:
     the denominator is written as \lim_{n→∞} 1 + 1/n, which reads as (lim 1) + 1/n.  It should be
