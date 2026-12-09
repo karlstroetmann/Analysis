@@ -439,6 +439,11 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
     ab".  The reason is that Table tab:bisection numbers the rows from 0, whereas the sequences a_n, b_n
     start with a_1, b_1 (row 30 = a_31, b_31).  This should be made consistent.  The table itself was
     checked with Python (only the 9th significant digit of some f-values differs, due to rounding).
+    STATUS: fixed.  The value is 30.89735285; the text says that the sequences have to be computed up to
+    n = 31, i.e. 30 halving steps, and that a_31 and b_31 differ by less than 10^{-9}.  The rows of
+    Table tab:bisection are numbered 1..31 (row n shows a_n, b_n); the table and Table tab:regula-falsi
+    were regenerated with the notebooks (Python rounding).  The regula falsi text says "a_9 hat bereits
+    dieselbe Genauigkeit" instead of "im 9. Schritt".  Notebook 01-Bisektion prints rows 1..31.
 
 49. stetige-funktionen.tex:583-596 vs. 395-399: The program findZero tests "f(c) < 0", while the
     mathematical definition tests "f(c_n) > 0" (so the case f(c) = 0 is treated differently).  Harmless,
