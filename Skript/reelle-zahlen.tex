@@ -112,7 +112,7 @@ Eine Struktur $\mathcal{K} = \langle K, 0, 1, +, \cdot \rangle$ ist ein \blue{K�
               bezeichnet und ist, wie aus der linearen Algebra bekannt ist,
               eindeutig bestimmt.  Wir schreiben das additive Inverse des Elements $x$ als $-x$. 
         \end{enumerate}
-\item $\langle K \backslash \{ 0 \}, 1, \cdot \rangle$ ist ebenfalls eine \blue{kommutative Gruppe}.
+\item $\langle K \setminus \{ 0 \}, 1, \cdot \rangle$ ist ebenfalls eine \blue{kommutative Gruppe}.
 
       Im Detail sind also die folgenden Axiome erfüllt:
       \begin{enumerate}
@@ -621,7 +621,7 @@ Die Berechnung der Zahlen $m$ und $b_k$ verläuft für ein gegebenes positives $
 \item $m := \max(\{ n \in \mathbb{N} \mid n \leq x \})$.
 
       $m$ ist also die größte ganze Zahl, die nicht größer als $x$ ist.
-\item Die Zahlen $b_k$ werden für alle $k \in \mathbb{N}\backslash \{0\}$ induktiv definiert.
+\item Die Zahlen $b_k$ werden für alle $k \in \mathbb{N}\setminus \{0\}$ induktiv definiert.
       \begin{enumerate}
       \item[I.A.:] $k=1$.  Wir setzen
                    \\[0.2cm]
@@ -722,8 +722,8 @@ Dedekind-Schnitt.  Intuitiv spezifiziert dieser Dedekind-Schnitt die Zahl $\sqrt
 
 Bei einem Dedekind-Schnitt $\pair(M_1,M_2)$ ist die Menge $M_2$ durch die Angabe von
 $M_1$ bereits vollständig festgelegt, denn aus der Gleichung $M_1 \cup M_2 = \mathbb{Q}$ folgt
-sofort $M_2 = \mathbb{Q} \backslash M_1$.  Die Frage ist nun, welche Eigenschaften eine Menge $M$
-haben muss, damit umgekehrt das Paar $\pair(M, \mathbb{Q} \backslash M)$ ein Dedekind-Schnitt ist.
+sofort $M_2 = \mathbb{Q} \setminus M_1$.  Die Frage ist nun, welche Eigenschaften eine Menge $M$
+haben muss, damit umgekehrt das Paar $\pair(M, \mathbb{Q} \setminus M)$ ein Dedekind-Schnitt ist.
 Die Antwort auf diese Frage wird in der nun folgenden Definition einer \emph{Dedekind-Menge} gegeben.
 
 
@@ -754,7 +754,7 @@ folgenden Bedingungen erfüllt sind.
 \end{Definition}
 
 \exercise
-Zeigen Sie, dass eine Menge $M \subseteq \mathbb{Q}$ genau dann eine Dedekind-Menge ist, wenn das Paar $\pair(M,\mathbb{Q} \backslash M)$
+Zeigen Sie, dass eine Menge $M \subseteq \mathbb{Q}$ genau dann eine Dedekind-Menge ist, wenn das Paar $\pair(M,\mathbb{Q} \setminus M)$
 ein Dedekind-Schnitt ist. \eox
 
 \solution
@@ -762,23 +762,23 @@ Da es sich bei der zu beweisenden Aussage um eine Äquivalenz-Aussage handelt,  
 in zwei Teile.
 \begin{enumerate}
 \item[``$\Rightarrow$'':] Zunächst nehmen wir an, dass $M \subseteq \mathbb{Q}$ eine Dedekind-Menge ist.  Wir haben zu
-      zeigen, dass dann $\pair(M,\mathbb{Q} \backslash M)$ ein Dedekind-Schnitt ist.  Von den zu
+      zeigen, dass dann $\pair(M,\mathbb{Q} \setminus M)$ ein Dedekind-Schnitt ist.  Von den zu
       überprüfenden Eigenschaften ist nur die Trennungs-Eigenschaft nicht offensichtlich.
-      Sei also $x \in M$ und $y \in \mathbb{Q} \backslash M$.  Wir haben zu zeigen, dass dann
+      Sei also $x \in M$ und $y \in \mathbb{Q} \setminus M$.  Wir haben zu zeigen, dass dann
       \\[0.2cm]
       \hspace*{1.3cm}
       $x < y$
       \\[0.2cm]
       gilt.  Wir führen diesen Nachweis indirekt und nehmen an, dass $y \leq x$.  Da $M$ nach unten
-      abgeschlossen ist, folgt daraus aber $y \in M$, was im Widerspruch zu $y \in \mathbb{Q} \backslash M$ steht.
+      abgeschlossen ist, folgt daraus aber $y \in M$, was im Widerspruch zu $y \in \mathbb{Q} \setminus M$ steht.
       Dieser Widerspruch zeigt, dass $x < y$ ist und das war zum Nachweis der Trennungs-Eigenschaft
       zu zeigen.
-\item[``$\Leftarrow$'':] Nun nehmen wir an, dass $\pair(M, \mathbb{Q} \backslash M)$ ein Dedekind-Schnitt ist und
+\item[``$\Leftarrow$'':] Nun nehmen wir an, dass $\pair(M, \mathbb{Q} \setminus M)$ ein Dedekind-Schnitt ist und
      zeigen, dass dann $M$ eine Dedekind-Menge sein muss.  Von den zu überprüfenden Eigenschaften
      ist nur die Tatsache, dass $M$ nach unten abgeschlossen ist, nicht offensichtlich.  Sei also $x \in M$
      und $y < x$.  Wir haben zu zeigen, dass dann $y$ ebenfalls ein Element von $M$ ist.  Wir führen
-     diesen Nachweis indirekt und nehmen $y \in \mathbb{Q} \backslash M$ an.  Aufgrund der
-     Trennungs-Eigenschaft des Dedekind-Schnitts $\pair(M, \mathbb{Q} \backslash M)$ muss dann
+     diesen Nachweis indirekt und nehmen $y \in \mathbb{Q} \setminus M$ an.  Aufgrund der
+     Trennungs-Eigenschaft des Dedekind-Schnitts $\pair(M, \mathbb{Q} \setminus M)$ muss dann
      \\[0.2cm]
      \hspace*{1.3cm}
      $x < y$
@@ -1115,7 +1115,7 @@ falls $A$ ein Maximum hat:
 \hspace*{1.3cm}
 $A^* := \left\{
 \begin{array}{ll}
- A \backslash \{ \max(A) \} & \mbox{falls $A$ ein Maximum hat,} \\
+ A \setminus \{ \max(A) \} & \mbox{falls $A$ ein Maximum hat,} \\
  A                 & \mbox{sonst}.
 \end{array}\right.
 $
@@ -1172,7 +1172,7 @@ tatsächlich nach unten abgeschlossen ist.
       \\[0.2cm]
       Falls $B$ kein Maximum hat oder $x$ nicht das Maximum von $B$ ist, gilt $x \in -A$.
 
-      Ist dagegen $x = \max(B)$, so gilt $-A = B \backslash \{ x \}$.  Wegen $x-1 < x$ ist dann auch
+      Ist dagegen $x = \max(B)$, so gilt $-A = B \setminus \{ x \}$.  Wegen $x-1 < x$ ist dann auch
       $x-1 \in B$, denn die Menge $B$ ist nach unten abgeschlossen.  Außerdem ist $x - 1 < \max(B)$ und
       damit gilt $x-1 \in -A$.
 \item Wir zeigen $-\!A \not= \mathbb{Q}$.
@@ -1198,7 +1198,7 @@ tatsächlich nach unten abgeschlossen ist.
       \begin{enumerate}
       \item Die Menge $B$ hat kein Maximum.  Dann gilt $-A = B$ und damit hat $-A$ sicher auch kein
             Maximum. 
-      \item Die Menge $B$ habe das Maximum $m := \max(B)$.  Dann haben wir $-A = B \backslash \{ m \}$
+      \item Die Menge $B$ habe das Maximum $m := \max(B)$.  Dann haben wir $-A = B \setminus \{ m \}$
             und müssen zeigen, dass auch $-A$ kein Maximum besitzt.   Sei dazu $x \in -A$.
             Dann folgt 
             \\[0.2cm]
