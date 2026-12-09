@@ -672,55 +672,89 @@ Chapter 6: Anwendungen (anwendungen.tex)
 
 84. anwendungen.tex:1091: "indem wir x_1 := 0 und x_{n+1} := cos(x_n) definiert hatten" — in chapter 3 the
     sequence starts with x_1 := 1 (folgen-und-reihen.tex:64 and the program).
+    STATUS: fixed (x_1 := 1).
 
 85. anwendungen.tex:1400: "Diese Tabelle zeigt, dass bereits nach 36 Iterationen eine Genauigkeit von
     10^{-6} erreicht ist."  Recomputation gives |x_n − x̄| < 10^{-6} from n = 33 on (with x_1 = 1).  The
     table only shows 6 decimals, which is probably why 36 was read off.
+    STATUS: fixed. The text says that, computed with more digits than the table shows, all x_n from x_33 on
+    differ from x̄ by less than 10^{-6}, so 33 iterations suffice; "Auch mit 36 Iterationen" in the next
+    subsection now says 33.
 
 86. anwendungen.tex:1431-1433: "In der Tat kann gezeigt werden, dass auch für eine schwach kontrahierende
     Abbildung f die Folge ... konvergiert."  This needs a compact interval f: [a,b] → [a,b] (Edelstein's
     theorem); on ℝ it is false in general.
+    STATUS: fixed. The remark now states the result for weakly contracting maps f: [a,b] → [a,b] (Edelstein,
+    1962), gives x ↦ sqrt(x^2+1) as a weakly contracting map of ℝ without a fixed point, and notes that sin
+    maps [-1,1] into itself and is weakly contracting there.
 
 87. anwendungen.tex:1435 and Table tab:sinXisX: The text sets x_1 := 1, but the first row of the table
     shows 0.8414709848078965 = sin(1) = x_2.  The other rows are correct for x_1 = 1 (checked with
     Python, 10^8 iterations).
+    STATUS: fixed. The table was regenerated with Python (10^8 iterations) starting with the row x_1 = 1.0;
+    the caption names x_1 = 1.
 
 88. anwendungen.tex:1539, 1565, 1616 (captions): "x_{n+1} = (cos(x) + α·x_n)/(1+α)" — cos(x_n); and
     "(cos(x_n) + sin(x_n)·x)/(1 + sin(x_n))" — the last x must be x_n.  Line 1585 likewise uses x instead
     of x_n.
+    STATUS: fixed in both captions and in the text formula (cos(x_n), sin(x_n), x_n).
 
 89. anwendungen.tex:1607: The program sets n := 7 but never uses n (the loop is "for (i in [1 .. 7])").
     Table tab:solution-smart shows 6 values, the program prints 7.
+    STATUS: fixed. Both SetlX programs of the subsection were replaced by Python functions
+    fixpointAlpha(alpha, k = 12) and fixpointNewton(k = 7) (labels fig:cosXisX.py, fig:cosXisX-newton.py, as
+    in the notebooks); the texts name the calls, the post-iteration is in line 9, and Table
+    tab:solution-smart shows all 7 printed values.
 
 90. anwendungen.tex:1720: The fourth value of the iteration for ∛2 is 1.259933493 (1.2599334934...), not
     ...494.
+    STATUS: fixed (1.259933493).
 
 91. anwendungen.tex:1724-1725: "Das Newton'sche Verfahren ist nicht robust, denn im Allgemeinen
     konvergiert das Verfahren nicht." — "im Allgemeinen ... nicht" says that it usually fails; meant is
     "nicht in jedem Fall".
+    STATUS: fixed ("denn das Verfahren konvergiert nicht in jedem Fall").
 
 92. anwendungen.tex:1876-1881: The lemma g ≤ f is only proved on [a,b]; it should be argued that
     x_{n+1} ∈ [a,b] (it follows from g(ξ) ≤ f(ξ) = 0 and g increasing that x_{n+1} ≥ ξ).
+    STATUS: fixed. The induction now proves x_n ∈ [a,b] and f(x_n) ≥ 0: x_{n+1} ≤ x_n ≤ b because f(x_n) ≥ 0
+    < f'(x_n), and g(ξ) ≤ f(ξ) = 0 = g(x_{n+1}) with g increasing gives ξ ≤ x_{n+1}; only then is the lemma
+    applied to x_{n+1}.
 
 93. anwendungen.tex:1947-1950: The digit counts disagree with chapter 3 (folgen-und-reihen.tex:1156-1158),
     where the same numbers are given as 23, 47 and 96 digits.  Recomputation confirms 2, 5, 11, 23, 47,
     96 correct decimals for x_2, ..., x_7; the text here says 24, 48 and 100.  (The listing shows only 89
     decimals, so "100 Stellen" cannot be seen from it.)
+    STATUS: fixed. The text gives 23, 47 and 96 digits, says that the output shows only 89 decimals (so x_7
+    and x_8 look equal), and points to section:quadrat-wurzel in chapter 3 (new label), where x_n is called
+    b_{n+1}.
 
 94. anwendungen.tex:2019: "λ_{n+1} = 2·λ_n + 0.3" should be "≥".
+    STATUS: fixed.
 
 95. anwendungen.tex:2133: "für alle x ∈ ℝ" — should be ℝ^n.
+    STATUS: fixed.
 
 96. anwendungen.tex:2034-2150: n is used both for the dimension of the matrix (A ∈ ℝ^{n×n}) and for the
     iteration index (x^{(n)}, q^n).  This makes the estimate in the theorem hard to read.
+    STATUS: fixed. The iteration index in the whole section is now k (x^{(k)}, x^{(k+1)}, q^k, lim_{k→∞},
+    table headers); n is only the dimension.
 
 97. anwendungen.tex:2301-2304: "Diese Lösung wird nach 35 Iterationen gefunden." and "Die exakte Lösung
     wird nach 35 Schritten gefunden." say the same thing twice.  (With floating-point numbers the result
     is exactly 1.0 after 35 steps; mathematically the iteration never reaches the solution exactly.)
+    STATUS: fixed. The duplicate sentence is gone; the text says that the program returns (1.0, 1.0, 1.0)
+    after 35 iterations, i.e. the solution is reached within the rounding precision, while mathematically
+    the sequence only converges to it.
 
 98. anwendungen.tex:2223: x := xNew := [...] and later x := xNew rely on the value semantics of SetlX lists.
     In the Python translation the list has to be copied, otherwise the program silently turns into the
     Gauss-Seidel method.  Worth a remark if the book switches to Python (G10).
+    STATUS: fixed. The Jacobi and Gauss-Seidel programs are now Python (labels fig:jacobi-method.py,
+    fig:seidel.py, code as in the notebooks, with type aliases Vector and Matrix). The explanation of jacobi
+    uses the new line numbers and has a fourth item explaining why line 17 copies the list (otherwise the
+    program silently turns into the Gauss-Seidel method). The tables were checked: Python prints exactly the
+    values shown.
 
 99. Course references in this chapter (G9): 541 "Wir gehen in der Vorlesung einen anderen Weg", 561 "Das
     würde uns jetzt allerdings zu viel Zeit kosten", 2041 "haben Sie im ersten Semester kennengelernt",

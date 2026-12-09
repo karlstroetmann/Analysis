@@ -1147,7 +1147,7 @@ Fixpunkt-Verfahren motivieren.  Wir haben bereits einmal ein solches Verfahren a
 $x = \cos(x)$
 \\[0.2cm]
 mit Hilfe eines Fixpunkt-Verfahrens gelöst.  Wir hatten damals induktiv eine Folge $\folge{x_n}$
-definiert, indem wir $x_1 := 0$ und $x_{n+1} := \cos(x_n)$ definiert hatten.  Das in Abbildung
+definiert, indem wir $x_1 := 1$ und $x_{n+1} := \cos(x_n)$ definiert hatten.  Das in Abbildung
 \ref{fig:solve.py} auf Seite \pageref{fig:solve.py}
 gezeigte Programm berechnet die Folge $\folge{x_n}$ und wir hatten gesehen,
 dass diese Folge gegen einen Grenzwert 
@@ -1455,8 +1455,9 @@ $
 Damit benötigen wir also höchstens $97$ Iterationen, um die gewünschte Genauigkeit zu erzielen.
 Wir haben die einzelnen Werte der Folge, die sich bei der iterativen Lösung der Gleichung
 $x = \cos(x)$ ergibt, in Tabelle \ref{tab:x-cos-x} auf Seite \pageref{tab:x-cos-x}
-angegeben.  Diese Tabelle zeigt, dass bereits nach 36 Iterationen eine Genauigkeit von
-$10^{-6}$ erreicht ist.  Der Grund dafür, dass es deutlich schneller ging, als wir mit der
+angegeben.  Rechnen wir mit mehr Stellen, als diese Tabelle zeigt, so sehen wir, dass ab $x_{33}$ alle
+Folgenglieder um weniger als $10^{-6}$ von $\bar{x}$ abweichen.  Es reichen also bereits 33 Iterationen
+aus, um eine Genauigkeit von $10^{-6}$ zu erreichen.  Der Grund dafür, dass es deutlich schneller ging, als wir mit der
 obigen Abschätzung berechnet haben, liegt darin, dass der Kontraktions-Koeffizient $q$ den
 Wert von $\sin(x)$ in dem Intervall $[0,1]$ abschätzen muss.  Da die Sinus-Funktion in
 diesem Intervall monoton wächst, haben wir den Kontraktions-Koeffizienten als 
@@ -1487,10 +1488,15 @@ gilt.  Eine Funktion, die nur diese schwächere Bedingung erfüllt, wollen wir a
 \blue{schwach kontrahierende Abbildung}
 \\[0.2cm]
 bezeichnen.  In der Tat kann gezeigt werden, dass auch für
-eine schwach kontrahierende Abbildung $f$ die Folge $x_{n+1} := f(x_n)$ für beliebige Startwerte
-gegen eine Lösung der Fixpunkt-Gleichung $x = f(x)$ konvergiert.  Allerdings ist die Konvergenz unter Umständen
-nur sehr langsam.  Als Beispiel betrachten wir die Funktion $x \mapsto \sin(x)$.  Offenbar hat die Gleichung
-$x = \sin(x)$ bei $\bar{x}=0$ einen Fixpunkt.  Setzen wir $x_1 := 1$ und berechnen wir die Folge
+eine schwach kontrahierende Abbildung $f:[a,b] \rightarrow [a,b]$ eines abgeschlossenen Intervalls in sich
+die Folge $x_{n+1} := f(x_n)$ für beliebige Startwerte $x_1 \in [a,b]$ gegen eine Lösung der
+Fixpunkt-Gleichung $x = f(x)$ konvergiert (\href{https://en.wikipedia.org/wiki/Michael_Edelstein}{Michael
+Edelstein}, 1962).  Auf ganz $\mathbb{R}$ gilt das im Allgemeinen nicht:  Die Funktion
+$x \mapsto \sqrt{x^2 + 1\,}$ ist schwach kontrahierend, denn der Betrag ihrer Ableitung
+$\frac{x}{\sqrt{x^2+1\,}}$ ist überall kleiner als $1$, aber wegen $\sqrt{x^2 + 1\,} > |x| \geq x$ hat sie
+keinen Fixpunkt.  Außerdem ist die Konvergenz unter Umständen nur sehr langsam.  Als Beispiel betrachten wir die Funktion $x \mapsto \sin(x)$.  Offenbar hat die Gleichung
+$x = \sin(x)$ bei $\bar{x}=0$ einen Fixpunkt.  Die Sinus-Funktion bildet das Intervall $[-1,1]$ in
+sich ab und ist dort schwach kontrahierend.  Setzen wir $x_1 := 1$ und berechnen wir die Folge
 $x_n$ numerisch, so erhalten wir die in Tabelle \ref{tab:sinXisX} gezeigten Ergebnisse.  Selbst nach
 $10^8$ Iterationen haben wir die Lösung der Gleichung $x = \sin(x)$ erst auf drei Stellen genau
 berechnet.  Der Grund dafür ist, dass die Ableitung der Sinus-Funktion der Kosinus ist, und dieser hat
@@ -1510,26 +1516,26 @@ erfüllt ist.  Das ist der Grund für die äußerst langsame Konvergenz der Folg
     n  &  $x_n$ \\
     \hline
     \hline
-        1 & 0.8414709848078965 \\
+        1 & 1.0 \\
   \hline
        10 & 0.48132935526234627 \\
   \hline
-      100 & 0.1696653247073242  \\
+      100 & 0.16966532470732423 \\
   \hline
-     1000 & 0.05462012602579727   \\
+     1000 & 0.05462012602579731 \\
   \hline
-    10000 & 0.017314486231827124 \\
+    10000 & 0.01731448623182714 \\
   \hline
-   100000 & 0.005476997236720512 \\
+   100000 & 0.005476997236720518 \\
   \hline
-  1000000 &  0.0017320423900648602 \\
+  1000000 & 0.0017320423900648667 \\
   \hline
- 10000000 & 5.477222534834344E-4  \\
-  \hline 
-100000000 & 1.7320506994644328E-4 \\
+ 10000000 & 0.0005477222534834335 \\
+  \hline
+100000000 & 0.00017320506994643174 \\
   \hline
   \end{tabular}
-  \caption{Werte der durch $x_{n+1} = \sin(x_n)$ definierten Folge $\folge{x_n}$.}
+  \caption{Werte der durch $x_1 = 1$ und $x_{n+1} = \sin(x_n)$ definierten Folge $\folge{x_n}$.}
   \label{tab:sinXisX}
 \end{table}
 
@@ -1537,7 +1543,7 @@ erfüllt ist.  Das ist der Grund für die äußerst langsame Konvergenz der Folg
 
 
 \subsection{Beschleunigung der Fixpunkt-Iteration}
-Auch mit 36 Iterationen ist die Fixpunkt-Iteration bei der Lösung der Gleichung $x = \cos(x)$
+Auch mit 33 Iterationen ist die Fixpunkt-Iteration bei der Lösung der Gleichung $x = \cos(x)$
  dem Bisektions-Verfahren unterlegen.
 Wir stellen uns daher die Frage, ob wir die Konvergenz der Fixpunkt-Iteration
 beschleunigen können.  Falls die kontrahierende Abbildung $f$ differenzierbar ist, so ist der
@@ -1571,9 +1577,10 @@ Der Betrag dieser Ableitung wird für den Fixpunkt $\bar{x}$ dann am kleinsten, 
 \hspace*{1.3cm}
 $\alpha = - f'(\bar{x})$ 
 \\[0.2cm]
-wählen.  Wählen wir beispielsweise $\alpha = 0.7$, so erhalten wir bei der Lösung der
-Fixpunkt-Gleichung $x = \cos(x)$ mit dem Programm in Abbildung \ref{fig:cosXisX.stlx}
-die in Tabelle \ref{tab:alpha-x-cos-x} gezeigten Werte.  Wir sehen, dass bereits nach fünf
+wählen.  Die Funktion \texttt{fixpointAlpha} in Abbildung \ref{fig:cosXisX.py} berechnet ausgehend von
+$x_0 = 0$ die ersten \texttt{k} Glieder der Folge $x_{n+1} = g(x_n)$ für $f(x) = \cos(x)$ und gibt sie
+aus.  Wählen wir beispielsweise $\alpha = 0.7$, so erhalten wir mit dem Aufruf
+\texttt{fixpointAlpha(0.7)} die in Tabelle \ref{tab:alpha-x-cos-x} gezeigten Werte.  Wir sehen, dass bereits nach fünf
 Iterations-Schritten eine Genauigkeit von mehr als $10^{-6}$ erreicht ist.
 
 \begin{figure}[!ht]
@@ -1586,18 +1593,20 @@ Iterations-Schritten eine Genauigkeit von mehr als $10^{-6}$ erreicht ist.
                   xleftmargin   = 1.3cm,
                   xrightmargin  = 1.3cm,
                 ]
-    x     := 0;
-    alpha := read("input alpha");
-    for (i in [1 .. 12]) {
-        x := 1 / (1 + alpha) * (cos(x) + alpha * x);
-        print("$i$: $x$");
-    }
+    import math
+
+    def fixpointAlpha(alpha: float, k: int = 12) -> float:
+        x = 0.0
+        for i in range(1, k + 1):
+            x = 1 / (1 + alpha) * (math.cos(x) + alpha * x)
+            print(f'{i:2d}: {x:.15f}')
+        return x
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Berechnung der durch $\ds x_{n+1} = \frac{\cos(x) + \alpha \cdot  x_n}{1 + \alpha}$ definierten
-    Folge.}
-  \label{fig:cosXisX.stlx}
-\end{figure} %\$
+  \caption{Berechnung der durch $\ds x_{n+1} = \frac{\cos(x_n) + \alpha \cdot  x_n}{1 + \alpha}$ definierten
+    Folge in \textsl{Python}.}
+  \label{fig:cosXisX.py}
+\end{figure}
 
 
 \begin{table}[!h]
@@ -1620,7 +1629,7 @@ Iterations-Schritten eine Genauigkeit von mehr als $10^{-6}$ erreicht ist.
 6  & 0.739085132732678 & 12 & 0.739085133215161 \\
 \hline
   \end{tabular}}
-  \caption{Die ersten 12 Glieder der durch $x_{n+1} = \frac{\cos(x) + \alpha \cdot  x_n}{1 + \alpha}$ definierten
+  \caption{Die ersten 12 Glieder der durch $x_{n+1} = \frac{\cos(x_n) + \alpha \cdot  x_n}{1 + \alpha}$ definierten
     Folge für $\alpha = 0.7$.}
   \label{tab:alpha-x-cos-x}
 \end{table}
@@ -1635,18 +1644,18 @@ Definition für die Folge $\folge{x_n}$:
   \label{eq:fixpunktNewton}
    x_{n+1} = \frac{f(x_n) - f'(x_n) \cdot  x_n}{1 - f'(x_n)}  
 \end{equation}
-Abbildung \ref{fig:cosXisX-newton.stlx} zeigt ein Programm zur Umsetzung dieser Idee.
-Hier haben wir die ersten 7 Werte mit Gleichung (\ref{eq:fixpunktNewton})
-berechnet, die für den Fall $f(x) = \cos(x)$ die Form
+Abbildung \ref{fig:cosXisX-newton.py} zeigt ein Programm zur Umsetzung dieser Idee.
+Die Funktion \texttt{fixpointNewton} berechnet ausgehend von $x_0 = 0$ die ersten \texttt{k} Werte mit
+Gleichung (\ref{eq:fixpunktNewton}), die für den Fall $f(x) = \cos(x)$ die Form
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds x_{n+1} := \frac{\cos(x) + \sin(x) \cdot x}{1 + \sin(x)}$
+$\ds x_{n+1} := \frac{\cos(x_n) + \sin(x_n) \cdot x_n}{1 + \sin(x_n)}$
 \\[0.2cm]
 annimmt.  Da diese Gleichung aber komplexer als die ursprüngliche Gleichung
 $x_{n+1} = \cos(x_n)$ ist, müssen wir damit rechnen, dass die Rundungsfehler höher sind als bei der
-Iteration.  Zur Eliminierung dieser Rundungsfehler führen wir daher in Zeile 8
-noch eine Nach-Iteration mit der Gleichung $x_{n+1} = \cos(x_n)$ durch.
-Tabelle \ref{tab:solution-smart} zeigt die von diesem Programm berechneten Werte.  Diesmal
+Iteration.  Zur Eliminierung dieser Rundungsfehler führen wir daher in Zeile 9
+noch eine Nach-Iteration mit der Gleichung $x_{n+1} = \cos(x_n)$ durch und geben deren Ergebnis zurück.
+Tabelle \ref{tab:solution-smart} zeigt die Werte, die der Aufruf \texttt{fixpointNewton()} ausgibt.  Diesmal
 ist die Genauigkeit von $10^{-6}$ bereits nach 4 Schritten erreicht, de facto ist der im
 vierten Schritt berechnete Wert sogar auf 9 Stellen hinter dem Komma genau.
 
@@ -1661,19 +1670,21 @@ vierten Schritt berechnete Wert sogar auf 9 Stellen hinter dem Komma genau.
                   xleftmargin   = 1.3cm,
                   xrightmargin  = 1.3cm,
                 ]
-    x := 0; 
-    n := 7;
-    for (i in [1 .. 7]) {
-        alpha := -sin(x);
-        x := (cos(x) - alpha * x) / (1 - alpha);
-        print("$i$: $x$");
-    }
-    x := cos(x);
+    import math
+
+    def fixpointNewton(k: int = 7) -> float:
+        x = 0.0
+        for i in range(1, k + 1):
+            alpha = -math.sin(x)
+            x = (math.cos(x) - alpha * x) / (1 - alpha)
+            print(f'{i}: {x!r}')
+        return math.cos(x)
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Berechnung der durch $x_{n+1} = \frac{\cos(x_n) + \sin(x_n) \cdot  x}{1 + \sin(x_n)}$ definierten Folge.}
-  \label{fig:cosXisX-newton.stlx}
-\end{figure} %\$
+  \caption{Berechnung der durch $x_{n+1} = \frac{\cos(x_n) + \sin(x_n) \cdot  x_n}{1 + \sin(x_n)}$ definierten
+    Folge in \textsl{Python}.}
+  \label{fig:cosXisX-newton.py}
+\end{figure}
 
 \begin{table}[!h]
   \centering
@@ -1695,8 +1706,11 @@ $5$ & 0.7390851332151607 \\
 \hline
 $6$ & 0.7390851332151607 \\
 \hline
+$7$ & 0.7390851332151607 \\
+\hline
   \end{tabular}}
-  \caption{Ausgabe des in Abbildung \ref{fig:cosXisX-newton.stlx} gezeigten Programms.}
+  \caption{Ausgabe des Aufrufs \texttt{fixpointNewton()} des in Abbildung \ref{fig:cosXisX-newton.py}
+    gezeigten Programms.}
   \label{tab:solution-smart}
 \end{table}
 
@@ -1775,12 +1789,12 @@ $\ds x_{n+1} = \frac{1}{3} \cdot \left( 2\cdot x_n + \frac{2}{x_n^{2}}\right)$
 Lassen wir die Folge mit 1 starten, so finden wir die Werte 
 \\[0.2cm]
 \hspace*{1.3cm}
-$1.0$, $1.333333333$, $1.263888889$, $1.259933494$, $1.259921050$ 
+$1.0$, $1.333333333$, $1.263888889$, $1.259933493$, $1.259921050$ 
 \\[0.2cm]
 und der letzte Wert stimmt im Rahmen der Rechengenauigkeit mit $\sqrt[3]{2}$ überein.
 
-Das Newton'sche Verfahren ist \underline{nicht} robust, denn im Allgemeinen  konvergiert das Verfahren
-nicht.  Als Beispiel betrachten wir die 
+Das Newton'sche Verfahren ist \underline{nicht} robust, denn das Verfahren konvergiert nicht in jedem
+Fall.  Als Beispiel betrachten wir die 
 Funktion 
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1924,19 +1938,28 @@ $\forall x \in (\xi,b]: f(x) > 0$.
 Wir zeigen zunächst durch Induktion über $n$, dass 
 \\[0.2cm]
 \hspace*{1.3cm}
-$f(x_n) \geq 0$ \quad für alle $n \in \mathbb{N}$ gilt.  
+$x_n \in [a,b]$ \quad und \quad $f(x_n) \geq 0$ \quad für alle $n \in \mathbb{N}$ gilt.  
 \begin{enumerate}
 \item[I.A.] $n=0$.  
 
-            Die Ungleichung $f(x_0) > 0$  gilt nach Voraussetzung. $\surd$
+            Es gilt $x_0 \in [a,b]$ und $f(x_0) > 0$ nach Voraussetzung. $\surd$
 \item[I.S.] $n \mapsto n+1$.
 
-            Nach der Definition ist $x_{n+1}$ die Nullstelle der Tangente $g$ an die Funktion $f$
-            im Punkt $x_n$, es gilt also $g(x_{n+1}) = 0$.  Nach dem letzten Lemma gilt $g(x) \leq f(x)$.  
-            Durch Einsetzen von $x_{n+1}$ folgt daraus die Ungleichung
+            Nach Induktions-Voraussetzung gilt $x_n \in [a,b]$ und $f(x_n) \geq 0$, also auch
+            $x_n \geq \xi$.  Nach der Definition ist $x_{n+1}$ die Nullstelle der Tangente
             \\[0.2cm]
             \hspace*{1.3cm}
-            $0 \leq f(x_{n+1})$.
+            $g(x) = f(x_n) + f'(x_n) \cdot (x - x_n)$
+            \\[0.2cm]
+            an die Funktion $f$ im Punkt $x_n$, es gilt also $g(x_{n+1}) = 0$.  Wegen $f(x_n) \geq 0$ und
+            $f'(x_n) > 0$ ist $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \leq x_n \leq b$.  Nach dem letzten
+            Lemma gilt außerdem $g(\xi) \leq f(\xi) = 0 = g(x_{n+1})$ und da $g$ wegen $f'(x_n) > 0$ streng
+            monoton steigend ist, folgt $\xi \leq x_{n+1}$.  Also liegt $x_{n+1}$ in dem Intervall
+            $[\xi, x_n] \subseteq [a,b]$ und wir können das letzte Lemma auch auf $x_{n+1}$ anwenden.  Das
+            liefert die Ungleichung
+            \\[0.2cm]
+            \hspace*{1.3cm}
+            $0 = g(x_{n+1}) \leq f(x_{n+1})$.
             \\[0.2cm]
             Damit ist die Induktion abgeschlossen. $\surd$
 \end{enumerate}
@@ -2004,8 +2027,10 @@ x8 = 1.4142135623730950488016887242096980785696718753769480731766797379907324784
 }
 Wir sehen, dass $x_2$ auf 2 Stellen hinter dem Komma mit $\sqrt{2\,}$ übereinstimmt,
 bei $x_3$ sind bereits 5 Stellen richtig, $x_4$ hat eine Genauigkeit von 11 Stellen,
-$x_5$ stimmt auf 24 Stellen mit $\sqrt{2\,}$ überein, bei $x_6$ sind es 48 Stellen und $x_7$ hat
-bereits eine Genauigkeit von 100 Stellen.  Wir beobachten, dass sich die Zahl der korrekten Stellen mit
+$x_5$ stimmt auf 23 Stellen mit $\sqrt{2\,}$ überein, bei $x_6$ sind es 47 Stellen und $x_7$ hat
+bereits eine Genauigkeit von 96 Stellen.  (Die obige Ausgabe zeigt nur 89 Stellen hinter dem Komma, daher
+unterscheiden sich $x_7$ und $x_8$ dort nicht.  Dieselbe Folge haben wir bereits im Abschnitt
+\ref{section:quadrat-wurzel} berechnet, dort hat das Folgenglied $x_n$ den Namen $b_{n+1}$.)  Wir beobachten, dass sich die Zahl der korrekten Stellen mit
 jeder Iteration etwa verdoppelt.  Dieses Phänomen wollen wir nun genauer untersuchen.
 Dazu entwickeln wir die Funktion $f(x)$ an der Stelle $x_n$  in einer Taylor-Reihe, die wir nach dem
 linearen Glied abbrechen.  Wir erhalten
@@ -2074,7 +2099,7 @@ $\ds \frac{1}{2} \cdot \left|\frac{f^{(2)}(\varphi)}{f'(x_n)}\right| \leq \frac{
 und wegen $\log_{10}\bigl(\frac{1}{2}\bigr) \approx - 0.3$ haben wir die Abschätzung
 \\[0.2cm]
 \hspace*{1.3cm}
-$\lambda_{n+1} = 2 \cdot \lambda_{n} + 0.3$ 
+$\lambda_{n+1} \geq 2 \cdot \lambda_{n} + 0.3$ 
 \\[0.2cm]
 gefunden, die in der Tat zeigt, dass sich die Anzahl der korrekten Stellen bei jedem Schritt mehr als verdoppelt.
 
@@ -2131,10 +2156,10 @@ $
 \end{array}
 $
 \\[0.2cm]
-Diese Umformung liefert uns die Iterations-Vorschrift
+Diese Umformung liefert uns für $k \in \mathbb{N}$ die Iterations-Vorschrift
 \\[0.2cm]
 \hspace*{1.3cm}
-$x^{(n+1)}_i = \displaystyle \frac{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1 \atop j \not= i}^n a_{ij} \cdot  x^{(n)}_j \Biggr)$
+$x^{(k+1)}_i = \displaystyle \frac{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1 \atop j \not= i}^n a_{ij} \cdot  x^{(k)}_j \Biggr)$
 \\[0.2cm]
 mit der wir versuchen können, eine Lösung der Fixpunkt-Gleichung zu finden.
 Das Verfahren, das wir auf diese Weise erhalten, wird als \blue{Gesamtschritt-Verfahren}
@@ -2188,7 +2213,7 @@ Schließlich gilt für alle $\vec{x}\in\mathbb{R}^n$ die Ungleichung
 $0 \leq \norm{\vec{x}}$, wobei Gleichheit nur im Fall $\vec{x} = \vec{0}$ auftritt:
 \\[0.2cm]
 \hspace*{1.3cm}
-$\norm{\vec{x}} = 0 \;\Rightarrow\; \vec{x} = \vec{0}$ \quad für alle $\vec{x}\in\mathbb{R}$.
+$\norm{\vec{x}} = 0 \;\Rightarrow\; \vec{x} = \vec{0}$ \quad für alle $\vec{x}\in\mathbb{R}^n$.
 \\[0.2cm] 
 Der folgende Satz beantwortet nun die oben gestellte Frage nach der Konvergenz des
 Gesamtschritt-Verfahrens in einem für Anwendungen wichtigen Spezial-Fall.
@@ -2196,16 +2221,16 @@ Gesamtschritt-Verfahrens in einem für Anwendungen wichtigen Spezial-Fall.
 \begin{Satz}
   Wenn die Matrix  $A \in \mathbb{R}^{n\times n}$  das starke
   Zeilen-Summen-Kriterium erfüllt, dann konvergiert das Gesamtschritt-Verfahren für jeden
-  Start-Vektor.  Bezeichnen wir die Vektoren der Iteration mit $\vec{x}^{(n)}$ und definieren wir
+  Start-Vektor.  Bezeichnen wir die Vektoren der Iteration mit $\vec{x}^{(k)}$ und definieren wir
   \\[0.2cm]
   \hspace*{1.3cm}
-  $\vec{x}^{(\infty)} := \lim\limits_{n\rightarrow\infty} \vec{x}^{(n)}$
+  $\vec{x}^{(\infty)} := \lim\limits_{k\rightarrow\infty} \vec{x}^{(k)}$
   \\[0.2cm] 
   und ist weiter $q$ die Zahl aus dem starken Zeilen-Summen-Kriterium, dann gilt außerdem die
   Abschätzung 
   \\[0.2cm]
   \hspace*{1.3cm}
-  $\norm{\vec{x}^{(\infty)} - \vec{x}^{(n)}} \leq \frac{q^n}{1-q} \cdot \norm{\vec{x}^{(0)} - \vec{x}^{(1)}}$.
+  $\norm{\vec{x}^{(\infty)} - \vec{x}^{(k)}} \leq \frac{q^k}{1-q} \cdot \norm{\vec{x}^{(0)} - \vec{x}^{(1)}}$.
 \end{Satz}
 
 \proof
@@ -2216,7 +2241,7 @@ komponentenweise:
 $f_i(\vec{x}) = \frac{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1 \atop j \not= i}^n a_{ij} \cdot  x_j \Biggr)$. 
 \\[0.2cm]
 Die $i$-te Komponente der Funktion $f$ berechnet also gerade die $i$-te
-Komponente des Vektors $\vec{x}^{(n+1)}$.  Wir zeigen nun, dass für beliebige Vektoren
+Komponente des Vektors $\vec{x}^{(k+1)}$.  Wir zeigen nun, dass für beliebige Vektoren
 $\vec{x},\vec{y} \in \mathbb{R}^n$
 \\[0.2cm]
 \hspace*{1.3cm} 
@@ -2252,16 +2277,19 @@ gezeigt und die Behauptung folgt nun aus dem Banach'schen Fixpunkt-Satz.
 \hspace*{\fill} $\Box$
 \vspace*{0.3cm}
 
-Abbildung \ref{fig:jacobi-method.stlx} auf Seite \pageref{fig:jacobi-method.stlx} zeigt eine
-einfache Implementierung des Jacobi-Verfahrens.   Die Funktion $\texttt{jacobi}()$ bekommt drei
-Argumente:
+Abbildung \ref{fig:jacobi-method.py} auf Seite \pageref{fig:jacobi-method.py} zeigt eine
+einfache Implementierung des Jacobi-Verfahrens in \textsl{Python}.   Die Funktion \texttt{jacobi} bekommt
+drei Argumente:
 \begin{enumerate}
-\item $a$ ist eine $n \times n$ Matrix, die durch eine Liste dargestellt wird, deren
+\item \texttt{a} ist eine $n \times n$ Matrix, die durch eine Liste dargestellt wird, deren
       Elemente selbst wieder Listen der Länge $n$ sind.  Auf das Matrix-Element
-      $a_{ij}$ wird in \textsc{SetlX} dann durch den Ausdruck $a[i][j]$ zugegriffen. 
-\item $b$ ist ein $n$-dimensionaler Vektor, der durch eine Liste der Länge $n$ dargestellt
+      $a_{ij}$ wird in \textsl{Python} dann durch den Ausdruck \texttt{a[i][j]} zugegriffen.  Da
+      \textsl{Python} die Elemente einer Liste ab $0$ nummeriert, laufen die Indizes \texttt{i} und
+      \texttt{j} dabei von $0$ bis $n-1$.  Für die Typen solcher Listen führen wir in den Zeilen 1 und 2
+      die Namen \texttt{Vector} und \texttt{Matrix} ein.
+\item \texttt{b} ist ein $n$-dimensionaler Vektor, der durch eine Liste der Länge $n$ dargestellt
       wird.
-\item $k$ ist die Anzahl der durchzuführenden Iterationen.
+\item \texttt{k} ist die Anzahl der durchzuführenden Iterationen.
 \end{enumerate}
 
 \begin{figure}[!ht]
@@ -2274,63 +2302,70 @@ Argumente:
                   xleftmargin   = 1.3cm,
                   xrightmargin  = 1.3cm,
                 ]
-    jacobi := procedure(a, b, k) {
-        n := #b;
-        assert(#a    == n, "wrong number of equations");
-        assert(#a[1] == n, "wrong number of variables");
-        x := xNew := [ 0 : i in [ 1 .. n ] ];
-        for (l in [1 .. k]) {
-            for (i in [1 .. n]) {
-                xNew[i] := b[i];
-                for (j in [ 1 .. n ]) {
-                    if (i != j) {
-                        xNew[i] -= a[i][j] * x[j];
-                    }
-                }
-                xNew[i] /= a[i][i];
-            }
-            x := xNew;
-            print("$l$: $x$");
-        }
-        return x;       
-    };
-    
-    demo := procedure() {
-        a := [ [ 4.0, 1.0, 0.0 ], 
-               [ 1.0, 4.0, 1.0 ],
-               [ 0.0, 1.0, 4.0 ] ];
-        b := [ 5.0, 6.0, 5.0 ];
-        k := 35;  
-        x := jacobi(a, b, k);
-        print("x = $x$");
-    };
+    Vector = list[float]
+    Matrix = list[list[float]]
+
+    def jacobi(a: Matrix, b: Vector, k: int) -> Vector:
+        n = len(b)
+        assert len(a)    == n, 'wrong number of equations'
+        assert len(a[0]) == n, 'wrong number of variables'
+        x    = [0.0] * n
+        xNew = [0.0] * n
+        for l in range(1, k + 1):
+            for i in range(n):
+                xNew[i] = b[i]
+                for j in range(n):
+                    if i != j:
+                        xNew[i] -= a[i][j] * x[j]
+                xNew[i] /= a[i][i]
+            x = xNew.copy()
+            print(f'{l}: {x}')
+        return x
+
+    def demo() -> None:
+        a = [ [ 4.0, 1.0, 0.0 ],
+              [ 1.0, 4.0, 1.0 ],
+              [ 0.0, 1.0, 4.0 ] ]
+        b = [ 5.0, 6.0, 5.0 ]
+        k = 35
+        x = jacobi(a, b, k)
+        print(f'x = {x}')
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Implementierung des Jacobi-Verfahrens.}
-  \label{fig:jacobi-method.stlx}
-\end{figure} %\$
+  \caption{Implementierung des Jacobi-Verfahrens in \textsl{Python}.}
+  \label{fig:jacobi-method.py}
+\end{figure}
 
 \noindent
-Die Funktion $\mathtt{jacobi}(a,b,k)$ versucht, mit Hilfe des Jacobi-Verfahrens das lineare
+Der Aufruf \texttt{jacobi(a, b, k)} versucht, mit Hilfe des Jacobi-Verfahrens das lineare
 Gleichungs-System 
 \\[0.2cm]
 \hspace*{1.3cm}
-$\textbf{a}\, \vec{x} = \vec{b}$
+$\mathbf{a}\, \vec{x} = \vec{b}$
 \\[0.2cm]
 zu lösen und arbeitet im Detail wie folgt:
 \begin{enumerate}
-\item In Zeile 5 wird der Start-Vektor $\vec{x}^{(0)}$ als Null-Vektor definiert.
-      Die Variable $\mathtt{xNew}$ speichert den Wert $\vec{x}^{(n+1)}$. 
-\item Die Schleife, die in Zeile 6 beginnt, führt insgesamt $k$ Iterationen des Jacobi-Verfahrens aus.
-\item Die Schleife, die in Zeile 7 beginnt, berechnet den nächsten Wert $\vec{x}^{(n+1)}$
+\item In Zeile 8 wird der Start-Vektor $\vec{x}^{(0)}$ als Null-Vektor definiert.
+      In der Liste \texttt{xNew}, die in Zeile 9 angelegt wird, berechnen wir jeweils den nächsten
+      Vektor der Iteration.
+\item Die Schleife, die in Zeile 10 beginnt, führt insgesamt \texttt{k} Iterationen des
+      Jacobi-Verfahrens aus.  Die Liste \texttt{x} enthält am Anfang des \texttt{l}-ten Durchlaufs
+      den Vektor $\vec{x}^{(l-1)}$.
+\item Die Schleife, die in Zeile 11 beginnt, berechnet den nächsten Vektor $\vec{x}^{(l)}$
       gemäß der Formel
       \\[0.2cm]
       \hspace*{1.3cm}
-      $x^{(n+1)}_i = 
-       \bruch{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1 \atop j \not= i}^n a_{i,j} \cdot x_j \Biggr)
+      $x^{(l)}_i = 
+       \bruch{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1 \atop j \not= i}^n a_{ij} \cdot x^{(l-1)}_j \Biggr)
       $.   
       \\[0.2cm]
-      Der Index $i$ läuft dabei über die Komponenten des Vektors $\vec{x}^{(n+1)}$.
+      Der Index \texttt{i} läuft dabei über die Komponenten dieses Vektors.
+\item In Zeile 17 wird der neue Vektor in die Liste \texttt{x} kopiert.  Die Kopie ist wichtig:
+      Nach einer Zuweisung \texttt{x = xNew} würden die Variablen \texttt{x} und \texttt{xNew} in
+      \textsl{Python} dieselbe Liste bezeichnen.  Dann würden bei der Berechnung von \texttt{xNew[i]}
+      im nächsten Durchlauf für $\mathtt{j} < \mathtt{i}$ bereits die neuen Werte \texttt{xNew[j]}
+      verwendet und wir hätten aus Versehen das weiter unten beschriebene Gauß-Seidel-Verfahren
+      implementiert.
 \end{enumerate}
 Die Funktion \texttt{demo()} ruft die Funktion so auf, dass anschließend
 das Gleichungs-System
@@ -2356,10 +2391,11 @@ gelöst werden kann.  Die Lösung dieses Systems ist
   1.0
 \end{array}\right)$.  
 \\[0.2cm]
-Diese Lösung wird nach 35 Iterationen gefunden.
 Tabelle \ref{tab:jacobi} auf Seite \pageref{tab:jacobi} zeigt den Verlauf der Rechnung.
-Die Matrix $A$ erfüllt das starke Zeilen-Summen-Kriterium mit $q = \frac{1}{2}$.  Die exakte Lösung wird
-nach 35 Schritten gefunden.
+Die Matrix $\mathbf{A}$ erfüllt das starke Zeilen-Summen-Kriterium mit $q = \frac{1}{2}$.  Nach 35
+Iterationen liefert das Programm den Vektor $(1.0, 1.0, 1.0)$, im Rahmen der Rechengenauigkeit ist
+die Lösung dann also exakt erreicht.  Mathematisch erreicht die Iteration die Lösung dagegen in keinem
+Schritt exakt, die Folge der Vektoren $\vec{x}^{(k)}$ konvergiert nur gegen die Lösung.
 
 
 
@@ -2368,7 +2404,7 @@ nach 35 Schritten gefunden.
 \framebox{
   \begin{tabular}{|l|l|l|l|}
 \hline
-   $n$ & $x_1^{(n)}$ & ${x}_2^{(n)}$ &${x}_3^{(n)}$   \\
+   $k$ & $x_1^{(k)}$ & $x_2^{(k)}$ & $x_3^{(k)}$   \\
 \hline
 1 & 1.25 & 1.5 & 1.25 \\
 \hline
@@ -2453,28 +2489,31 @@ Betrachten wir die Implementierung des Gesamtschritt-Verfahrens, so liegt die fo
 Optimierung auf der Hand.  Wenn wir mit der Formel
 \\[0.2cm]
 \hspace*{1.3cm}
-$x^{(n+1)}_i = \displaystyle \bruch{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1 \atop j \not= i}^n a_{ij} \cdot  x^{(n)}_j \Biggr)$
+$x^{(k+1)}_i = \displaystyle \bruch{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1 \atop j \not= i}^n a_{ij} \cdot  x^{(k)}_j \Biggr)$
 \\[0.2cm]
-die $i$-te Komponente von $\vec{x}^{(n+1)}$ berechnen, dann kennen wir bereits die
-neuen Komponenten $x^{(n+1)}_1,\cdots,\;x^{(n+1)}_{i-1}$. Da diese Komponenten (hoffentlich) näher an der
-Lösung liegen als die Komponenten $x^{(n)}_1,\cdots,\;x^{(n)}_{i-1}$ des alten Vektors
-$\vec{x}^{(n)}$, liegt es nahe, für $j<i$ die neuen Komponenten $x_j^{(n+1)}$ an Stelle
-der alten Komponenten $x_j^{(n)}$ zu benutzen.  Damit kommen
+die $i$-te Komponente von $\vec{x}^{(k+1)}$ berechnen, dann kennen wir bereits die
+neuen Komponenten $x^{(k+1)}_1,\cdots,\;x^{(k+1)}_{i-1}$. Da diese Komponenten (hoffentlich) näher an der
+Lösung liegen als die Komponenten $x^{(k)}_1,\cdots,\;x^{(k)}_{i-1}$ des alten Vektors
+$\vec{x}^{(k)}$, liegt es nahe, für $j<i$ die neuen Komponenten $x_j^{(k+1)}$ an Stelle
+der alten Komponenten $x_j^{(k)}$ zu benutzen.  Damit kommen
 wir zu der zunächst kompliziert aussehenden Iterations-Formel 
 \\[0.2cm]
 \hspace*{1.3cm}
-$x^{(n+1)}_i = \displaystyle \bruch{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1}^{i-1} a_{ij} \cdot  x^{(n+1)}_j -
-               \sum\limits_{j=i+1}^n a_{ij} \cdot  x^{(n)}_j \Biggr)$.
+$x^{(k+1)}_i = \displaystyle \bruch{1}{a_{ii}} \cdot  \Biggl( b_i - \sum\limits_{j=1}^{i-1} a_{ij} \cdot  x^{(k+1)}_j -
+               \sum\limits_{j=i+1}^n a_{ij} \cdot  x^{(k)}_j \Biggr)$.
 \\[0.2cm]
 Das Verfahren, das auf dieser Formel basiert, wird als \blue{Einzelschritt-Verfahren} oder
 auch 
 \href{https://de.wikipedia.org/wiki/Einzelschrittverfahren}{Gauß-Seidel-Verfahren} 
 (\href{https://de.wikipedia.org/wiki/Philipp_Ludwig_von_Seidel}{Philipp Ludwig von Seidel}, 1821--1896) bezeichnet.
 
-Abbildung \ref{fig:seidel.stlx} zeigt, wie wir die Implementierung ändern
+Abbildung \ref{fig:seidel.py} zeigt, wie wir die Implementierung ändern
 müssen, wenn wir das Gauß-Seidel-Verfahren anwenden wollen.  Die Implementierung des
 Gauß-Seidel-Verfahrens ist einfacher als die Implementierung des Jacobi-Verfahrens, denn
-wir benötigen keine Hilfsvariable \texttt{xNew} mehr.
+wir benötigen keine Hilfsvariable \texttt{xNew} mehr:  Die Komponente \texttt{x[i]} wird direkt
+überschrieben und bei der Berechnung der folgenden Komponenten wird automatisch ihr neuer Wert
+verwendet.  Die Typen \texttt{Vector} und \texttt{Matrix} sind wie in Abbildung
+\ref{fig:jacobi-method.py} definiert.
 Tabelle \ref{tab:seidel} zeigt, dass das Gauß-Seidel-Verfahren für
 unser Beispiel etwa doppelt so schnell konvergiert wie das Jacobi-Verfahren.
 Es lässt sich zeigen, dass das Gauß-Seidel-Verfahren zur Lösung immer dann konvergiert, wenn die Matrix
@@ -2497,30 +2536,26 @@ detaillierteren Diskussion absehen.
                   xleftmargin   = 1.3cm,
                   xrightmargin  = 1.3cm,
                 ]
-    gaussSeidel := procedure(a, b, k) {
-        n := #b;
-        assert(#a    == n, "wrong number of equations");
-        assert(#a[1] == n, "wrong number of variables");
-        x := [ 0 : i in [ 1 .. n ] ];
-        for (l in [1 .. k]) {
-            for (i in [1 .. n]) {
-                x[i] := b[i];
-                for (j in [ 1 .. n ]) {
-                    if (i != j) {
-                        x[i] -= a[i][j] * x[j];
-                    }
-                }
-                x[i] /= a[i][i];
-            }
-            print("$l$: $x$");
-        }
-        return x;       
-    };
-    \end{Verbatim}
+    def gaussSeidel(a: Matrix, b: Vector,
+                    k: int) -> Vector:
+        n = len(b)
+        assert len(a)    == n, 'wrong number of equations'
+        assert len(a[0]) == n, 'wrong number of variables'
+        x = [0.0] * n
+        for l in range(1, k + 1):
+            for i in range(n):
+                x[i] = b[i]
+                for j in range(n):
+                    if i != j:
+                        x[i] -= a[i][j] * x[j]
+                x[i] /= a[i][i]
+            print(f'{l}: {x}')
+        return x
+\end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Implementierung des Gauß-Seidel-Verfahrens.}
-  \label{fig:seidel.stlx}
-\end{figure} %\$
+  \caption{Implementierung des Gauß-Seidel-Verfahrens in \textsl{Python}.}
+  \label{fig:seidel.py}
+\end{figure}
 
 
 \begin{table}[!h]
@@ -2528,7 +2563,7 @@ detaillierteren Diskussion absehen.
 \framebox{
   \begin{tabular}{|l|l|l|l|}
 \hline
-   $n$ & $x_1^{(n)}$ & $x_2^{(n)}$ &$x_3^{(n)}$   \\
+   $k$ & $x_1^{(k)}$ & $x_2^{(k)}$ & $x_3^{(k)}$   \\
 \hline
 1 & 1.25 & 1.1875 & 0.953125 \\
 \hline
