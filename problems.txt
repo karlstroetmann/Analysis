@@ -67,6 +67,18 @@ G14. Sequences are sometimes indexed from 0 (\folgez, n ∈ ℕ) and sometimes f
      Several statements and proofs mix the two (see items 20, 22, 30, 33, 34, 35 below).  It would help
      to check every \folgez/\Folgez/\Reihe against the first index for which the terms are defined.
 
+G15. Bibliography (found on 2026-12-09, after item 16).  babelbib is loaded with [fixlanguage], so every
+     entry is printed with German words:
+     - The edition fields "11te" (forster:2011), "2nd" (courant:1937) and "3rd" (wrede:2010) are printed
+       as "11te Auflage", "2nd Auflage", "3rd Auflage"; they should be "11.", "2.", "3." ("11. Auflage").
+       The edition and year of forster:2011 should be checked against the author's copy.
+     - einleitung.tex:8 names "Richard Wrede"; the author of "Advanced Calculus" is Robert C. Wrede (as
+       in cs.bib).  cs.bib in turn writes "Murray Spiegel" without the middle initial R.
+     - goldberg:91: the note "Available from \texttt{http://www.validlab.com/goldberg/paper.ps}" (the
+       file still exists) cannot be broken and stretches the entry; replace it by the DOI
+       10.1145/103162.103163 or drop it.
+     - The misspelling "Jarrat" (dowell:1971) was corrected to "Jarratt" (checked with Crossref).
+
 
 Chapter 1: Einleitung (einleitung.tex)
 --------------------------------------
