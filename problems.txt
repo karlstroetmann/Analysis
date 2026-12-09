@@ -366,10 +366,13 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 35. folgen-und-reihen.tex:1948-1976 (Quotienten-Kriterium): the series starts at i = 0, the claimed
     majorant is \Reihe{a_1 · q^i}, but the induction shows a_n ≤ a_1 · q^{n−1} for n ≥ 1, i.e. the
     majorant would be Σ a_1 q^{i−1} and a_0 is not covered.  Cleaner: show a_n ≤ a_0 · q^n for all n.
+    STATUS: fixed.  The majorant is \Reihe{a_0 · q^i}; the induction shows a_n ≤ a_0 · q^n from n = 0 on.
 
 36. folgen-und-reihen.tex:2024-2039 (Wurzel-Kriterium): condition 3 says ∀n ∈ ℕ: ⁿ√(a_n) ≤ q, which is
     undefined for n = 0.  Should be n ∈ ℕ^*.  The proof uses the majorant Σ q^i, which needs a_0 to be
     treated separately (it does not matter for convergence, but should be said).
+    STATUS: fixed.  Condition 3 is stated for n ∈ ℕ^*; the proof uses the majorant b_0 = a_0, b_n = q^n
+    (n ≥ 1), which differs from the geometric series only in its first term.
 
 37. folgen-und-reihen.tex:2268: Σ_{n=1}^∞ a_n v^n should start at n = 0.
     STATUS: fixed.

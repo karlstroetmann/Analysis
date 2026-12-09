@@ -1951,7 +1951,7 @@ Dann konvergiert die Reihe $\Reihe{a_i}$.
 \textbf{Beweis}:  Wir zeigen, dass die geometrische Reihe
 \\[0.2cm]
 \hspace*{1.3cm}
- $\ds\Reihe{a_1\cdot q^i}$ 
+ $\ds\Reihe{a_0\cdot q^i}$ 
 \\[0.2cm]
 eine konvergente Majorante der Reihe
 \\[0.2cm]
@@ -1961,19 +1961,19 @@ eine konvergente Majorante der Reihe
 ist.  Dazu zeigen wir durch Induktion über $n$, dass folgendes gilt:
 \\[0.2cm]
 \hspace*{1.3cm}
-$\forall n \in \mathbb{N}: a_{n} \leq a_1 \cdot q^{n-1}$
+$\forall n \in \mathbb{N}: a_{n} \leq a_0 \cdot q^{n}$
 \begin{enumerate}
-\item[I.A.:] $n = 1$.  Wegen $q^0 = 1$ gilt trivialerweise
+\item[I.A.:] $n = 0$.  Wegen $q^0 = 1$ gilt trivialerweise
       \\[0.2cm]
-      \hspace*{1.3cm} $a_1  \leq a_1 \cdot  q^0$.
+      \hspace*{1.3cm} $a_0  \leq a_0 \cdot  q^0$.
 \item[I.S.:] $n \mapsto n+1$.  Es gilt: 
       \\[0.2cm]
       \hspace*{1.3cm}      
       $
       \begin{array}{lclll}
         a_{n+1} & \leq & q \cdot  a_n        & \mbox{nach Voraussetzung} \\[0.2cm]
-                & \leq & q \cdot  a_1 \cdot  q^{n-1}  & \mbox{nach Induktions-Voraussetzung} \\[0.2cm]
-                & =    & a_1 \cdot  q^{n}. & &\hspace*{2cm} \Box
+                & \leq & q \cdot  a_0 \cdot  q^{n}  & \mbox{nach Induktions-Voraussetzung} \\[0.2cm]
+                & =    & a_0 \cdot  q^{n+1}. & &\hspace*{2cm} \Box
               \end{array}
       $
 \end{enumerate}
@@ -2028,17 +2028,21 @@ Es sei $\folgez{a_n}$ eine Folge und $q\in\mathbb{R}$ eine Zahl, so dass
 \begin{enumerate}
 \item $0 \leq q < 1$
 \item $\forall n \in \mathbb{N}: 0 \leq a_n$
-\item $\ds\forall n \in \mathbb{N}: \sqrt[n]{a_n} \leq q$
+\item $\ds\forall n \in \mathbb{N}^*: \sqrt[n]{a_n} \leq q$
 \end{enumerate}
 gilt.  Dann konvergiert die Reihe $\ds\Reihe{a_i}$.
 \end{Satz}
 
 \noindent 
-\textbf{Beweis}: Auch hier können wir den Nachweis der Konvergenz dadurch führen, dass wir
-zeigen, dass die geometrische Reihe $\Reihe{q^i}$ eine konvergente Majorante ist: Für
-$n>0$ gilt
+\textbf{Beweis}: Auch hier führen wir den Nachweis der Konvergenz mit Hilfe des
+Majoranten-Kriteriums.  Für $n>0$ gilt
 \\[0.2cm]
 \hspace*{1.3cm} $a_n \leq q^n \;\Leftrightarrow\; \sqrt[n]{a_n} \leq q$.
+\\[0.2cm]
+Setzen wir $b_0 := a_0$ und $b_n := q^n$ für $n \geq 1$, so ist die Reihe $\Reihe{b_i}$ also eine
+Majorante der Reihe $\Reihe{a_i}$.  Diese Majorante konvergiert, denn sie unterscheidet sich von der
+geometrischen Reihe $\Reihe{q^i}$ nur im ersten Glied: Für alle $n \in \mathbb{N}$ gilt
+$\sum_{i=0}^n b_i = a_0 - 1 + \sum_{i=0}^n q^i$.
 \qed
 
 \remark
