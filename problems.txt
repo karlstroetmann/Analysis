@@ -155,6 +155,9 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
     redundant and suggests that the author means the supremum.  Line 1142 "Falls max(B) ∉ B ist" is
     then meaningless; it should read "Falls B kein Maximum hat".  Line 1087 also uses "A - {max(A)}"
     for the set difference, whereas everywhere else "\backslash" is used.
+    STATUS: fixed.  A* removes max(A) "falls A ein Maximum hat" (with \backslash); the proof that -A is not
+    empty now distinguishes "B hat kein Maximum oder x ist nicht das Maximum" from "x = max(B)"; line 1201
+    reads "Die Menge B habe das Maximum m := max(B).  Dann haben wir -A = B \ {m}".
 
 12. reelle-zahlen.tex:1101: "Die Menge −A ist eine Dedekind-Menge" — the hypothesis "Für jede
     Dedekind-Menge A" is missing in the statement of the theorem.

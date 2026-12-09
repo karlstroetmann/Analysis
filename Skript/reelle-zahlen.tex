@@ -1110,12 +1110,12 @@ $\{ q \in \mathbb{Q} \mid q \leq -1 \}$
 ist keine Dedekind-Menge, da das Maximum dieser Menge $-1$ ist und diese Zahl ist selber ein Element
 dieser Menge.  Daher definieren wir zunächst für eine beliebige Menge $A \subseteq \mathbb{Q}$ die
 Menge $A^*$, die aus $A$ dadurch entsteht, dass wir das Maximum der Menge $A$ aus $A$ entfernen,
-wenn es erstens existiert und zweitens ein Element der Menge $A$ ist.
+falls $A$ ein Maximum hat:
 \\[0.2cm]
 \hspace*{1.3cm}
 $A^* := \left\{
 \begin{array}{ll}
- A - \{ \max(A) \} & \mbox{falls $\max(A)$ existiert und $\max(A) \in A$ ist,} \\
+ A \backslash \{ \max(A) \} & \mbox{falls $A$ ein Maximum hat,} \\
  A                 & \mbox{sonst}.
 \end{array}\right.
 $
@@ -1170,11 +1170,11 @@ tatsächlich nach unten abgeschlossen ist.
       \hspace*{1.3cm}
       $x \in \{ q \in \mathbb{Q} \mid -q \not\in A \} = B$.
       \\[0.2cm]
-      Falls $\max(B) \not\in B$ ist, haben wir $-A = B$ und $x \in -A$.
+      Falls $B$ kein Maximum hat oder $x$ nicht das Maximum von $B$ ist, gilt $x \in -A$.
 
-      Sollte $-A = B \backslash \{ \max(B) \}$ und außerdem $x = \max(B)$ gelten, so gilt $x-1 < x$ und da die Menge $B$ nach unten
-      abgeschlossen ist, ist dann auch $x-1 \in B$.  Außerdem ist dann  $x - 1 < \max(B)$ und damit
-      gilt $x-1 \in -A$.
+      Ist dagegen $x = \max(B)$, so gilt $-A = B \backslash \{ x \}$.  Wegen $x-1 < x$ ist dann auch
+      $x-1 \in B$, denn die Menge $B$ ist nach unten abgeschlossen.  Außerdem ist $x - 1 < \max(B)$ und
+      damit gilt $x-1 \in -A$.
 \item Wir zeigen $-\!A \not= \mathbb{Q}$.
 
       Da $A$ eine Dedekind-Menge ist, gilt $A \not= \emptyset$.  Also gibt es ein $y \in A$.
@@ -1198,7 +1198,7 @@ tatsächlich nach unten abgeschlossen ist.
       \begin{enumerate}
       \item Die Menge $B$ hat kein Maximum.  Dann gilt $-A = B$ und damit hat $-A$ sicher auch kein
             Maximum. 
-      \item Es sei $m := \max(B)$ und es gelte $m \in B$.  Dann haben wir $-A := B \backslash \{ m \}$
+      \item Die Menge $B$ habe das Maximum $m := \max(B)$.  Dann haben wir $-A = B \backslash \{ m \}$
             und müssen zeigen, dass auch $-A$ kein Maximum besitzt.   Sei dazu $x \in -A$.
             Dann folgt 
             \\[0.2cm]
