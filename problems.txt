@@ -192,6 +192,12 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
 16. reelle-zahlen.tex:1391: "Damit war erstmals eine formale Definition des Begriffs der reellen Zahlen
     gefunden worden."  In the same year (1872) Cantor (and Heine/Méray) published the construction via
     Cauchy sequences; perhaps mention it.
+    STATUS: fixed.  The section now says that Dedekind had the idea in autumn 1858, that Cantor
+    [cantor:1872, Math. Ann. 5, 123-132] and Heine [heine:1872, J. reine angew. Math. 74, 172-188] published
+    a construction based on Cauchy sequences in the same year (forward reference to chapter
+    \ref{chapter:folgen-und-reihen}), and that Méray had a similar approach in 1869; "Mit diesen Arbeiten
+    lagen erstmals formale Definitionen des Begriffs der reellen Zahlen vor."  The bib data were checked
+    with Crossref (DOIs 10.1007/BF01446327 and 10.1515/crll.1872.74.172).
 
 17. reelle-zahlen.tex:18, 764: \colorbox{orange}{...} (the colour "orange" is defined as yellow,
     rgb(1, 0.9, 0)).  Colour boxes will be grey in print (G3).
