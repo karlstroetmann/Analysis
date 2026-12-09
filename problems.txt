@@ -52,6 +52,11 @@ G9. The notes are addressed to students of one course ("Ihnen", "in unserer Bibl
 G10. The program listings are written in SetlX (and Java in chapter 10).  SetlX is not widely known.
      Python versions of all listings are now in Python/Chapter-i.  Decide whether the paperback should
      show the Python versions instead of the SetlX/Java code.
+     STATUS: decided with item 19: the book shows the Python versions.  Chapter 3 was converted with item 19;
+     chapter 4 follows with item 49, chapter 6 with item 89 and chapter 10 with item 122 (see also 98, 125).
+     The book listings and the notebooks are kept identical; lines in a listing must stay within about 59
+     characters (the frame of the A4 layout).  At the end, the introduction should say where the
+     notebooks are (Python/ in the GitHub repository).
 
 G11. Theorem environments are numbered consecutively through the whole book (Definition 1 ... ) without
      the chapter number.  For a book "Satz 5.12" is easier to find than "Satz 87".
@@ -241,6 +246,16 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 19. folgen-und-reihen.tex:71-139, 1148-1225: The program listings are SetlX (see G10).  The link
     http://randoom.org/Software/SetlX (line 72) is probably dead.  The table of the 39 values of
     x_{n+1} = cos(x_n) was checked with Python and is correct.
+    STATUS: fixed.  The link was not dead (it redirects to https://randoom.org/Software/SetlX/), but the
+    author decided to show Python instead of SetlX (G10).  Both listings are now Python (labels fig:solve.py
+    and fig:sqrt.py; the reference in anwendungen.tex was adjusted).  solve keeps only the current term
+    instead of a list; mySqrt computes with Fraction and the listing also contains nDecimalPlaces, which
+    is a built-in function in SetlX; the text explains Fraction and nDecimalPlaces.  The output in
+    fig:sqrt-output is unchanged (checked: identical).  analysis.tex now loads upquote, so quotes in
+    listings are printed straight.  The notebooks Python/Chapter-3/* were changed in the same way, their
+    texts no longer refer to SetlX or the "Skript"; both run without errors (nb_mypy reports an internal
+    "Error in type checker" in cell 25 of 02-Quadrat-Wurzel, also with the old version, on the second
+    Mac; not caused by the change).
 
 20. folgen-und-reihen.tex:373 and 387: The sequence is (a_n)_{n∈ℕ}, but S is defined as
     max{|a_1|, ..., |a_K|, 1+|g|}, i.e. |a_0| is missing.  Line 387 then uses {|a_0|, ..., |a_K|, ...}.

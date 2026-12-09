@@ -70,8 +70,8 @@ können wir eine Folge $(x_n)_{n\in\mathbb{N}^*}$ induktiv wie folgt definieren:
       $x_{n+1} := \cos(x_n)$. \eod
 \end{enumerate}
 Wir können die ersten $39$ Glieder dieser Folge mit dem in Abbildung
-\ref{fig:solve.stlx} gezeigten \href{http://randoom.org/Software/SetlX}{\textsc{SetlX}}-Programm
-berechnen. Wir erhalten dann  
+\ref{fig:solve.py} gezeigten \href{https://www.python.org}{\textsl{Python}}-Programm
+berechnen. Wir erhalten dann
 die in der  Tabelle \ref{tab:x-cos-x} auf Seite \pageref{tab:x-cos-x} 
 gezeigten Ergebnisse.  Bei näherer Betrachtung der Ergebnisse stellen wir fest,
 dass die Folge $\folge{x_n}$ in einem gewissen Sinne gegen einen festen
@@ -92,19 +92,18 @@ bezeichnen wir  die Menge der positiven reellen Zahlen mit $\mathbb{R}^*_+$, es 
                   xleftmargin   = 1.3cm,
                   xrightmargin  = 1.3cm,
                 ]
-    solve := procedure(k) {
-        x    := []; 
-        x[1] := 1.0;
-        for (n in [1 .. k]) {
-            x[n+1] := cos(x[n]);
-            print("x_{$n$} = $x[n]$");
-        }
-    };
+    import math
+
+    def solve(k: int) -> None:
+        x = 1.0                    # das Folgenglied x_1
+        for n in range(1, k + 1):
+            print(f'x_{n} = {x}')
+            x = math.cos(x)        # das Folgenglied x_{n+1}
 \end{Verbatim}
 \vspace*{-0.3cm}
   \caption{Berechnung der durch  $x_1 = 1$ und $x_{n+1} = \cos(x_n)$ definierten Folge.}
-  \label{fig:solve.stlx}
-\end{figure} %\$
+  \label{fig:solve.py}
+\end{figure}
 
 \begin{table}[!h]
   \centering
@@ -1146,11 +1145,16 @@ gilt also
 \hspace*{1.3cm}
 $ \lim\limits_{n\rightarrow\infty} b_n = \sqrt{a} $
 \\[0.2cm]
-Abbildung \ref{fig:sqrt.stlx} auf Seite \pageref{fig:sqrt.stlx}
-zeigt die Definition einer Prozedur \texttt{mySqrt}()
-in \textsc{SetlX}, die die ersten 9 Glieder der Folge  
+Abbildung \ref{fig:sqrt.py} auf Seite \pageref{fig:sqrt.py}
+zeigt die Definition einer Funktion \texttt{mySqrt}()
+in \textsl{Python}, die die ersten 9 Glieder der Folge
 berechnet und dann jeweils mit Hilfe der Funktion $\texttt{nDecimalPlaces}()$ die ersten
-100 Stellen der Werte ausgibt.  
+100 Stellen der Werte ausgibt.  Damit die Folgeglieder exakt berechnet werden, rechnet das Programm
+nicht mit Fließkomma-Zahlen, sondern mit Brüchen: Ein Objekt der Klasse \texttt{Fraction} aus
+dem Modul \texttt{fractions} stellt eine rationale Zahl als Paar aus Zähler und Nenner dar.  Der
+Aufruf $\texttt{nDecimalPlaces}(q, n)$ rundet die Zahl $q \cdot 10^n$ mit Hilfe der ganzzahligen
+Division \texttt{//} ab und gibt so die Zahl $q$ mit den ersten $n$ Stellen hinter dem Komma als
+String zurück.
 
 Die von diesem Programm berechnete Ausgabe ist in
 Abbildung \ref{fig:sqrt-output} gezeigt.  Sie können sehen, dass die Folge sehr schnell
@@ -1207,23 +1211,30 @@ berechnet.
                   xleftmargin   = 1.3cm,
                   xrightmargin  = 1.3cm,
                 ]
-    mySqrt := procedure(a) {
-        if (a <= 1) {
-            b := 1; 
-        } else {
-            b := a; 
-        }     
-        for (n in [1 .. 9]) {
-            b := 1/2 * (b + a/b);
-            print("$n$: $nDecimalPlaces(b, 100)$");
-        }
-        return b;
-    };
+    from fractions import Fraction
+
+    def nDecimalPlaces(q: Fraction, n: int) -> str:
+        if q < 0:
+            return '-' + nDecimalPlaces(-q, n)
+        digits = str(q.numerator * 10**n // q.denominator)
+        digits = digits.zfill(n + 1)
+        return digits[:-n] + '.' + digits[-n:]
+
+    def mySqrt(a: int | Fraction) -> Fraction:
+        a = Fraction(a)
+        if a <= 1:
+            b = Fraction(1)
+        else:
+            b = a
+        for n in range(1, 10):
+            b = Fraction(1, 2) * (b + a / b)
+            print(f'{n}: {nDecimalPlaces(b, 100)}')
+        return b
 \end{Verbatim}
 \vspace*{-0.3cm}
-  \caption{Ein \textsl{SetlX}-Programm zur iterativen Berechnung der Quadrat-Wurzel.}
-  \label{fig:sqrt.stlx}
-\end{figure} %\$
+  \caption{Ein \textsl{Python}-Programm zur iterativen Berechnung der Quadrat-Wurzel.}
+  \label{fig:sqrt.py}
+\end{figure}
 
 \pagebreak
 \vspace*{\fill}
