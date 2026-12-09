@@ -28,26 +28,36 @@ Verfahren ist gemeinsam, dass zwei verschiedene Arten von Fehlern auftreten:
       unterhalb einer vorgegebenen Schranke bleibt.
 \item Zusätzlich zum Approximations-Fehler gibt es noch die \blue{Rundungsfehler}, die im Laufe der Rechnung 
       entstehen.  Diese Rundungsfehler haben ihre Ursache darin, dass Fließkomma-Zahlen auf dem Rechner
-      mit einer vorgegebenen Genauigkeit dargestellt werden.  Rechnen wir in der Sprache \textsl{Java}
-      mit einer Fließkomma-Zahl vom Typ \texttt{float}, so stehen zur Darstellung der Stellen hinter dem
-      Komma lediglich 23 Bits zur Verfügung.  Werden nun zwei solche Zahlen multipliziert, so könnten
-      bis zu 46 Bits notwendig sein, um alle Stellen hinter dem Komma korrekt wiedergeben zu können.
+      mit einer vorgegebenen Genauigkeit dargestellt werden.  Speichern wir Fließkomma-Zahlen mit
+      \blue{einfacher Genauigkeit}, also nach dem \textsc{Ieee}-Standard 754 mit 32 Bit, so stehen zur
+      Darstellung der Stellen hinter dem Komma lediglich 23 Bits zur Verfügung.  Werden nun zwei solche
+      Zahlen multipliziert, so könnten bis zu 46 Bits notwendig sein, um alle Stellen hinter dem Komma korrekt wiedergeben zu können.
       Da aber zum Abspeichern des Ergebnisses lediglich 23 Bits zur Verfügung stehen, um die Ziffern 
       hinter dem Komma abzuspeichern, bleibt nichts anderes übrig, als das Ergebnis auf 23 Bits zu
       runden.  Der dadurch entstehende Fehler wird als \blue{Rundungsfehler} bezeichnet.
 \end{enumerate}
-Die Auswirkungen von Rundungsfehlern werden oft unterschätzt.  Unter
-\\[0.2cm]
-\hspace*{1.3cm}
-\href{http://www.devtopics.com/20-famous-software-disasters-part-2/}{\texttt{http://www.devtopics.com/20-famous-software-disasters-part-2/}}
-\\[0.2cm]
-findet sich eine Liste der 20 spektakulärsten Software-Fehler, die Katastrophen ausgelöst haben.
-In mehreren Fällen waren Rundungsfehler ein Teil des Problems.  Um einen ersten Eindruck von der Wirkung
-von Rundungsfehlern zu bekommen, betrachten wir das in Abbildung \ref{fig:Harmonic.java} gezeigte
-\textsl{Java}-Programm zur Berechnung der harmonischen Reihe
+Die Auswirkungen von Rundungsfehlern werden oft unterschätzt.  Ein bekanntes Beispiel ist das Versagen
+eines \textsl{Patriot}-Abwehrsystems im Golfkrieg im Februar 1991 \cite{gao:1992}:  Das System zählte die
+Zeit in Zehntelsekunden und rechnete sie durch eine Multiplikation mit einer auf 24 Bit gerundeten Näherung
+der Zahl $0.1$ in Sekunden um.  Da $0.1$ im Binärsystem keine endliche Darstellung hat, entstand bei jeder
+Umrechnung ein kleiner Fehler, der proportional zur Betriebszeit wuchs.  Nach etwa 100 Stunden Betrieb
+betrug er ungefähr $0.34$ Sekunden.  Das reichte aus, um eine anfliegende Rakete nicht mehr abzufangen,
+28 Soldaten kamen ums Leben.
+
+Um einen ersten Eindruck von der Wirkung von Rundungsfehlern zu bekommen, betrachten wir das in
+Abbildung \ref{fig:harmonic.py} gezeigte \textsl{Python}-Programm zur Berechnung der harmonischen Reihe
 \\[0.2cm]
 \hspace*{1.3cm}
 $\sum\limits_{n=1}^\infty \bruch{1}{n}$.
+\\[0.2cm]
+Fließkomma-Zahlen vom Typ \texttt{float} haben in \textsl{Python} \blue{doppelte Genauigkeit}, sie werden
+also mit 64 Bit dargestellt.  Um mit einfacher Genauigkeit zu rechnen, verwenden wir den Typ
+\texttt{float32} des Moduls \href{https://numpy.org}{\textsl{NumPy}}.  Das Ergebnis einer Rechnung mit
+zwei Werten dieses Typs wird wieder auf einfache Genauigkeit gerundet.  Damit wirklich alle Rechnungen
+mit einfacher Genauigkeit ausgeführt werden, wandeln wir in Zeile 10 auch die ganze Zahl \texttt{n} vor der
+Division in diesen Typ um.  Die Variable \texttt{newSum} wird mit dem ersten Term $\frac{1}{1}$
+initialisiert, daher beginnt die Schleife mit dem Term $\frac{1}{2}$.  Sie bricht ab, sobald sich die
+Summe nicht mehr ändert.
 
 \begin{figure}[!ht]
 \centering
@@ -57,35 +67,35 @@ $\sum\limits_{n=1}^\infty \bruch{1}{n}$.
                   labelposition = bottomline,
                   numbers       = left,
                   numbersep     = -0.2cm,
-                  xleftmargin   = 0.8cm,
-                  xrightmargin  = 0.8cm,
+                  xleftmargin   = 1.3cm,
+                  xrightmargin  = 1.3cm,
                 ]
-    public static float harmonic() {
-	float oldSum = 0.0F;
-	float sum    = 1.0F;
-	int   n      = 1;
-	while (oldSum < sum) {
-	    oldSum = sum;
-	    sum   += 1.0F/n;
-	    n     += 1;
-	    if (n % 100000 == 0) {
-		System.out.println("n = " + n + ", sum = " + sum);
-	    }
-	}
-	System.out.println("n = " + n + ", sum = " + sum);
-	return sum;
-    };
+    import numpy as np
+
+    def harmonic() -> np.float32:
+        one    = np.float32(1.0)
+        oldSum = np.float32(0.0)
+        newSum = np.float32(1.0)    # der Term 1/1
+        n      = 2
+        while oldSum < newSum:
+            oldSum  = newSum
+            newSum += one / np.float32(n)
+            n      += 1
+            if n % 100_000 == 0:
+                print(f'n = {n}, sum = {str(newSum)}')
+        print(f'n = {n}, sum = {str(newSum)}')
+        return newSum
 \end{Verbatim}
 \vspace*{-0.3cm}
-\caption{Berechnung von $\sum\limits_{n=1}^\infty \bruch{1}{n}$.}
-\label{fig:Harmonic.java}
+\caption{Berechnung von $\sum\limits_{n=1}^\infty \bruch{1}{n}$ mit einfacher Genauigkeit in \textsl{Python}.}
+\label{fig:harmonic.py}
 \end{figure}
 
 Sie erwarten jetzt vielleicht, dass dieses Programm nie terminiert, aber wenn wir dieses Programm
 laufen lassen, dann erhalten wir nach wenigen Sekunden die Meldung:
 \\[0.2cm]
 \hspace*{1.3cm}
-\texttt{n = 1673864, sum = 16.0}.
+\texttt{n = 2097153, sum = 15.403683}.
 \\[0.2cm]
 Da wir früher bewiesen haben, dass die Partialsummen
 \\[0.2cm]
@@ -93,31 +103,37 @@ Da wir früher bewiesen haben, dass die Partialsummen
 $\ds s_n := \sum\limits_{k=1}^n \bruch{1}{k}$ 
 \\[0.2cm]
 für wachsende Werte von $n$ beliebig groß werden, fragen wir uns, was bei der Rechnung schief gelaufen ist.
-Die Antwort ist, dass für $n = 1673864$ der Wert $1/n$ so klein ist, dass die Summe
+Die Antwort ist, dass benachbarte Zahlen vom Typ \texttt{float32} im Intervall $[8,16)$ den Abstand
+$2^{-20}$ haben.  Für $n = 2^{21} = 2\,097\,152$ ist der Term $\frac{1}{n}$ nur noch halb so groß wie dieser
+Abstand.  Die exakte Summe aus dem bisherigen Wert von \texttt{newSum} und $\frac{1}{n}$ liegt dann genau in
+der Mitte zwischen zwei benachbarten Zahlen vom Typ \texttt{float32} und wird auf den bisherigen Wert
+gerundet, so dass sich die Summe nicht mehr ändert.  (Die Ausgabe zeigt den Wert, den \texttt{n} nach dem
+letzten Schleifendurchlauf hat.)  Außerdem ist das Ergebnis deutlich zu groß:  Mit doppelter Genauigkeit
+erhalten wir für die Summe der ersten $2^{21}$ Terme den Wert $15.1333\cdots$.  Die Rundungsfehler der
+einzelnen Additionen haben sich also zu einem Fehler von etwa $0.27$ aufsummiert.
+
+Um diesen Effekt näher zu beschreiben, definiert man für ein vorgegebenes Zahlenformat die sogenannte
+\blue{Maschinen-Konstante} $\mathtt{eps}$ als den Abstand zwischen der Zahl $1$ und der
+nächstgrößeren Fließkomma-Zahl.  Das ist die kleinste Zweierpotenz, die zu $1$ addiert ein Ergebnis
+größer als $1$ ergibt, es gilt also
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds 16.0 + \frac{1}{n}$
+$\mathtt{eps} = \min\bigl( \{ 2^{-k} \mid k \in \mathbb{N} \wedge 1 \oplus 2^{-k} > 1 \} \bigr)$.
 \\[0.2cm]
-so nahe bei $16$ liegt, dass sie auf den Wert $16$ abgerundet wird.  Um diesen Effekt näher
-zu beschreiben, definiert man für einen vorgegebenen Rechner die sogenannte
-\blue{Maschinen-Konstante} $\mathtt{eps}$ als die kleinste positive Zahl, die, wenn sie auf diesem Rechner zu
-$1$ addiert wird, ein Ergebnis größer als 1 ergibt.  Die formale Definition lautet
-\\[0.2cm]
-\hspace*{1.3cm}
-$\mathtt{eps} := \min\bigl( \{ x \in \mathbb{R} \mid x > 0 \wedge 1 \oplus x > 1 \} \bigr)$.
-\\[0.2cm]
-Hier bezeichnet $\oplus$ die auf dem Rechner implementierte Addition.
-Abbildung \ref{fig:maschinen-konstante.stlx} zeigt zwei Funktionen zur Berechnung der
-Maschinen-Konstante bei einfacher und doppelter Genauigkeit.  Bei der im \textsc{Ieee}-Standard 754
-definierten 32-Bit-Architektur erhalten wir für $\mathtt{eps}$ den Wert
+Hier bezeichnet $\oplus$ die auf dem Rechner implementierte Addition.  Da das Ergebnis einer Addition
+zur nächstgelegenen Fließkomma-Zahl gerundet wird, gilt $1 \oplus x > 1$ allerdings auch schon für
+Zahlen $x$, die nur etwas größer als $\frac{1}{2} \cdot \mathtt{eps}$ sind.
+Abbildung \ref{fig:maschinen-konstante.py} zeigt zwei Funktionen zur Berechnung der
+Maschinen-Konstante bei einfacher und doppelter Genauigkeit.  Für das im \textsc{Ieee}-Standard 754
+definierte Zahlenformat mit einfacher Genauigkeit (32 Bit) erhalten wir für $\mathtt{eps}$ den Wert
 \\[0.2cm]
 \hspace*{1.3cm}
-$\mathtt{eps}_{32} = \texttt{1.1920929E-7}$.
+$\mathtt{eps}_{32} = 2^{-23} = \texttt{1.1920929e-07}$.
 \\[0.2cm]
-Bei einer 64-Bit-Architektur lautet das Ergebnis
+Für das Zahlenformat mit doppelter Genauigkeit (64 Bit) lautet das Ergebnis
 \\[0.2cm]
 \hspace*{1.3cm}
-$\mathtt{eps}_{64} = \texttt{2.220446049250313E-16}$.
+$\mathtt{eps}_{64} = 2^{-52} = \texttt{2.220446049250313e-16}$.
 
 
 \begin{figure}[!ht]
@@ -128,37 +144,44 @@ $\mathtt{eps}_{64} = \texttt{2.220446049250313E-16}$.
                   labelposition = bottomline,
                   numbers       = left,
                   numbersep     = -0.2cm,
-                  xleftmargin   = 0.8cm,
-                  xrightmargin  = 0.8cm,
+                  xleftmargin   = 1.3cm,
+                  xrightmargin  = 1.3cm,
                 ]
-    public static float singlePrecisionEps() {
-	float eps = 1.0F;
-        float old = eps;
-        while (1.0F + eps > 1.0F) {
-            old  = eps;
-            eps *= 0.5F;
-        }
-        return old;
-    };
-    public static double doublePrecisionEps() {
-	double eps = 1.0;
-        double old = eps;
-        while (1.0 + eps > 1.0) {
-            old  = eps;
-            eps *= 0.5;
-        }
-        return old;
-    };
+    import numpy as np
+
+    def singlePrecisionEps() -> np.float32:
+        one  = np.float32(1.0)
+        half = np.float32(0.5)
+        eps  = one
+        old  = eps
+        while one + eps > one:
+            old  = eps
+            eps *= half
+        return old
+
+    def doublePrecisionEps() -> float:
+        eps = 1.0
+        old = eps
+        while 1.0 + eps > 1.0:
+            old  = eps
+            eps *= 0.5
+        return old
 \end{Verbatim}
 \vspace*{-0.3cm}
-\caption{Berechnung der Maschinen-Konstante $\mathtt{eps}$.}
-\label{fig:maschinen-konstante.stlx}
+\caption{Berechnung der Maschinen-Konstante $\mathtt{eps}$ in \textsl{Python}.}
+\label{fig:maschinen-konstante.py}
 \end{figure}
 
 \noindent
 Bei modernen Rechnern, die den \textsc{Ieee}-Standard 754 implementieren, können wir davon ausgehen, dass
 der relative Rundungsfehler bei der Ausführung 
-einer  Grundrechenoperation durch die Maschinen-Konstante $\mathtt{eps}$ beschränkt ist.
+einer  Grundrechenoperation durch die Maschinen-Konstante $\mathtt{eps}$ beschränkt ist.  Dass
+Rundungsfehler auch bei ganz einfachen Rechnungen auftreten, zeigt das folgende Beispiel:  Die Zahlen
+$0.1$, $0.2$ und $0.3$ lassen sich im Binärsystem nicht exakt darstellen.  Daher liefert in
+\textsl{Python} die Addition \texttt{0.1 + 0.2} den Wert \texttt{0.30000000000000004} und der Vergleich
+\texttt{0.1 + 0.2 == 0.3} das Ergebnis \texttt{False}.  Der relative Fehler ist dabei kleiner als
+$\mathtt{eps}_{64}$.  Fließkomma-Zahlen sollten daher nie mit dem Operator \texttt{==} verglichen
+werden.  Stattdessen prüfen wir, ob ihr Abstand hinreichend klein ist.
 
 Für eine ausführlichere Darstellung verweisen wir auf die Literatur, insbesondere auf den Artikel von
 Goldberg \cite{goldberg:91}. 

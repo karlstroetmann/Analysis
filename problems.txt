@@ -911,21 +911,41 @@ Chapter 10: Rundungsfehler (rundungsfehler.tex)
      "n = 1673864, sum = 16.0" for the program as printed, but n = 2097153 (last term 1/2^21) and sum =
      15.403683 for the corrected program (n = 2 at the start, or sum = 0.0F and oldSum = -1.0F).  The
      explanation in the text (16 + 1/n is rounded to 16) only fits the buggy version.
+    STATUS: fixed. The program (now Python with numpy.float32, label fig:harmonic.py) initialises newSum
+    with the term 1/1 and starts the loop with n = 2. The text gives the output "n = 2097153, sum =
+    15.403683" (recomputed) and the correct explanation: float32 numbers in [8,16) have spacing 2^{-20}, for
+    n = 2^{21} the term is half the spacing and the tie is rounded to the old sum; it also says that the
+    double precision sum of the first 2^{21} terms is 15.1333..., so the rounding errors add up to about
+    0.27. The notebook shows the corrected program and, in a separate section, the old version that counts
+    1/1 twice and stops at 16.0.
 
 123. rundungsfehler.tex:107: "eps := min({x ∈ ℝ | x > 0 ∧ 1 ⊕ x > 1})" — with round-to-nearest this
      minimum does not exist (the infimum is 2^{-53}, but 1 ⊕ 2^{-53} = 1).  The programs compute 2^{-52}
      resp. 2^{-23}, the distance between 1 and the next larger floating-point number, which is the usual
      definition of the machine epsilon.  The text and the programs should use the same definition
      (e.g. "die kleinste Zweierpotenz 2^{-k} mit 1 ⊕ 2^{-k} > 1").
+    STATUS: fixed. eps is now defined as the distance between 1 and the next larger floating-point number,
+    i.e. min{2^{-k} | k ∈ ℕ ∧ 1 ⊕ 2^{-k} > 1}; the text adds that 1 ⊕ x > 1 already holds for x slightly
+    larger than eps/2. The values are given as 2^{-23} and 2^{-52}.
 
 124. rundungsfehler.tex:111-117: "Bei der im IEEE-Standard 754 definierten 32-Bit-Architektur" / "Bei einer
      64-Bit-Architektur" — these are the number formats single precision (32 bit) and double precision
      (64 bit), not computer architectures.  (A 64-bit computer also has 32-bit floats.)
+    STATUS: fixed ("Zahlenformat mit einfacher Genauigkeit (32 Bit)" / "doppelter Genauigkeit (64 Bit)").
 
 125. rundungsfehler.tex:31-36: The text talks about Java's float type; the rest of the book uses SetlX (and
      now Python).  Python has no 32-bit float type of its own; the notebook uses numpy.float32.
+    STATUS: fixed. Both Java listings were replaced by the Python functions of the notebooks (numpy.float32
+    for single precision, labels fig:harmonic.py and fig:maschinen-konstante.py); the introduction speaks of
+    single precision instead of Java's float and explains why NumPy is used.
 
 126. rundungsfehler.tex:42: Link to www.devtopics.com (should be checked), and line 163 "Leider muss die
      Vorlesung aus Zeitgründen an dieser Stelle enden." (G9).  For a book, the chapter is very short and
      ends abruptly.
      STATUS: course references removed (see G9).  The devtopics link and the abrupt end of the chapter remain.
+    STATUS: the devtopics link now redirects to an unrelated site (403 at trybrowserling.com) and was
+    removed. Instead the text describes the Patriot failure at Dhahran in 1991 (time in tenths of a second
+    times a 24-bit approximation of 0.1, error 0.34 s after 100 hours, 28 dead) with a reference to the GAO
+    report GAO/IMTEC-92-26 (added to cs.bib). The chapter now ends with the example 0.1 + 0.2 == 0.3 → False
+    and the advice not to compare floats with ==; whether the chapter should be extended further is left to
+    the author.
