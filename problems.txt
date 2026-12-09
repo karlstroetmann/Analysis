@@ -283,6 +283,8 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     of M that is ≥ s − ε/2, which exists because s − ε/2 is not an upper bound of M).  Simpler: s itself
     is a lower bound of the sequence.  (The exercise at line 899 proves exactly this fact, but only
     later and for the Cauchy proof.)
+    STATUS: fixed.  The proof now argues that every a_n is an upper bound of M, so s = sup(M) ≤ a_n for
+    all n, hence s − ε < s ≤ a_n; the detour through s − ε/2 is gone.
 
 25. folgen-und-reihen.tex:940-942: "Genauer gilt für jedes x ∈ M, dass nur endlich viele der
     Folgenglieder a_n kleiner als x sind.  Mathematiker sagen an dieser Stelle, dass fast alle
