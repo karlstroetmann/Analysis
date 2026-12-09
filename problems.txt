@@ -325,6 +325,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 
 30. folgen-und-reihen.tex:1314: "erst ab einem Index k > 1 definiert" — should be k ≥ 1 (e.g. a_n = 1/n
     is defined from index 1).
+    STATUS: fixed.
 
 31. folgen-und-reihen.tex:1494-1543: "Geometrische Reihe" is a Definition environment that contains a
     claim (the sum formula) and is followed by a proof.  It should be split into a definition and a
