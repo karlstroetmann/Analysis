@@ -504,6 +504,12 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
 55. stetige-funktionen.tex:1189-1310: The Illinois section ends with the listing.  There is neither an
     example run (as for the other methods) nor a statement about its convergence.  A short table for
     x − cos(x) and x^4 − 1 would show the improvement over the Regula Falsi.
+    STATUS: fixed.  A paragraph and Table tab:illinois (computed with the notebook) show the run for
+    x^4 - 1 on [0, 10]: β_n is halved while b stays at 10, a_n roughly doubles from a_3 on until
+    a_12 ≈ 0.93, then both bounds move, a_20 agrees with the root 1 within the rounding precision and the
+    next step finds it exactly.  The paragraph ends with the statement (and the reference [dowell:1971])
+    that the method converges much faster than the Regula Falsi near a simple root.  The notebook prints
+    the table in the same format.
 
 
 Chapter 5: Differenzierbare Funktionen (ableitung.tex)

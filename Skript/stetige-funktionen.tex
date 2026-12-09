@@ -1316,6 +1316,71 @@ Nullstelle gefunden und geben sie in Zeile 23 zurück.
   \label{fig:illinois.py}
 \end{figure} 
 
+\noindent
+Tabelle \ref{tab:illinois} zeigt, wie sich das Illinois-Verfahren bei der Funktion $x \mapsto x^4 - 1$
+mit dem Start-Intervall $[0, 10]$ verhält.  Bei dieser Funktion hatte die Regula Falsi selbst nach
+100 Iterationen noch keine einzige korrekte Stelle berechnet.  Da die rechte Intervall-Grenze zunächst
+konstant bleibt, wird der Gewichtungs-Faktor $\beta_n$ in jedem Schritt halbiert.  Dadurch verdoppelt
+sich die linke Intervall-Grenze ab $a_3$ ungefähr in jedem Schritt, bis $a_{12} \approx 0.93$ in der
+Nähe der Nullstelle liegt.  Danach bewegen sich beide Intervall-Grenzen.  Der Wert $a_{20}$ stimmt im
+Rahmen der Rechengenauigkeit mit der Nullstelle $1$ überein und im nächsten Schritt findet das
+Programm die Nullstelle sogar exakt.  Dowell und Jarratt haben gezeigt, dass das Illinois-Verfahren in
+der Nähe einer einfachen Nullstelle deutlich schneller konvergiert als die Regula Falsi
+\cite{dowell:1971}.
+
+\begin{table}[!ht]
+  \centering
+\framebox{
+  \begin{tabular}{|r|c|c|c|c|}
+\hline
+   $n$ & $a_n$ & $b_n$ & $f(a_n)$ & $f(b_n)$ \\
+\hline
+\hline
+  1: & 0.000000000 & 10.000000000 & -1.00000000e+00 & 9.99900000e+03 \\
+\hline
+  2: & 0.001000000 & 10.000000000 & -1.00000000e+00 & 9.99900000e+03 \\
+\hline
+  3: & 0.001999900 & 10.000000000 & -1.00000000e+00 & 9.99900000e+03 \\
+\hline
+  4: & 0.003999300 & 10.000000000 & -1.00000000e+00 & 9.99900000e+03 \\
+\hline
+  5: & 0.007996501 & 10.000000000 & -9.99999996e-01 & 9.99900000e+03 \\
+\hline
+  6: & 0.015984512 & 10.000000000 & -9.99999935e-01 & 9.99900000e+03 \\
+\hline
+  7: & 0.031935010 & 10.000000000 & -9.99998960e-01 & 9.99900000e+03 \\
+\hline
+  8: & 0.063734208 & 10.000000000 & -9.99983500e-01 & 9.99900000e+03 \\
+\hline
+  9: & 0.126927151 & 10.000000000 & -9.99740452e-01 & 9.99900000e+03 \\
+\hline
+ 10: & 0.251685664 & 10.000000000 & -9.95987326e-01 & 9.99900000e+03 \\
+\hline
+ 11: & 0.494084842 & 10.000000000 & -9.40405508e-01 & 9.99900000e+03 \\
+\hline
+ 12: & 0.930799300 & 10.000000000 & -2.49372984e-01 & 9.99900000e+03 \\
+\hline
+ 13: & 0.930799300 & 1.156643997 & -2.49372984e-01 & 7.89776631e-01 \\
+\hline
+ 14: & 0.984997045 & 1.156643997 & -5.86747458e-02 & 7.89776631e-01 \\
+\hline
+ 15: & 0.996867308 & 1.156643997 & -1.24720073e-02 & 7.89776631e-01 \\
+\hline
+ 16: & 0.996867308 & 1.001759135 & -1.24720073e-02 & 7.05512825e-03 \\
+\hline
+ 17: & 0.999991724 & 1.001759135 & -3.31022721e-05 & 7.05512825e-03 \\
+\hline
+ 18: & 0.999999978 & 1.001759135 & -8.72207842e-08 & 7.05512825e-03 \\
+\hline
+ 19: & 0.999999978 & 1.000000022 & -8.72207842e-08 & 8.67590135e-08 \\
+\hline
+ 20: & 1.000000000 & 1.000000022 & -2.22044605e-15 & 8.67590135e-08 \\
+\hline
+  \end{tabular}}
+  \caption{Das Illinois-Verfahren zur Lösung von $x^4 - 1 = 0$ mit dem Start-Intervall $[0, 10]$.}
+  \label{tab:illinois}
+\end{table}
+
 %%% Local Variables: 
 %%% mode: latex
 %%% TeX-master: "analysis"
