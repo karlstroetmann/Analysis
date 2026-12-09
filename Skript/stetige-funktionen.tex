@@ -1060,8 +1060,8 @@ der Fall.  Eine
 Möglichkeit, dieses Problem zu umgehen, besteht darin, dass wir anstatt eine Folge von
 Intervallen $\folge{[a_n, b_n]}$ zu bilden, einfach nur eine Folge von Punkten
 $\folge{x_n}$ konstruieren.  Den Punkt $x_{n+1}$ bestimmen wir, indem wir durch die Punkte
-$x_{n}$ und $x_{n-1}$ eine Gerade legen und dann $x_n$ als den Schnittpunkt dieser Geraden
-mit der $x$-Achse bestimmen.  Das führt auf dieselbe Formel wie bei der Regula Falsi, wir
+$\pair(x_{n-1}, f(x_{n-1}))$ und $\pair(x_n, f(x_n))$ eine Gerade legen und dann $x_{n+1}$ als den
+Schnittpunkt dieser Geraden mit der $x$-Achse bestimmen.  Das führt auf dieselbe Formel wie bei der Regula Falsi, wir
 setzen nämlich
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1069,10 +1069,17 @@ $x_{n+1} := \bruch{f(x_{n}) \cdot x_{n-1} - f(x_{n-1}) \cdot x_n}{f(x_{n}) - f(x
 \\[0.2cm]
 Dann brauchen wir nur noch zwei Startwerte $x_1$ und $x_2$ und die Rechnung kann losgehen.
 Abbildung \ref{fig:secant.py} zeigt eine Implementierung des Sekanten-Verfahrens in
-\textsl{Python}.  Testen wir dieses Programm mit der Funktion $x \mapsto x - \cos(x)$, so
-erhalten wir die in Tabelle \ref{tab:secant-method} gezeigten Werte.
-Wir sehen, dass jetzt bereits 7 Iterationen ausreichen, um die Lösung der Gleichung mit
-der geforderten Genauigkeit zu berechnen.  Es sieht also so aus, als ob das
+\textsl{Python}.  Die Funktion \texttt{secant} erhält neben der Funktion \texttt{f} die beiden
+Startwerte $x_1 = \mathtt{a}$ und $x_2 = \mathtt{b}$ sowie die Anzahl \texttt{digits} der Stellen hinter
+dem Komma, die berechnet werden sollen.  Die Iteration bricht ab, sobald sich zwei aufeinanderfolgende
+Näherungen um höchstens $10^{-(\mathtt{digits}+1)}$ unterscheiden.  In Zeile 7 werden die Werte mit
+einer simultanen Zuweisung weitergeschoben: \texttt{b} wird zum neuen \texttt{a} und \texttt{c} wird zum
+neuen \texttt{b}.  Testen wir dieses Programm mit der Funktion $x \mapsto x - \cos(x)$, den
+Startwerten $x_1 = 0$ und $x_2 = 10$ und $\mathtt{digits} = 9$, so erhalten wir die in Tabelle
+\ref{tab:secant-method} gezeigten Werte.  Wir sehen, dass bereits $x_8$ die Lösung der Gleichung
+mit der geforderten Genauigkeit von 9 Stellen hinter dem Komma angibt, obwohl der Startwert
+$x_2 = 10$ weit von der Lösung entfernt ist.  Das Programm berechnet noch $x_9$, denn erst dann
+unterscheiden sich zwei aufeinanderfolgende Näherungen um weniger als $10^{-10}$.  Es sieht also so aus, als ob das
 Sekanten-Verfahren den anderen Verfahren überlegen ist.  In der Tat kann gezeigt werden, dass
 das Sekanten-Verfahren, \textbf{wenn} es denn konvergiert, schneller konvergiert als die anderen
 Verfahren. Wir werden das später präzisieren.  Das Problem ist, dass das Sekanten-Verfahren
@@ -1082,9 +1089,12 @@ gar nicht immer konvergiert.  Betrachten wir beispielsweise die Funktion
 $x \mapsto \bruch{2}{x^2 + 1} - 1$. 
 \\[0.2cm]
 Diese Funktion hat bei $x = 1.0$ eine Nullstelle.  Mit
-den Startwerten $a = 0$ und $b = 5.0$ produziert unser Programm die in Tabelle
-\ref{tab:secant-method2}
-gezeigten Werte.
+den Startwerten $x_1 = 0$ und $x_2 = 5$ erhalten wir die in Tabelle \ref{tab:secant-method2}
+gezeigten Werte:  Die Näherungen werden betragsmäßig immer größer und die Funktionswerte nähern sich
+dem Wert $-1$.  Im Rahmen der Rechengenauigkeit gilt schließlich $f(x_8) = f(x_9) = -1$, so dass die
+Gerade durch die Punkte $\pair(x_8, f(x_8))$ und $\pair(x_9, f(x_9))$ waagerecht ist und die $x$-Achse
+nicht schneidet.  Bei der Berechnung von $x_{10}$ bricht das Programm daher mit einer Ausnahme vom Typ
+\texttt{ZeroDivisionError} ab, denn der Nenner $f(x_9) - f(x_8)$ hat den Wert $0$.
 
 
 \begin{figure}[!ht]
@@ -1120,19 +1130,23 @@ gezeigten Werte.
    $n$ & $x_n$ & $f(x_n)$ \\
 \hline
 \hline
-  1: & \texttt{10.00000000000} & \texttt{+1.08390715e+01} \\
+  1: & \texttt{ 0.00000000000} & \texttt{-1.00000000e+00} \\
 \hline
-  2: & \texttt{ 0.84466083134} & \texttt{+1.80675899e-01} \\
+  2: & \texttt{10.00000000000} & \texttt{+1.08390715e+01} \\
 \hline
-  3: & \texttt{ 0.68946400911} & \texttt{-8.21230732e-02} \\
+  3: & \texttt{ 0.84466083134} & \texttt{+1.80675899e-01} \\
 \hline
-  4: & \texttt{ 0.73796206792} & \texttt{-1.87910933e-03} \\
+  4: & \texttt{ 0.68946400911} & \texttt{-8.21230732e-02} \\
 \hline
-  5: & \texttt{ 0.73909776898} & \texttt{+2.11474296e-05} \\
+  5: & \texttt{ 0.73796206792} & \texttt{-1.87910933e-03} \\
 \hline
-  6: & \texttt{ 0.73908513008} & \texttt{-5.24715686e-09} \\
+  6: & \texttt{ 0.73909776898} & \texttt{+2.11474296e-05} \\
 \hline
-  7: & \texttt{ 0.73908513322} & \texttt{-1.46275678e-14} \\
+  7: & \texttt{ 0.73908513008} & \texttt{-5.24715671e-09} \\
+\hline
+  8: & \texttt{ 0.73908513322} & \texttt{-1.44328993e-14} \\
+\hline
+  9: & \texttt{ 0.73908513322} & \texttt{+0.00000000e+00} \\
 \hline
   \end{tabular}}
   \caption{Lösung der Gleichung $x - \cos(x) = 0$ mit dem Sekanten-Verfahren.}
@@ -1149,23 +1163,23 @@ gezeigten Werte.
    $n$ & $x_n$ & $f(x_n)$ \\
 \hline
 \hline
-  1: & \texttt{+5.000000e+00} & \texttt{-0.923076923} \\
+  1: & \texttt{+0.000000e+00} & \texttt{+1.000000000} \\
 \hline
-  2: & \texttt{+2.600000e+00} & \texttt{-0.742268041} \\
+  2: & \texttt{+5.000000e+00} & \texttt{-0.923076923} \\
 \hline
-  3: & \texttt{-7.252631e+00} & \texttt{-0.962687030} \\
+  3: & \texttt{+2.600000e+00} & \texttt{-0.742268041} \\
 \hline
-  4: & \texttt{+3.577905e+01} & \texttt{-0.998438891}\\
+  4: & \texttt{-7.252632e+00} & \texttt{-0.962687030} \\
 \hline
-  5: & \texttt{-1.165962e+03} & \texttt{-0.999998529}\\
+  5: & \texttt{+3.577905e+01} & \texttt{-0.998438891} \\
 \hline
-  6: & \texttt{+7.693592e+05} & \texttt{-1.000000000}\\
+  6: & \texttt{-1.165963e+03} & \texttt{-0.999998529} \\
 \hline
-  7: & \texttt{-5.237534e+11} & \texttt{-1.000000000}\\
+  7: & \texttt{+7.693592e+05} & \texttt{-1.000000000} \\
 \hline
-  8: & \texttt{+1.550094e+23} & \texttt{-1.000000000}\\
+  8: & \texttt{-5.237535e+11} & \texttt{-1.000000000} \\
 \hline
-  9: & $\infty$               & \texttt{-1.000000000}\\
+  9: & \texttt{+1.550095e+23} & \texttt{-1.000000000} \\
 \hline
   \end{tabular}}
   \caption{Divergenz des Sekanten-Verfahrens bei der Lösung von $\bruch{2}{x^2 + 1} - 1 = 0$.}

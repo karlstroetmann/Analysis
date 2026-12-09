@@ -478,12 +478,19 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
     und x_{n−1} eine Gerade legen und dann x_n als den Schnittpunkt dieser Geraden mit der x-Achse
     bestimmen."  It should be x_{n+1}, and the line goes through the points ⟨x_{n−1}, f(x_{n−1})⟩ and
     ⟨x_n, f(x_n)⟩.
+    STATUS: fixed.
 
 53. stetige-funktionen.tex:1081-1083: The text does not say with which start values and which value of
     "digits" the secant method was called.  Recomputing shows that Table tab:secant-method was produced
     with a = 0 and b = 10 (the first row is x = 10).  Table tab:secant-method2 (a = 0, b = 5) ends with
     x_9 = ∞: with IEEE doubles the computation actually fails in step 9 because f(x_7) = f(x_8) = -1.0, so
     the denominator f(b) − f(a) is 0 (Python raises ZeroDivisionError).  The text could say that.
+    STATUS: fixed.  The text explains the arguments of secant (start values x_1 = a, x_2 = b, digits and
+    the termination test), names the call (x_1 = 0, x_2 = 10, digits = 9) and says that x_8 already has 9
+    correct digits while the program still computes x_9.  Both tables were regenerated with Python and now
+    show x_1, ..., x_9 with their true indices; for the divergent example the text explains that
+    f(x_8) = f(x_9) = -1 in floating point, so that the computation of x_10 raises ZeroDivisionError (the
+    row "∞" is gone).  The notebook prints the same rows.
 
 54. stetige-funktionen.tex:1262-1264: "Falls wir in Zeile 19 feststellen, dass ... a_n = a_{n-2} ist ...
     Analog testen wir in Zeile 14, ob b_n = b_{n-2} ist" — the tests are in lines 18 and 13; lines 19
