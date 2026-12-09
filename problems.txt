@@ -161,6 +161,7 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
 
 12. reelle-zahlen.tex:1101: "Die Menge −A ist eine Dedekind-Menge" — the hypothesis "Für jede
     Dedekind-Menge A" is missing in the statement of the theorem.
+    STATUS: fixed.  "Ist A eine Dedekind-Menge, so ist auch -A eine Dedekind-Menge."
 
 13. reelle-zahlen.tex:1239: "Als beschränkte und nicht-leere Menge von natürlichen Zahlen hat M ein
     Maximum."  M was defined as a subset of ℤ (line 1233), not of ℕ.  Should be "nach oben beschränkte
