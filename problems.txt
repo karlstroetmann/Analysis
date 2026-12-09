@@ -23,6 +23,8 @@ G3. Colour: hyperref colours all links (blue, red, magenta) and \blue{...} print
     blue.  In a black-and-white paperback the blue becomes grey; colour printing is much more expensive.
     Suggestion: emphasise defined terms with \emph or bold, and use hidelinks / colorlinks=false for the
     print version.
+    STATUS: decided with item 17: the colours are kept everywhere (colour print); there is no switch for a
+    black-and-white version.
 
 G4. Hyperlinks: the text contains many \href{...}{word} links (mostly to Wikipedia).  In print, the
     targets are invisible.  Decide whether to drop them, turn some into footnotes, or keep them only for
@@ -213,6 +215,11 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
 
 17. reelle-zahlen.tex:18, 764: \colorbox{orange}{...} (the colour "orange" is defined as yellow,
     rgb(1, 0.9, 0)).  Colour boxes will be grey in print (G3).
+    STATUS: fixed.  The author keeps the colours (see G3).  The 32 hand-written boxes
+    \colorbox{red}{...\colorbox{orange}{...\framebox{...}}} in folgen-und-reihen, stetige-funktionen,
+    ableitung, anwendungen, integration and fourier are now written as \merke{...}, defined in analysis.tex
+    with the more frequent nesting (red, yellow, frame); the 10 boxes with the nesting (red, frame, yellow)
+    now look like the others.  The two simple yellow boxes in reelle-zahlen.tex were left unchanged.
 
 
 Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)

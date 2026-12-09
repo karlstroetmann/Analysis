@@ -100,7 +100,7 @@ gefunden.  Also definieren wir für eine Funktion $f:\mathbb{R} \rightarrow \mat
 beliebig oft differenzierbar ist, die der Funktion $f$ zugeordnete \blue{Taylor-Reihe} als
 \begin{equation}
   \label{eq:taylorFormula}
-  \colorbox{red}{\framebox{\colorbox{orange}{$\ds \textsl{taylor}(f,x) := \sum\limits_{n=0}^\infty \bruch{f^{(n)}(0)}{n!} \cdot  x^n$.}}}
+  \merke{$\ds \textsl{taylor}(f,x) := \sum\limits_{n=0}^\infty \bruch{f^{(n)}(0)}{n!} \cdot  x^n$.}
 \end{equation}
 
 
@@ -268,7 +268,7 @@ Setzen wir hier die Definition von $\textsl{error}_n(x)$ ein und multiplizieren 
 $x^{n+1}$, so haben wir gezeigt, dass es ein $\chi \in [0,x]$ gibt, so dass
 \begin{equation}
   \label{eq:taylorLagrange}
-  \colorbox{red}{\framebox{\colorbox{orange}{$\ds f(x) = \sum\limits_{k=0}^n \bruch{f^{(k)}(0)}{k!} \cdot  x^k + f^{(n+1)}(\chi)\cdot \frac{x^{n+1}}{(n+1)!}$}}}
+  \merke{$\ds f(x) = \sum\limits_{k=0}^n \bruch{f^{(k)}(0)}{k!} \cdot  x^k + f^{(n+1)}(\chi)\cdot \frac{x^{n+1}}{(n+1)!}$}
 \end{equation}
 gilt.  Diese Formel bezeichnen wir als die 
 \blue{Taylor-Entwicklung} 
@@ -351,8 +351,8 @@ Damit haben wir insgesamt $\textsl{taylor}\bigl(x \mapsto \ln(1+x), x \bigr) = \
 wir
 \\[0.2cm]
 \hspace*{1.3cm}
-\colorbox{red}{\framebox{\colorbox{orange}{
-$\ds\ln(1+x) = \sum\limits_{k=1}^{\infty} (-1)^{k+1}\cdot \frac{x^k}{k}$ \quad für $x \in (-1, 1]$}}}
+\merke{
+$\ds\ln(1+x) = \sum\limits_{k=1}^{\infty} (-1)^{k+1}\cdot \frac{x^k}{k}$ \quad für $x \in (-1, 1]$}
 \\[0.2cm]
 schreiben.\footnote{
   Die Formel gilt auch für negative $x$, deren Betrag kleiner als 1 ist, aber das
@@ -501,7 +501,7 @@ berechnen, wobei $\ln(r)$ mit Hilfe der Formel (\ref{eq:Ln}) gefunden wird.
 \href{http://de.wikipedia.org/wiki/Eulersche_Formel}{Euler'sche Formel}
 \\[0.2cm]
 \hspace*{1.3cm}
-\colorbox{red}{\framebox{\colorbox{orange}{$\ds \mathrm{e}^{i \cdot x} = \cos(x) + i \cdot \sin(x)$,}}}
+\merke{$\ds \mathrm{e}^{i \cdot x} = \cos(x) + i \cdot \sin(x)$,}
 \\[0.2cm]
 die auf 
 \href{http://en.wikipedia.org/wiki/Leonhard_Euler}{Leonhard Euler} (1707--1783) zurückgeht.
@@ -639,7 +639,7 @@ Hier setzen wir nun $y := x$.  Das liefert
 Damit können wir die Machin'sche Formel (John Machin, 1686--1751) zeigen:
 \\[0.2cm]
 \hspace*{1.3cm}
-\colorbox{red}{\colorbox{orange}{\framebox{$\ds\frac{\pi}{4} = 4 \cdot \arctan\Bigl(\frac{1}{5}\Bigr) - \arctan\Bigl(\frac{1}{239}\Bigr)$}}}
+\merke{$\ds\frac{\pi}{4} = 4 \cdot \arctan\Bigl(\frac{1}{5}\Bigr) - \arctan\Bigl(\frac{1}{239}\Bigr)$}
 
 \proof
 Wegen $\bruch{\pi}{4}= \arctan(1)$ ist die Machin'sche Formel äquivalent zu
@@ -731,7 +731,7 @@ definieren wir das $k$-te \blue{Lagrange'sche Polynom}
 vom Grad $n$ für alle $k\in\{0,1,\cdots,n\}$ wie folgt: 
 \begin{equation}
   \label{eq:lagrangePolynom}
-\colorbox{red}{\colorbox{orange}{\framebox{$\ds L_k\bigl([x_0,\cdots,x_n];x\bigr) := \prod\limits_{i=0 \atop i\not=k}^n \bruch{x-x_i}{x_k-x_i}$}}}
+\merke{$\ds L_k\bigl([x_0,\cdots,x_n];x\bigr) := \prod\limits_{i=0 \atop i\not=k}^n \bruch{x-x_i}{x_k-x_i}$}
 \end{equation}
 Für die Folge der Stützstellen $[-1,0,1]$ lauten die Lagrange'schen Polynome beispielsweise
 \begin{enumerate}
@@ -790,10 +790,10 @@ konstruieren, die an den  Stützstellen $x_0,x_1,\cdots,x_n$ die vorgegebenen We
 $y_0$, $y_1$, $\cdots$, $y_n$ annehmen. Wir definieren 
 \\[0.3cm]
 \hspace*{1.3cm}
-\colorbox{red}{\colorbox{orange}{\framebox{
+\merke{
 $\displaystyle p(x) := \sum\limits_{k=0}^n y_k \cdot  L_k\bigl([x_0,\cdots,x_n];x\bigr)$ \quad mit \quad 
 $\ds L_k\bigl([x_0,\cdots,x_n];x\bigr) := \prod\limits_{i=0 \atop i\not=k}^n \bruch{x-x_i}{x_k-x_i}$
-.}}}
+.}
 \\[0.3cm]
 Dann gilt $p(x_j) = y_j$ für alle $j=0,1,\cdots,n$, denn wir haben
 \\[0.2cm]
@@ -939,7 +939,7 @@ $p(x_n) = y_n$
 gilt, wird also durch das Polynom
 \begin{equation}
   \label{eq:newtonInterpolationFinal}
-\colorbox{red}{\colorbox{orange}{\framebox{$\ds p(x) \; = \; \sum\limits_{k=0}^n [x_0,x_1,\cdots,x_k]_{\mathrm{dd}} \cdot  \prod\limits_{i=0}^{k-1}(x-x_i)$}}}
+\merke{$\ds p(x) \; = \; \sum\limits_{k=0}^n [x_0,x_1,\cdots,x_k]_{\mathrm{dd}} \cdot  \prod\limits_{i=0}^{k-1}(x-x_i)$}
 \end{equation}
 gelöst.
 \subsection{Der Interpolations-Fehler}
@@ -1000,7 +1000,7 @@ genau ein Polynom $p(x)$ vom Grad $\leq n$ gibt, so dass $p(x_i) = y_i$ für all
   den Interpolations-Fehler $f(\bar{x}) - p(\bar{x})$ gilt: 
   \\[0.2cm]
   \hspace*{1.3cm}
-\colorbox{red}{\colorbox{orange}{\framebox{$\ds f(\bar{x}) - p(\bar{x}) = \bruch{f^{(n+1)}(\zeta)}{(n+1)!} \cdot  \prod\limits_{i=0}^{n}(\bar{x}-x_i)$.}}}
+\merke{$\ds f(\bar{x}) - p(\bar{x}) = \bruch{f^{(n+1)}(\zeta)}{(n+1)!} \cdot  \prod\limits_{i=0}^{n}(\bar{x}-x_i)$.}
 \end{Satz}
 
 \noindent
@@ -1166,7 +1166,7 @@ Eine Funktion $f:[a,b] \rightarrow [a,b]$ ist eine \blue{kontrahierende Abbildun
 reelle Zahl $q$ mit $q < 1$ gibt, so dass 
 \\
 \hspace*{2.3cm}
-\colorbox{red}{\colorbox{orange}{\framebox{$\forall x,y \in [a,b]: |f(x) - f(y)| \leq q \cdot  |x - y|$}}}  
+\merke{$\forall x,y \in [a,b]: |f(x) - f(y)| \leq q \cdot  |x - y|$}  
 \\[0.2cm]
 gilt.  Wir bezeichnen die Zahl $q$ als den \blue{Kontraktions-Koeffizienten}.
 \eod
@@ -1269,7 +1269,7 @@ $\ds\bar{x} := \lim\limits_{n\rightarrow\infty} x_n$,
 so gilt $f(\bar{x}) = \bar{x}$ und darüber hinaus gilt die Abschätzung 
 \\[0.2cm]
 \hspace*{1.3cm}
-\colorbox{red}{\colorbox{orange}{\framebox{$\ds |x_n - \bar{x}| \leq \frac{q^n}{1- q} \cdot  |x_1 - x_0|$.}}}
+\merke{$\ds |x_n - \bar{x}| \leq \frac{q^n}{1- q} \cdot  |x_1 - x_0|$.}
 \end{Satz}
 
 \proof
@@ -1347,7 +1347,7 @@ Startwert einer neuen Folge $\folge{y_n}$ ansehen, für die wir $y_0 = x_{m-1}$ 
 $y_1 = f(y_0) = f(x_{m-1}) = x_{m}$ setzen.  Wir haben dann also 
 \\[0.2cm]
 \hspace*{1.3cm}
-\colorbox{red}{\colorbox{orange}{\framebox{$|\bar{x} - x_{m}| \leq \bruch{q}{1 - q} \cdot  |x_m - x_{m-1}|$.}}}
+\merke{$|\bar{x} - x_{m}| \leq \bruch{q}{1 - q} \cdot  |x_m - x_{m-1}|$.}
 \\[0.2cm]
 Wenn wir $q$ kennen, können wir damit die Güte der bisher erreichten Approximation
 abschätzen.
@@ -1669,7 +1669,7 @@ $
 Wir haben also  die Iterations-Vorschrift 
 \begin{equation}
   \label{eq:NewtonZero}
-  \colorbox{red}{\colorbox{orange}{\framebox{$\ds x_{n+1} = x_n - \frac{g(x_n)}{g'(x_n)}$}}}
+  \merke{$\ds x_{n+1} = x_n - \frac{g(x_n)}{g'(x_n)}$}
 \end{equation}
 gefunden.  Dieses Verfahren wird als  \blue{Newton'sches Verfahren} 
 (\href{https://en.wikipedia.org/wiki/Isaac_Newton}{Sir Isaac Newton}, 1642--1726)
