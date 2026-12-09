@@ -1,36 +1,36 @@
 \chapter{Einleitung}
-Dieses Buch ist aus meiner Analysis-Vorlesung f\"ur Informatiker an der DHBW Mannheim hervorgegangen.  Ich habe
-mich bei der Ausarbeitung im Wesentlichen auf die folgenden Lehrb\"ucher gest\"utzt:
+Dieses Buch ist aus meiner Analysis-Vorlesung für Informatiker an der DHBW Mannheim hervorgegangen.  Ich habe
+mich bei der Ausarbeitung im Wesentlichen auf die folgenden Lehrbücher gestützt:
 \begin{enumerate}
 \item \emph{Analysis I} von Otto Forster \cite{forster:2011}.
 \item \emph{Differential- und Integralrechnung I} von Hans Grauert und Ingo Lieb \cite{grauert:1967}.
 \item \emph{Differential and Integral Calculus, Volume 1} von Richard Courant  \cite{courant:1937}.
 \item \emph{Advanced Calculus} von Robert C.~Wrede und Murray R.~Spiegel \cite{wrede:2010}.
 \end{enumerate}
-Als Begleitlektüre empfehle ich das erste Buch in dieser Liste.  Das Buch von Wrede und Spiegel enth\"alt
-eine Vielzahl gel\"oster Aufgaben und bietet sich daher besonders zum \"Uben an.
+Als Begleitlektüre empfehle ich das erste Buch in dieser Liste.  Das Buch von Wrede und Spiegel enthält
+eine Vielzahl gelöster Aufgaben und bietet sich daher besonders zum Üben an.
 
-\section{\"Uberblick \"uber das Buch}
+\section{Überblick über das Buch}
 In diesem Buch werden die folgenden Gebiete behandelt:
 \begin{enumerate}
-\item Da sich die Analysis mit den reellen Zahlen besch\"aftigt, beginnen wir in Kapitel
+\item Da sich die Analysis mit den reellen Zahlen beschäftigt, beginnen wir in Kapitel
       \ref{chapter:reelle-zahlen} damit, dass wir die
-      Menge $\mathbb{R}$ der reellen Zahlen zun\"achst axiomatisch als \blue{vollst\"andig geordneten K\"orper}
+      Menge $\mathbb{R}$ der reellen Zahlen zunächst axiomatisch als \blue{vollständig geordneten Körper}
       charakterisieren und dann die Menge $\mathbb{R}$ mit Hilfe von   
       \href{https://de.wikipedia.org/wiki/Dedekindscher_Schnitt}{Dedekind'schen Schnitten}
       definieren.  Die Konstruktion mit Hilfe von Dedekind'schen Schnitten werden wir allerdings nicht in
-      allen Einzelheiten ausf\"uhren.
-\item In Kapitel \ref{chapter:folgen-und-reihen} f\"uhren wir den f\"ur den Rest des Buchs grundlegenden Begriff des 
+      allen Einzelheiten ausführen.
+\item In Kapitel \ref{chapter:folgen-und-reihen} führen wir den für den Rest des Buchs grundlegenden Begriff des 
       \href{https://de.wikipedia.org/wiki/Grenzwert_(Folge)}{Grenzwerts} einer
       \href{https://de.wikipedia.org/wiki/Folge_(Mathematik)}{Folge} ein. 
       Wir werden beispielsweise sehen, dass die Folge $(b_1, b_2, b_3, \cdots)$, die induktiv durch
       \\[0.2cm]
       \hspace*{1.3cm}
-      $b_1 := 1$ \quad und \quad $\ds b_{n+1} := \frac{1}{2} \cdot \left(b_n + \frac{2}{b_n}\right)$ f\"ur alle $n \in \mathbb{N}$ mit $n \geq 1$
+      $b_1 := 1$ \quad und \quad $\ds b_{n+1} := \frac{1}{2} \cdot \left(b_n + \frac{2}{b_n}\right)$ für alle $n \in \mathbb{N}$ mit $n \geq 1$
       \\[0.2cm]
       definiert ist, gegen die Zahl $\sqrt{2}$ \blue{konvergiert}.  Im Anschluss daran betrachten
       wir \href{https://de.wikipedia.org/wiki/Reihe_(Mathematik)}{Reihen}.  Wir werden
-      beispielsweise sehen, dass f\"ur reelle Zahlen $q$, f\"ur die $|q| < 1$ ist, die Gleichung
+      beispielsweise sehen, dass für reelle Zahlen $q$, für die $|q| < 1$ ist, die Gleichung
       \\[0.2cm]
       \hspace*{1.3cm}
       $\ds\sum\limits_{n=0}^{\infty} q^n = \frac{1}{1 - q}$
@@ -40,26 +40,26 @@ In diesem Buch werden die folgenden Gebiete behandelt:
       \href{https://de.wikipedia.org/wiki/Stetigkeit}{Stetigkeit}.  Als Anwendung stellen wir Verfahren
       vor, mit denen sich die Nullstellen stetiger Funktionen numerisch berechnen lassen, beispielsweise das
       Bisektions-Verfahren.
-\item Kapitel \ref{chapter:ableitung} f\"uhrt den Begriff der
+\item Kapitel \ref{chapter:ableitung} führt den Begriff der
       \href{https://de.wikipedia.org/wiki/Differenzierbarkeit}{Differenzierbarkeit} ein.
 \item Kapitel \ref{chapter:anwendungen} zeigt verschiedene Anwendungen der bis dahin dargestellten Theorie.
       Insbesondere werden 
-      \href{https://de.wikipedia.org/wiki/Taylorreihe}{Taylor-Reihen} diskutiert. Diese k\"onnen beispielsweise zur
+      \href{https://de.wikipedia.org/wiki/Taylorreihe}{Taylor-Reihen} diskutiert. Diese können beispielsweise zur
       Berechnung der trigonometrischen Funktionen verwendet werden.  So werden wir beispielsweise
-      sehen, dass wir f\"ur eine reelle Zahl $x$ den Wert $\sin(x)$ durch den Ausdruck
+      sehen, dass wir für eine reelle Zahl $x$ den Wert $\sin(x)$ durch den Ausdruck
       \\[0.2cm]
       \hspace*{1.3cm}
       $\ds \sum\limits_{n=0}^{\infty} (-1)^n \cdot \frac{x^{2 \cdot n + 1}}{(2 \cdot n + 1)!} = x - \frac{1}{3!} \cdot x^3 + \frac{1}{5!} \cdot x^5 \mp \cdots$
       \\[0.2cm]
-      berechnen k\"onnen.  Au\ss{}erdem diskutieren wir in diesem Kapitel Verfahren zur numerischen L\"osung
+      berechnen können.  Außerdem diskutieren wir in diesem Kapitel Verfahren zur numerischen Lösung
       von Gleichungen.  Beispielsweise zeigen wir, wie wir die Gleichung
       \\[0.2cm]
       \hspace*{1.3cm}
       $\cos(x) = x$ 
       \\[0.2cm]
       numerisch mit Hilfe einer
-      \href{https://de.wikipedia.org/wiki/Fixpunktiteration}{Fixpunkt-Iteration} l\"osen k\"onnen. 
-\item Kapitel \ref{chapter:integration} besch\"aftigt sich mit der
+      \href{https://de.wikipedia.org/wiki/Fixpunktiteration}{Fixpunkt-Iteration} lösen können. 
+\item Kapitel \ref{chapter:integration} beschäftigt sich mit der
       \href{https://de.wikipedia.org/wiki/Integralrechnung}{Integralrechnung}.  Die Integralrechnung beschäftigt
       sich mit der Berechnung von Flächen unter einer Kurve.  
 \item In Kapitel \ref{chapter:irrational} zeigen wir, dass die Kreiszahl  \href{https://de.wikipedia.org/wiki/Kreiszahl}{$\pi$} 
