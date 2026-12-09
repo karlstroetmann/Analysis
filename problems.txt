@@ -380,20 +380,28 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
 38. folgen-und-reihen.tex:2484-2486: The hypothesis gives | |a_n/a_{n+1}| − R | < ε, but the chain of
     inequalities uses |a_n/a_{n+1} − R| (without the inner absolute value).  For complex coefficients
     these are different.  Write |a_n/a_{n+1}| everywhere inside.
+    STATUS: fixed.
 
 39. folgen-und-reihen.tex:2510-2517: The inequalities are numbered (1), (2), (3), (5), (6) — (4) is
     missing.
+    STATUS: fixed.  Renumbered (5) -> (4) and (6) -> (5), including the references.
 
 40. folgen-und-reihen.tex:2437-2443: The exercise is followed by "\proof" (prints "Beweis") instead of
     "\solution" ("Lösung"), and the exercise has no \eox.  Elsewhere exercises with solutions use
     \solution.
+    STATUS: fixed.  The exercise ends with \eox and the solution starts with \solution.
 
 41. folgen-und-reihen.tex:2332-2341 / 2538: The theorem on the radius of convergence requires that the
     sequence |a_n|/|a_{n+1}| converges; the remark at line 2538 adds the case "= ∞" without proof.  This is
     exactly the case of the exponential series, so perhaps include it in the theorem.  The Hadamard
     formula (line 2559) is stated without proof and without saying so.
+    STATUS: fixed.  The remark on the case lim |a_n/a_{n+1}| = ∞ now proves R = ∞ with the ratio test
+    (strengthened form of the remark after the ratio test); the Hadamard formula is introduced with "Zum
+    Abschluss geben wir ohne Beweis eine weitere Formel für den Konvergenz-Radius an."
 
 42. folgen-und-reihen.tex:1840: "monoton wachsend" — the definition (line 700) uses "monoton steigend".
+    STATUS: fixed, also "monoton wachsend" in ableitung.tex and integration.tex (the definitions use
+    "monoton steigend" for sequences and functions).
 
 43. folgen-und-reihen.tex:2647: "Wir hatten bereits im ersten Semester eine explizite Formel ...
     hergeleitet.  Damals hatten wir die Berechnung der Fibonacci-Zahlen auf die Bestimmung von

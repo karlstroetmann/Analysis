@@ -1841,7 +1841,7 @@ Dann existiert auch der Grenzwert $\ds\sum\limits_{i=1}^\infty a_i$.
 \hspace*{1.3cm}
 $\ds \sum\limits_{i=1}^n a_i \leq \sum\limits_{i=1}^n b_i \leq \sum\limits_{i=1}^\infty b_i. $
 \\[0.2cm]
-Also ist die Folge $\Folge{\sum\limits_{i=1}^{n} a_i}$ monoton wachsend und beschränkt und
+Also ist die Folge $\Folge{\sum\limits_{i=1}^{n} a_i}$ monoton steigend und beschränkt und
 damit konvergent.
 \qed
 
@@ -2443,10 +2443,9 @@ $\ds R = \lim\limits_{n\rightarrow\infty} \left|\frac{a_n}{\;a_{n+1}\;}\right|$.
 Zeigen Sie:  Ist $u \in \mathbb{C}$ mit $R < |u|$, so divergiert die Reihe
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds \left(\sum\limits_{k=0}^n a_k \cdot u^k\right)_{n\in \mathbb{N}}$.
+$\ds \left(\sum\limits_{k=0}^n a_k \cdot u^k\right)_{n\in \mathbb{N}}$. \eox
 
-
-\proof
+\solution
 Wir führen den Beweis indirekt und nehmen an, dass die obige Reihe konvergiert.  
 Nach dem Korollar zum Cauchy'schen Konvergenz-Kriterium gilt dann
 \\[0.2cm]
@@ -2487,8 +2486,8 @@ gilt.  Zunächst haben wir:
 \hspace*{1.3cm}
 $
 \begin{array}{cl}
- &\ds \left|R + \frac{a_{n}}{a_{n+1}} - R\right| = \Bigl|\frac{a_{n}}{a_{n+1}}\Bigr|  \\[0.5cm]
-\Rightarrow & \ds |R| + \Bigl|\frac{a_{n}}{a_{n+1}} - R\Bigr| \geq \Bigl|\frac{a_{n}}{a_{n+1}}\Bigr| \\[0.5cm]
+ &\ds \left|R + \Bigl|\frac{a_{n}}{a_{n+1}}\Bigr| - R\right| = \Bigl|\frac{a_{n}}{a_{n+1}}\Bigr|  \\[0.5cm]
+\Rightarrow & \ds |R| + \left|\Bigl|\frac{a_{n}}{a_{n+1}}\Bigr| - R\right| \geq \Bigl|\frac{a_{n}}{a_{n+1}}\Bigr| \\[0.5cm]
 \Rightarrow & \ds |R| + \frac{1}{2} \cdot \bigl(|u| - R\bigr) > \Bigl|\frac{a_{n}}{a_{n+1}}\Bigr| \\[0.5cm]
 \Rightarrow & \ds \frac{1}{2} \cdot \bigl(R + |u|\bigr) > \Bigl|\frac{a_{n}}{a_{n+1}}\Bigr| 
 \end{array}
@@ -2513,21 +2512,21 @@ $\ds |a_{n+2}| \cdot |u|^2 > |a_{n}| \cdot \left(\frac{|u|}{\frac{1}{2} \cdot (R
 Diese Ungleichung können wir zu der Ungleichung
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds |a_{n+h}| \cdot |u|^h > |a_{n}| \cdot \left(\frac{|u|}{\frac{1}{2} \cdot (R+|u|)}\right)^h$. \hspace*{\fill} $(5)$
+$\ds |a_{n+h}| \cdot |u|^h > |a_{n}| \cdot \left(\frac{|u|}{\frac{1}{2} \cdot (R+|u|)}\right)^h$. \hspace*{\fill} $(4)$
 \\[0.2cm]
-verallgemeinern.  Formal könnten wir die Ungleichung $(5)$ durch eine triviale Induktion nach $h$
+verallgemeinern.  Formal könnten wir die Ungleichung $(4)$ durch eine triviale Induktion nach $h$
 beweisen.  Wählen wir nun ein festes $n_0$, das größer als $K$ ist, so gilt für beliebige
 $h \in \mathbb{N}$ die Ungleichung
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds |a_{n_0+h}| \cdot |u|^{n_0+h} > |a_{n_0}| \cdot |u|^{n_0} \cdot \left(\frac{|u|}{\frac{1}{2} \cdot (R+|u|)}\right)^h$. \hspace*{\fill} $(6)$
+$\ds |a_{n_0+h}| \cdot |u|^{n_0+h} > |a_{n_0}| \cdot |u|^{n_0} \cdot \left(\frac{|u|}{\frac{1}{2} \cdot (R+|u|)}\right)^h$. \hspace*{\fill} $(5)$
 \\[0.2cm]
 Da $|u| > R$ ist, folgt
 \\[0.2cm]
 \hspace*{1.3cm}
 $\ds\frac{|u|}{\frac{1}{2} \cdot (R+|u|)} > 1$.
 \\[0.2cm]
-Damit wird die rechte Seite der Ungleichung $(6)$ beliebig groß und folglich ist
+Damit wird die rechte Seite der Ungleichung $(5)$ beliebig groß und folglich ist
 \\[0.2cm]
 \hspace*{1.3cm}
 $\left(|a_{n_0+h}| \cdot |u|^{n_0+h}\right)_{h\in\mathbb{N}}$
@@ -2546,8 +2545,17 @@ Der letzte Satz bleibt auch richtig, wenn
       \hspace*{1.3cm}      
       $\ds\lim\limits_{n\rightarrow\infty} \left|\frac{a_n}{\;a_{n+1}\;}\right| = \infty$
       \\[0.2cm]
-ist, denn dann ist die Potenz-Reihe $\ds\sum\limits_{n=0}^\infty a_n\cdot u^n$ für alle $u\in\mathbb{C}$
-konvergent.
+ist, die Folge der Quotienten also über alle Grenzen wächst.  Dann ist die Potenz-Reihe
+$\ds\sum\limits_{n=0}^\infty a_n\cdot u^n$ für alle $u\in\mathbb{C}$ konvergent, es gilt also $R = \infty$:  Für
+$u = 0$ ist das klar.  Für $u \not= 0$ gibt es eine Zahl $K$, so dass für alle $n \geq K$ die Ungleichung
+$\ds\left|\frac{a_n}{\;a_{n+1}\;}\right| \geq 2 \cdot |u|$ gilt.  Für diese $n$ folgt
+      \\[0.2cm]
+      \hspace*{1.3cm}      
+      $\ds\left|\frac{a_{n+1}\cdot u^{n+1}}{a_n\cdot u^n}\right| = \frac{|u|}{\left|\frac{a_{n}}{a_{n+1}}\right|}
+       \leq \frac{|u|}{2 \cdot |u|} = \frac{1}{2}$
+      \\[0.2cm]
+und die Reihe konvergiert nach dem Quotienten-Kriterium in der verschärften Form, die wir im Anschluss an
+das Quotienten-Kriterium angegeben haben.
 
 \remark
 Die Potenz-Reihe $\ds\sum_{n=1}^\infty \frac{x^n}{n}$ hat den Konvergenz-Radius $R=1$, denn
@@ -2561,6 +2569,8 @@ $\ds
 $  \eox
 
 
+
+Zum Abschluss geben wir ohne Beweis eine weitere Formel für den Konvergenz-Radius an.
 
 \begin{Satz}[\href{https://de.wikipedia.org/wiki/Jacques_Hadamard}{Jacques Hadamard}, 1865--1963]
 Es sei $\ds\sum\limits_{n=0}^\infty a_n\cdot x^n$ eine Potenz-Reihe und die Folge
