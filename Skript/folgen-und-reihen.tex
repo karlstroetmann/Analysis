@@ -1360,7 +1360,7 @@ Wir beweisen die Ungleichung durch vollständige Induktion für alle $n \in \mat
              gezeigt und das ist die Behauptung für $n+1$. $\checkmark$ \qed
 \end{enumerate}
 
-\begin{Satz}
+\begin{Satz} \label{satz:qn}
 Es sei $q \in \mathbb{R}$ mit $|q| < 1$.  Dann gilt
 \\[0.2cm]
 \hspace*{1.3cm}
@@ -1487,11 +1487,20 @@ gilt.
 \hspace*{1.3cm}
 $\ds \left(\sum\limits_{i=0}^n q^i \right)_{n\in\mathbb{N}}$
 \\[0.2cm]
-heißt \href{https://en.wikipedia.org/wiki/Geometric_series}{geometrische Reihe}.  Es gilt
+heißt \href{https://en.wikipedia.org/wiki/Geometric_series}{geometrische Reihe}. \eod
+\end{Definition}
+
+\begin{Satz} \label{satz:geometrische-reihe}
+Es sei $q \in \mathbb{C}$ mit $q \not= 1$.  Dann gilt
 \\[0.2cm]
 \hspace*{1.3cm}
-$\ds\sum\limits_{i=0}^n q^i = \frac{1 - q^{n+1}}{1-q}$ \quad falls $q \not= 1$ ist.
-\end{Definition}
+$\ds\sum\limits_{i=0}^n q^i = \frac{1 - q^{n+1}}{1-q}$ \quad für alle $n \in \mathbb{N}$.
+\\[0.2cm]
+Ist außerdem $|q| < 1$, so konvergiert die geometrische Reihe und es gilt
+\\[0.2cm]
+\hspace*{1.3cm}
+$\ds\sum\limits_{i=0}^\infty q^i = \frac{1}{1-q}$.
+\end{Satz}
 
 \proof 
 Zum Beweis der Summenformel definieren wir die Partial-Summe
@@ -1527,7 +1536,9 @@ den Ausdruck:
 \merke{
 $\ds \sum\limits_{i=0}^{n} q^i = \frac{1 - q^{n+1}}{1-q}$}
 \\[0.2cm]
-Falls $|q| < 1$ ist, konvergiert die Folge $\folgez{q^n}$ gegen $0$.  Damit gilt:
+Falls $|q| < 1$ ist, konvergiert die Folge $\folgez{q^n}$ gegen $0$: Für reelle $q$ haben wir das in
+Satz \ref{satz:qn} gezeigt, und für komplexe $q$ folgt es daraus wegen $\bigl|q^n - 0\bigr| = |q|^n$.
+Damit gilt:
 \\[0.2cm]
 \hspace*{1.3cm}
 \merke{$\ds\sum\limits_{i=0}^{\infty} q^i = \frac{1}{1-q}$}

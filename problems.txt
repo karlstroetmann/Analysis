@@ -338,6 +338,9 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     claim (the sum formula) and is followed by a proof.  It should be split into a definition and a
     Satz.  Furthermore q ∈ ℂ is allowed, but the lemma "|q| < 1 → q^n → 0" (line 1372) was only proved
     for real q.  (For complex q it follows from |q^n| = |q|^n, but this should be said.)
+    STATUS: fixed.  The Definition only defines the geometric series; the new Satz satz:geometrische-reihe
+    states the sum formula for q ≠ 1 and the limit 1/(1-q) for |q| < 1.  The proof refers to the lemma on
+    q^n (new label satz:qn) for real q and adds |q^n - 0| = |q|^n for complex q.
 
 32. folgen-und-reihen.tex:1650-1677 (proof of the Leibniz criterion): line 1660 says
     "s_1 = −a_1 ≥ −a_1", but s_1 = a_0 − a_1 (the sum starts at i = 0).  The bound s_n ≥ −a_1 is still
