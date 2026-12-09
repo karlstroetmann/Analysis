@@ -261,6 +261,7 @@ Chapter 3: Folgen und Reihen (folgen-und-reihen.tex)
     max{|a_1|, ..., |a_K|, 1+|g|}, i.e. |a_0| is missing.  Line 387 then uses {|a_0|, ..., |a_K|, ...}.
     Same problem at line 877 in the proof that every Cauchy sequence is bounded:
     S := max{|a_1|, ..., |a_h|, 1+|a_h|} misses |a_0|.
+    STATUS: fixed.  Both definitions of S now start with |a_0|.
 
 21. Inconsistent "n > K" vs. "n ≥ K": line 191 says "für alle n > K" after deriving the inequality for
     n ≥ K; lines 628, 635, 640 use n > K_1, n > K_2, n > K, while the conclusion at line 658 is for
