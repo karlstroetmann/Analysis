@@ -422,11 +422,15 @@ Chapter 4: Stetige Funktionen (stetige-funktionen.tex)
     Folge (x_n), die gegen x̂ konvergiert."  This condition is always true (take x_n = x̂).  It should be
     "mindestens eine in D liegende Folge".  (The usual definition also requires x_n ≠ x̂, but then the
     definition of continuity at line 77 would have to be adapted.)
+    STATUS: fixed ("mindestens eine in D liegende Folge").
 
 46. stetige-funktionen.tex:282: In the ε-δ definition of continuity "x̂ ∈ D" is not stated.  Line 325 and
     the following exercise use x̄ instead of x̂ (notation).
+    STATUS: fixed.  The definition starts with "Es sei D ⊆ ℝ, f: D → ℝ und x̂ ∈ D"; the remark and the
+    exercise on the ε-δ definition of the limit use x̂.
 
 47. stetige-funktionen.tex:479: "lim b_n − a_n" needs parentheses: lim (b_n − a_n).
+    STATUS: fixed.
 
 48. stetige-funktionen.tex:651-657: 9·ln(10)/ln(2) + 1 = 30.897352853..., so the value should be
     rounded to 30.89735285 (the text has ...286).  Further, the text says that 31 iterations are needed,

@@ -47,7 +47,7 @@ Es sei $\folge{x_n}$ eine Folge und $D\subseteq \mathbb{R}$.  Wir sagen, dass
 \begin{Definition}[Grenzwert einer Funktion]
   Es sei $D\subseteq \mathbb{R}$ und $f:D \rightarrow \mathbb{R}$.
   Weiter sei $\widehat{x} \in \mathbb{R}$ und  $\lambda\in \mathbb{R}$.  Außerdem gebe es
-  mindestens eine Folge $\folge{x_n}$, die gegen $\widehat{x}$ konvergiert.
+  mindestens eine in $D$ liegende Folge $\folge{x_n}$, die gegen $\widehat{x}$ konvergiert.
   Dann ist $\lambda$ der \blue{Grenzwert} der Funktion $f$ \blue{im Punkt} $\widehat{x}$,
   wenn für jede in $D$ liegende Folge $\folge{x_n}$ gilt:
       \\[0.2cm]
@@ -279,8 +279,8 @@ Es gibt eine alternative Definition der Stetigkeit, die zu der oben gegebenen De
 und Funktionen, die nach dieser Definition stetig sind, heißen $\varepsilon$-$\delta$-stetig.
 
 \begin{Definition}[$\varepsilon$-$\delta$-Stetigkeit] 
-  Eine Funktion $f:D \rightarrow \mathbb{R}$ ist \blue{$\varepsilon$-$\delta$-stetig} im Punkt
-  $\widehat{x}$, wenn gilt: 
+  Es sei $D\subseteq \mathbb{R}$, $f:D \rightarrow \mathbb{R}$ und $\widehat{x} \in D$.  Die Funktion $f$
+  ist \blue{$\varepsilon$-$\delta$-stetig} im Punkt $\widehat{x}$, wenn gilt: 
   \\[0.2cm]
   \hspace*{1.3cm}
   $\forall \varepsilon \in \mathbb{R}_+^*: \exists \delta \in \mathbb{R}_+^*: \forall x \in D: 
@@ -322,10 +322,10 @@ dass eine Funktion
 \hspace*{1.3cm}
 $f: D \rightarrow \mathbb{R}$
 \\[0.2cm]
-an der Stelle $\bar{x}$ den Grenzwert $\lambda$ hat, wenn
+an der Stelle $\widehat{x}$ den Grenzwert $\lambda$ hat, wenn
 \\[0.2cm]
 \hspace*{1.3cm}
-$\forall \varepsilon\in\mathbb{R}_+^*: \exists\delta\in\mathbb{R}_+^*: \forall x\in D:\bigl(|x-\bar{x}|<\delta \rightarrow |f(x) - \lambda| < \varepsilon\bigr)$
+$\forall \varepsilon\in\mathbb{R}_+^*: \exists\delta\in\mathbb{R}_+^*: \forall x\in D:\bigl(|x-\widehat{x}|<\delta \rightarrow |f(x) - \lambda| < \varepsilon\bigr)$
 \\[0.2cm]
 gilt.  Genau wie die $\varepsilon$-$\delta$-Definition der Stetigkeit äquivalent ist zu dem
 Stetigkeits-Begriff, den wir mit Hilfe von Folgen definiert haben, ist auch die
@@ -344,14 +344,14 @@ eine reellwertige Funktion.  Beweisen Sie die beiden folgenden Behauptungen:
 \item Falls die Formel
       \\[0.2cm]
       \hspace*{1.3cm}
-      $\forall \varepsilon\in\mathbb{R}_+^*: \exists\delta\in\mathbb{R}_+^*: \forall x\in D:\bigl(|x-\bar{x}|<\delta \rightarrow |f(x) - \lambda| < \varepsilon\bigr)$
+      $\forall \varepsilon\in\mathbb{R}_+^*: \exists\delta\in\mathbb{R}_+^*: \forall x\in D:\bigl(|x-\widehat{x}|<\delta \rightarrow |f(x) - \lambda| < \varepsilon\bigr)$
       \\[0.2cm]
       richtig ist, dann gilt
-      $\ds \lim\limits_{x\rightarrow\bar{x}} f(x) = \lambda$.
-\item Falls  $\ds \lim\limits_{x\rightarrow\bar{x}} f(x) = \lambda$ gilt, dann gilt auch
+      $\ds \lim\limits_{x\rightarrow\widehat{x}} f(x) = \lambda$.
+\item Falls  $\ds \lim\limits_{x\rightarrow\widehat{x}} f(x) = \lambda$ gilt, dann gilt auch
       \\[0.2cm]
       \hspace*{1.3cm}
-      $\forall \varepsilon\in\mathbb{R}_+^*: \exists\delta\in\mathbb{R}_+^*: \forall x\in D:\bigl(|x-\bar{x}|<\delta \rightarrow |f(x) - \lambda| < \varepsilon\bigr)$.
+      $\forall \varepsilon\in\mathbb{R}_+^*: \exists\delta\in\mathbb{R}_+^*: \forall x\in D:\bigl(|x-\widehat{x}|<\delta \rightarrow |f(x) - \lambda| < \varepsilon\bigr)$.
       \eox
 \end{enumerate}
 
@@ -475,7 +475,7 @@ $
 \begin{array}[t]{lcl}  
 \widehat{b} - \widehat{a} & = &
  \ds\left(\lim\limits_{n\rightarrow\infty} b_n\right) - \left(\lim\limits_{n\rightarrow\infty} a_n\right) \\[0.3cm]
-& = & \ds\lim\limits_{n\rightarrow\infty} b_n - a_n \\[0.3cm]
+& = & \ds\lim\limits_{n\rightarrow\infty} (b_n - a_n) \\[0.3cm]
 & = & \ds\lim\limits_{n\rightarrow\infty} \left(\frac{1}{2}\right)^{n-1} \cdot (b-a) \\[0.3cm]
 & = & \ds (b-a) \cdot \lim\limits_{n\rightarrow\infty} \left(\frac{1}{2}\right)^{n-1} = 0,
 \end{array}
