@@ -64,6 +64,8 @@ G13. Manual layout commands: there are many \pagebreak (folgen-und-reihen.tex al
      breaks inside paragraphs, \linebreak, \hspace*{\fill}, \vspace*{-0.3cm}, manual hyphenation
      ("Kon\-vergenz") and figure options like xleftmargin = -1.5cm.  They were tuned for the A4 layout and
      must be removed or checked again once the book format is fixed.
+     Removed so far: the \pagebreak after "Gegenstand der folgenden Aufgabe." in stetige-funktionen.tex
+     (it left a nearly empty page after the change to \setminus).
 
 G14. Sequences are sometimes indexed from 0 (\folgez, n ∈ ℕ) and sometimes from 1 (\folge, n ∈ ℕ^*).
      Several statements and proofs mix the two (see items 20, 22, 30, 33, 34, 35 below).  It would help
