@@ -125,6 +125,8 @@ Chapter 2: Die reellen Zahlen (reelle-zahlen.tex)
 8.  reelle-zahlen.tex:23-36: "isomorph" is explained as the existence of a map φ that is compatible
     with +, · and <.  For an isomorphism φ must also be bijective (the order condition gives
     injectivity, but surjectivity is missing).
+    STATUS: fixed.  "eine bijektive Abbildung φ: 𝕂 → ℝ, die mit der Addition, der Multiplikation und der
+    Ordnungs-Relation verträglich ist"; the clause that only restated the notion of a function was removed.
 
 9.  References to the course: line 7 "Wir hatten im ersten Semester aber gesehen", line 60 "die im
     ersten Semester gegebene Definition", line 80 "wie wir in der Vorlesung zur linearen Algebra
