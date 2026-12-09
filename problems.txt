@@ -100,6 +100,8 @@ Chapter 1: Einleitung (einleitung.tex)
 5.  einleitung.tex:111-122: Section "Eine Bitte" (e-mail, Discord, pull requests, "innerhalb meiner
     Vorlesung") is addressed to the students of the course.  Needs rewriting for a book (e.g. an errata
     address/web page in the preface).
+    STATUS: fixed.  The section "Eine Bitte" was removed completely (the e-mail address should not appear in
+    the book).
 
 6.  einleitung.tex:69: "Eulersche Zahl" here, but the chapter title in irrational.tex says "Euler'sche
     Zahl".  Both spellings are allowed; one should be used consistently.  Similarly "Kepler'sche
