@@ -21,3 +21,5 @@ Sympy-Scipy/_region_.prv
 Sympy-Scipy/sympy-scipy.synctex.gz
 Sympy-Scipy/sympy-scipy.prv
 .dropbox
+# the PDF is published as the asset of the GitHub release lecture-notes
+Skript/analysis.pdf
